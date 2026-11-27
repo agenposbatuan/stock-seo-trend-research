@@ -8,7 +8,7 @@ const chrome = spawn('C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe
   '--no-sandbox',
   '--remote-debugging-port=' + port,
   '--user-data-dir=' + require('os').tmpdir() + '/chrome_interactive_' + Date.now(),
-  'file:///' + path.resolve('d:/09. Antigravity/31. Stock Seo Trend/STOCK_SEO_TREND_RESEARCH_ANTIGRAVITY.html').replace(/\\/g, '/')
+  'file:///' + path.resolve('d:/09. Antigravity/31. Stock Seo Trend/STOCK_SEO_TREND_RESEARCH_V1.7.0.html').replace(/\\/g, '/')
 ]);
 
 async function testInteractive() {
