@@ -63,7 +63,7 @@ async function runTestSuite(htmlFilePath) {
 
     await send('Runtime.enable');
     await send('Page.enable');
-    await new Promise(r => setTimeout(r, 1200));
+    await new Promise(r => setTimeout(r, 2500));
 
     const evalJs = async (expr) => {
       const res = await send('Runtime.evaluate', {
