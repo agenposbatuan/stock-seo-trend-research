@@ -3727,8 +3727,10 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
 
 <!-- ==========================================================
      STOCK SEO TREND RESEARCH V1.7.0
-     PATCH ONLY: UNIVERSAL MASTER PROMPT FOR PREMIUM COMMERCIAL STOCK FOOTAGE
-     STRICT SEMANTIC PRESERVATION • PROFESSIONAL VIDEO PRODUCTION • COMMERCIAL STOCK OPTIMIZATION
+     PATCH ONLY: UNIVERSAL MASTER PROMPTS FOR COMMERCIAL STOCK
+     - PREMIUM COMMERCIAL STOCK FOOTAGE (VIDEO)
+     - PREMIUM COMMERCIAL STOCK VECTOR ILLUSTRATION (VECTOR / SVG)
+     STRICT SEMANTIC PRESERVATION • PROFESSIONAL PRODUCTION • COMMERCIAL STOCK OPTIMIZATION
      ========================================================== -->
 <script>
 (function(){
@@ -3745,14 +3747,13 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
       const footer = $('footerText');
       if(footer) footer.textContent = VERSION_170 + ' • Developed by eNDe Studio • ' + (isID() ? 'skor adalah alat bantu keputusan, bukan prediksi penjualan' : 'scoring is decision support, not sales prediction');
       const formula = $('formulaText');
-      if(formula && !formula.dataset.v170VideoPrompt){
-        formula.dataset.v170VideoPrompt = '1';
-        formula.innerHTML += '<br><br><b>V1.7.0 Universal Master Footage Engine:</b> Strict Semantic Preservation • Professional Video Production • Commercial Stock Value Optimization untuk aset Video / Commercial Stock Footage (MP4/MOV).';
+      if(formula && !formula.dataset.v170UniversalPrompt){
+        formula.dataset.v170UniversalPrompt = '1';
+        formula.innerHTML += '<br><br><b>V1.7.0 Universal Master Prompt Engine:</b> Format baru penulisan Salin Prompt dengan Strict Semantic Preservation, Original Commercial Quality, dan Zero IP Risk untuk Vector Illustration dan Video Footage.';
       }
     }catch(_){}
   }
 
-  // Override older patch version setters so V1.7.0 remains permanent
   window.setVersion = setVersion170;
   window.applyVersion = setVersion170;
 
@@ -3766,6 +3767,13 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
     return a.includes('video') || a.includes('footage') || a.includes('motion graphic') || a.includes('animation') || f === 'MP4' || f === 'MOV';
   }
 
+  function isVectorContext(asset, fmt){
+    const a = String(asset || '').toLowerCase();
+    const f = String(fmt || '').toUpperCase();
+    return a.includes('vector') || a.includes('svg') || a.includes('icon') || a.includes('sticker') || a.includes('clipart') || a.includes('infographic') || f === 'SVG' || f === 'EPS' || f === 'AI';
+  }
+
+  // --- VIDEO HELPERS ---
   function extractSemanticRole(source){
     const s = String(source || '');
     if(/\b(doctor|physician|surgeon|nurse|patient|medical|clinic|healthcare)\b/i.test(s)) return 'Healthcare professional and clinical role';
@@ -3774,7 +3782,7 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
     if(/\b(teacher|student|classroom|education|college|learning|graduation)\b/i.test(s)) return 'Education, academic instructor, or engaged student';
     if(/\b(farmer|agriculture|harvest|organic farm|gardener)\b/i.test(s)) return 'Agricultural specialist and sustainable grower';
     if(/\b(business|corporate|executive|manager|entrepreneur|consultant|meeting|coworkers)\b/i.test(s)) return 'Corporate executive, business team, or entrepreneur';
-    if(/\b(developer|programmer|engineer|software|data analyst|cybersecurity|it)\b/i.test(s)) return 'Technology specialist, software engineer, or IT professional';
+    if(/\b(developer|programmer|engineer|software|data analyst|cybersecurity|it|chatbot|ai)\b/i.test(s)) return 'Technology specialist, software engineer, or AI specialist';
     if(/\b(athlete|fitness|gym|trainer|runner|workout|yoga)\b/i.test(s)) return 'Fitness athlete, instructor, or active wellness enthusiast';
     if(/\b(family|parent|child|kids|mother|father|couple)\b/i.test(s)) return 'Authentic family or lifestyle domestic relationships';
     return 'Subject and role strictly dictated by the source concept';
@@ -3814,13 +3822,13 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
     if(intent && intent.length > 8) return intent;
     const s = String(source || '').toLowerCase();
     if(s.includes('health') || s.includes('medical')) return 'Healthcare marketing campaigns, hospital advertising, pharmaceutical presentations, and wellness licensing.';
-    if(s.includes('business') || s.includes('tech') || s.includes('office')) return 'Corporate presentations, B2B software marketing, financial service commercials, and brand promotion.';
+    if(s.includes('business') || s.includes('tech') || s.includes('office') || s.includes('chatbot') || s.includes('ai')) return 'Corporate presentations, B2B software marketing, financial service commercials, and brand promotion.';
     if(s.includes('food') || s.includes('cooking') || s.includes('cafe')) return 'Food-service advertising, hospitality campaigns, social media marketing, and editorial culinary features.';
     if(s.includes('eco') || s.includes('energy') || s.includes('green')) return 'Sustainability reports, clean energy commercials, environmental awareness campaigns, and corporate ESG content.';
     return 'Commercial advertising campaigns, website hero backgrounds, marketing videos, corporate communication, and high-value stock licensing.';
   }
 
-  // Universal Master Prompt Builder for Video / Commercial Stock Footage
+  // --- BUILD UNIVERSAL VIDEO FOOTAGE PROMPT ---
   function buildUniversalVideoPrompt(item, assetType, targetFmt){
     const sourceConcept = cleanText(item?.niche || item?.idea || item?.title || item?.keyword || 'Commercial stock footage concept', 300);
     const sourceContext = cleanText(item?.description || item?.why || item?.sourceTrendQuery || item?.source_query || '', 400);
@@ -3889,7 +3897,289 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
     return promptBlocks.join('\n').trim();
   }
 
-  // Wrap the global prompt generator in V1.7.0
+  // --- VECTOR HELPERS & DOMAIN INTERPRETATION ---
+  function extractVectorDomain(source){
+    const s = String(source || '').toLowerCase();
+    if(/\b(ai|artificial intelligence|chatbot|bot|robot|assistant|machine learning|algorithm|automation)\b/.test(s)){
+      return {
+        techIdentity: 'Artificial intelligence-powered conversational system or automated digital assistant',
+        primaryFunction: 'Automated digital communication, user query resolution, and intelligent assistance',
+        supportingObjects: 'Relevant digital interface components, speech bubbles, mobile UI cards, flow indicators, or conversational elements',
+        relationships: 'Clear visual relationship between the AI assistant entity, the interactive user interface, and the automated communication function',
+        niche: 'AI technology, conversational UI, automated customer service, and modern digital applications',
+        palette: 'Professional tech-forward palette: corporate blue, cyan, deep navy, neutral white, with subtle purple or teal accents'
+      };
+    }
+    if(/\b(finance|budget|money|bank|crypto|blockchain|wallet|accounting|tax|investment|trading)\b/.test(s)){
+      return {
+        techIdentity: 'Modern digital financial service, banking system, or fiscal management platform',
+        primaryFunction: 'Financial analysis, transaction processing, investment monitoring, or budget accounting',
+        supportingObjects: 'Clean financial charts, currency elements, digital wallet UI, security badge, data analytics widgets',
+        relationships: 'Direct visual connection between monetary data, secure analytics, and user financial empowerment',
+        niche: 'Fintech, corporate banking, personal finance, wealth management, and digital commerce',
+        palette: 'Trustworthy financial palette: rich navy, emerald green, crisp white, slate gray, and refined gold/amber accents'
+      };
+    }
+    if(/\b(medical|health|doctor|nurse|clinic|hospital|wellness|telemedicine|care)\b/.test(s)){
+      return {
+        techIdentity: 'Modern medical service, digital health platform, or healthcare diagnostic assistance',
+        primaryFunction: 'Healthcare monitoring, patient consultation, medical diagnosis, or wellness care',
+        supportingObjects: 'Clean medical icons, heartbeat/vital monitor lines, clinical checklist, digital stethoscope, or healthcare UI cards',
+        relationships: 'Compassionate and professional relationship between healthcare specialist, patient, and modern clinical tools',
+        niche: 'Healthcare, clinical medicine, telemedicine, wellness, and pharmaceutical communications',
+        palette: 'Calming clinical palette: clean medical cyan, soft mint green, pure white, gentle blue, and subtle coral accents'
+      };
+    }
+    if(/\b(food|culinary|chef|baking|kitchen|restaurant|cafe|coffee|barista|recipe)\b/.test(s)){
+      return {
+        techIdentity: 'Authentic culinary preparation, gourmet food craft, or hospitality service',
+        primaryFunction: 'Food preparation, artisan crafting, culinary presentation, or hospitality ordering',
+        supportingObjects: 'Culinary utensils, fresh organic ingredients, serving dish, cafe counter, or recipe interface',
+        relationships: 'Harmonious relationship between artisan cook/barista, ingredients, and mouth-watering presentation',
+        niche: 'Food & beverage, hospitality, artisan cooking, restaurant marketing, and culinary lifestyle',
+        palette: 'Warm appetizing palette: terracotta, rich espresso brown, warm golden honey, olive green, and cream white'
+      };
+    }
+    if(/\b(eco|green|solar|wind|recycle|nature|environment|sustainable|energy)\b/.test(s)){
+      return {
+        techIdentity: 'Clean renewable technology, sustainable ecology, or environmental conservation system',
+        primaryFunction: 'Eco-friendly energy generation, resource recycling, or environmental preservation',
+        supportingObjects: 'Solar panels, wind turbines, green leaves, clean water droplets, recycling loop indicators',
+        relationships: 'Positive synergy between sustainable modern technology and natural environmental flourishing',
+        niche: 'Renewable energy, sustainability, green technology, ESG reporting, and environmental conservation',
+        palette: 'Vibrant ecological palette: fresh leaf green, solar yellow, sky blue, earthy taupe, and clean white'
+      };
+    }
+    return {
+      techIdentity: 'Professional commercial concept accurately reflecting the source theme',
+      primaryFunction: 'Clear visual communication of the core activity and functional purpose',
+      supportingObjects: 'Domain-specific tools, contextual props, and essential visual cues',
+      relationships: 'Logical and cohesive relationship between subject elements and overall commercial intent',
+      niche: 'Commercial advertising, marketing visual design, editorial publication, and vector stock licensing',
+      palette: 'Balanced commercial palette: clean primary tones, harmonious neutrals, and purposeful contrast accents'
+    };
+  }
+
+  // --- BUILD UNIVERSAL VECTOR ILLUSTRATION PROMPT ---
+  function buildUniversalVectorPrompt(item, assetType, targetFmt){
+    const sourceConcept = cleanText(item?.niche || item?.idea || item?.title || item?.keyword || 'Commercial vector illustration concept', 300);
+    const sourceContext = cleanText(item?.description || item?.why || item?.sourceTrendQuery || item?.source_query || ('Sangat relevan untuk ilustrasi ' + sourceConcept + ' pada kebutuhan komersial, pemasaran, dan antarmuka aplikasi.'), 400);
+    const intent = cleanText(item?.commercial_intent || item?.intent || '', 300);
+    const domain = extractVectorDomain(sourceConcept + ' ' + sourceContext);
+    const commercialPurpose = intent || ('Create a commercially useful vector illustration representing ' + sourceConcept + ', suitable for modern digital marketing, advertising campaigns, and vector stock licensing.');
+    const fmt = targetFmt && targetFmt !== 'Auto' ? targetFmt : 'SVG / EPS';
+    const isSvgProfile = assetType === 'SVG Vector' || fmt === 'SVG';
+
+    const promptBlocks = [
+      '# PREMIUM COMMERCIAL STOCK VECTOR ILLUSTRATION',
+      '## UNIVERSAL VECTOR PRODUCTION — STRICT SOURCE MEANING PRESERVATION',
+      '',
+      '### 1. PRIMARY OBJECTIVE',
+      'Create a premium, original commercial stock vector illustration based strictly on the supplied source concept.',
+      '',
+      '**SOURCE CONCEPT:**',
+      sourceConcept + '.',
+      '',
+      '**SOURCE CONTEXT:**',
+      sourceContext + '.',
+      '',
+      '**COMMERCIAL PURPOSE:**',
+      commercialPurpose + '.',
+      '',
+      '**ASSET PROFILE:** ' + (assetType || 'Vector Illustration') + '.',
+      '',
+      'The final artwork must unmistakably communicate the original source concept.',
+      'Preserve its specific niche, subject, technological identity, function, objects, relationships, industry, and intended commercial applications.',
+      'Do not generalize, replace, dilute, or reinterpret the source into an unrelated generic technology illustration.',
+      '',
+      '### 2. STRICT SEMANTIC PRESERVATION',
+      'Before creating the illustration, identify the essential semantic elements:',
+      '- Main subject: ' + sourceConcept + '.',
+      '- Technological identity: ' + domain.techIdentity + '.',
+      '- Primary function: ' + domain.primaryFunction + '.',
+      '- Supporting objects: ' + domain.supportingObjects + '.',
+      '- Relationships: ' + domain.relationships + '.',
+      '- Commercial niche: ' + domain.niche + '.',
+      '',
+      'All essential elements must remain visually recognizable.',
+      'The artwork must communicate the concept even without its title or metadata.',
+      'Do not introduce unrelated technologies, professions, or decorative objects that weaken the original meaning.',
+      '',
+      '### 3. VECTOR ILLUSTRATION STYLE',
+      'Produce genuine vector-style artwork, not a photograph, photorealistic rendering, or raster image disguised as vector art.',
+      'Use:',
+      '- Clean, precise vector shapes.',
+      '- Smooth Bézier curves.',
+      '- Well-defined geometric forms.',
+      '- Consistent stroke widths.',
+      '- Carefully controlled outlines.',
+      '- Smooth color transitions where appropriate.',
+      '- Clean layered shapes.',
+      '- Professional color relationships.',
+      '- Balanced proportions.',
+      '- Crisp, clearly defined edges.',
+      '- Visually coherent vector geometry.',
+      '',
+      'The illustration should look professionally designed and suitable for premium commercial stock licensing.',
+      'Avoid excessive complexity, inconsistent outlines, rough edges, unnecessary gradients, and poorly constructed shapes.',
+      '',
+      '### 4. SUBJECT AND VISUAL REPRESENTATION',
+      'Represent the ' + sourceConcept + ' concept using a visually clear and immediately recognizable combination of relevant elements.',
+      'Possible visual elements include:',
+      '- An original primary subject representation or iconic symbolic character.',
+      '- ' + domain.supportingObjects + '.',
+      '- Clean functional indicators and domain-specific interaction cues.',
+      '- Modern interface or contextual environment framing.',
+      '',
+      'Select only elements that genuinely strengthen the source concept.',
+      '**IMPORTANT:**',
+      '- Do not introduce human characters unless they materially support the source concept.',
+      '- Do not introduce additional people merely for decoration.',
+      '- If a character or mascot is used, make its design original, generic, and visually distinct.',
+      '- Avoid designs resembling recognizable copyrighted mascots, commercial brand identities, or existing proprietary characters.',
+      '- Keep the core function and visual meaning immediately understandable.',
+      '',
+      '### 5. COMPOSITION AND LAYOUT',
+      'Use a professional commercial vector composition.',
+      'Prioritize:',
+      '- Clear primary subject hierarchy.',
+      '- Strong visual recognition.',
+      '- Balanced proportions.',
+      '- Natural spatial relationships.',
+      '- Appropriate spacing between elements.',
+      '- Clean geometric organization.',
+      '- Consistent visual weight.',
+      '- Appropriate negative space.',
+      '- Professional commercial presentation.',
+      '',
+      'Use centered, isolated, balanced, or asymmetric compositions according to the source concept.',
+      'Do not force a composition that weakens the meaning.',
+      'Keep essential visual elements fully visible.',
+      'Avoid unnecessary overlapping, awkward cropping, excessive decorative elements, or visually confusing arrangements.',
+      '',
+      '### 6. COLOR AND VISUAL DESIGN',
+      'Use a sophisticated color palette appropriate for the concept: ' + domain.palette + '.',
+      'Colors must remain harmonious, balanced, and commercially versatile.',
+      'Avoid excessive neon, uncontrolled glow, extreme saturation, and overly complicated color transitions.',
+      'Do not use a predetermined palette if the source concept or requested visual reference requires another direction.',
+      '',
+      '### 7. BACKGROUND AND TRANSPARENCY',
+      'Support two background approaches:',
+      isSvgProfile
+        ? '**A. Transparent Background (Primary for SVG):**\n- Isolated vector artwork.\n- Clean transparent canvas without background bounding boxes.\n- Suitable for seamless compositing and responsive web/mobile placement.'
+        : '**A. Clean Isolated Canvas:**\n- Isolated vector artwork on a clean, solid background (white or transparent canvas).\n- Balanced composition suitable for versatile stock licensing and commercial use.',
+      '',
+      'When transparency is requested, preserve genuine alpha transparency in supported output formats.',
+      'Do not simulate transparency using a checkerboard pattern.',
+      '',
+      '### 8. VECTOR GEOMETRY AND TECHNICAL INTEGRITY',
+      'Construct the artwork with genuine editable vector elements.',
+      'Requirements:',
+      '- Clean vector paths.',
+      '- Accurate Bézier control points.',
+      '- Consistent stroke properties.',
+      '- Properly closed shapes where required.',
+      '- Correct object layering.',
+      '- Organized element grouping.',
+      '- Consistent alignment.',
+      '- Clean intersections.',
+      '- No malformed paths.',
+      '- No accidental overlapping artifacts.',
+      '- No broken or unintended clipping.',
+      '- No unnecessary embedded raster imagery.',
+      '',
+      'Use scalable vector geometry that maintains visual quality at different sizes.',
+      'Where possible, maintain editable text and shape elements. Convert text to outlines only when required for reliable portability and font independence.',
+      '',
+      '### 9. COMMERCIAL STOCK QUALITY',
+      'The illustration must be suitable for:',
+      '- Modern digital advertising campaigns.',
+      '- Website hero sections and application onboarding graphics.',
+      '- SaaS promotional graphics and marketing collateral.',
+      '- Corporate decks, whitepapers, and presentation graphics.',
+      '- Microstock contributor portfolios (Adobe Stock, Freepik, Shutterstock).',
+      '- Commercial stock licensing.',
+      '',
+      'Prioritize immediate concept recognition, professional visual hierarchy, originality, clean execution, and practical design versatility.',
+      'Do not make the illustration generic simply to increase its commercial applications.',
+      '',
+      '### 10. COMMERCIAL IP AND BRAND SAFETY',
+      'Create a completely original vector illustration.',
+      'Do not reproduce, imitate, or closely resemble:',
+      '- Existing company logos.',
+      '- Recognizable brand mascots or proprietary characters.',
+      '- Copyrighted characters.',
+      '- Commercial application interfaces.',
+      '- Proprietary icons or symbols.',
+      '- Distinctive branded UI designs.',
+      '- Protected corporate visual identities.',
+      '',
+      'All devices, interfaces, symbols, characters, and design elements must be original, generic, and brand-free.',
+      'Do not include logos, trademarks, brand names, watermarks, recognizable branded interfaces, or unnecessary readable text.',
+      'Use fictional interface content and original visual symbols where appropriate.',
+      '',
+      '### 11. VISUAL DEFECT PREVENTION',
+      'Avoid:',
+      '- Distorted vector geometry.',
+      '- Inconsistent proportions.',
+      '- Broken outlines.',
+      '- Uneven stroke widths.',
+      '- Unintentional gaps.',
+      '- Poorly aligned elements.',
+      '- Unclean intersections.',
+      '- Accidental duplicate shapes.',
+      '- Unintended clipping.',
+      '- Pixelated edges.',
+      '- Unnecessary raster effects.',
+      '- Excessive gradients.',
+      '- Uncontrolled glow.',
+      '- Unreadable interface elements.',
+      '- Unnecessary text.',
+      '- Copyrighted visual references.',
+      '',
+      'Maintain consistent design language throughout the illustration.',
+      '',
+      '### 12. TARGET OUTPUT AND EXPORT',
+      '**Primary Asset Type:** ' + (assetType || 'Vector Illustration') + '.',
+      '**Preferred Master Formats:**',
+      '- SVG: Editable, scalable vector artwork with clean XML structure and scalable viewBox.',
+      '- EPS: Professional vector interchange and production format with preserved paths and CMYK/RGB compatibility.',
+      '**Optional Preview / Distribution Format:**',
+      '- JPEG / PNG: High-resolution raster preview, anti-aliased clean edges, commercial stock preview presentation.',
+      '',
+      'Never claim that a raster image is an editable vector file.',
+      'If the generation system cannot produce genuine SVG or EPS files directly, generate the artwork as a visual reference and use a separate vectorization or export workflow to create the actual vector deliverables.',
+      '',
+      '### 13. FINAL QUALITY CONTROL',
+      'Before finalizing, validate:',
+      '- Semantic Accuracy: Does the artwork clearly represent ' + sourceConcept + '?',
+      '- Vector Quality: Are shapes clean, scalable, and Bézier curves consistent?',
+      '- Commercial Quality: Is the visual original, brand-free, and suitable for commercial licensing?',
+      '- Technical Quality: Is vector geometry pristine without unnecessary rasterization?',
+      '',
+      '### 14. FINAL PRIORITY HIERARCHY',
+      '1. Exact preservation of source meaning.',
+      '2. Accurate representation of the core concept and functional domain.',
+      '3. Professional vector illustration quality.',
+      '4. Clear visual composition and hierarchy.',
+      '5. Originality and IP safety.',
+      '6. Editable and scalable vector construction.',
+      '7. Commercial versatility.',
+      '8. Technical export integrity.',
+      '',
+      'No lower-priority requirement may compromise a higher-priority requirement.',
+      '',
+      '### FINAL EXECUTION INSTRUCTION',
+      'Create a premium, original, professionally designed commercial stock vector illustration representing: **' + sourceConcept + '**.',
+      'The artwork must communicate ' + commercialPurpose + '.',
+      'Preserve the original commercial meaning while optimizing visual clarity, vector construction, originality, and stock-market usability.',
+      '**CREATE GENUINE VECTOR ARTWORK. PRESERVE THE SOURCE CONCEPT. NEVER SUBSTITUTE PHOTOREALISM FOR VECTOR DESIGN.**'
+    ];
+
+    return promptBlocks.join('\n').trim();
+  }
+
+  // --- DISPATCHER FOR ALL ASSETS ---
   const prevBuildPrompt = window.v161BuildIdeaStockPrompt;
   const v170PromptBuilder = function(item, assetOverride){
     const ctx = (document.querySelector('.view.active')?.id || '').includes('series') ? 'series' : 'discover';
@@ -3900,13 +4190,17 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
       return buildUniversalVideoPrompt(item, selAsset, selFormat);
     }
 
+    if (isVectorContext(selAsset, selFormat)) {
+      return buildUniversalVectorPrompt(item, selAsset, selFormat);
+    }
+
     if (typeof prevBuildPrompt === 'function') {
       return prevBuildPrompt.call(this, item, assetOverride);
     }
     return String(item?.prompt || item?.niche || 'Commercial stock asset');
   };
 
-  v170PromptBuilder.__v170VideoStandard = true;
+  v170PromptBuilder.__v170UniversalStandard = true;
   window.v161BuildIdeaStockPrompt = v170PromptBuilder;
 
   // Sanitize clipboard copy in V1.7.0: strips internal IP instructions while keeping clean execution
@@ -3916,8 +4210,8 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
     try { if (typeof v === 'string' && v.startsWith('"')) v = JSON.parse(v); } catch(_) {}
     if (typeof v === 'string') {
       // Strip Brand & IP Safety and Commercial Stock IP Safety blocks
-      v = v.replace(/(?:^|\n)\s*###\s*11\.\s*COMMERCIAL\s+IP\s+AND\s+BRAND\s+SAFETY[\s\S]*?(?=\n\s*###\s*FINAL|$)/gi, '');
-      v = v.replace(/(?:^|\n)\s*(?:Commercial\s+Stock\s+IP\s+Safety|Commercial\s+stock\s+IP\s+safety|Brand\s*&\s*IP\s+Safety)\s*:\s*[\s\S]*?(?=\n\s*(?:Clean\s+Output|Target\s+Format|[A-Z][A-Za-z &\/.-]{2,60}:)\s*:|$)/gi, '');
+      v = v.replace(/(?:^|\n)\s*###\s*(?:10|11)\.\s*COMMERCIAL\s+IP\s+AND\s+BRAND\s+SAFETY[\s\S]*?(?=\n\s*###\s*(?:11|12|FINAL)|$)/gi, '');
+      v = v.replace(/(?:^|\n)\s*(?:Commercial\s+Stock\s+IP\s+Safety|Commercial\s+stock\s+IP\s+safety|Brand\s*&\s*IP\s+Safety)\s*:\s*[\s\S]*?(?=\n\s*(?:###|Clean\s+Output|Target\s+Format|[A-Z][A-Za-z &\/.-]{2,60}:)\s*:|$)/gi, '');
       v = v.replace(/\n[ \t]+\n/g, '\n\n').replace(/\n{3,}/g, '\n\n').trim();
     }
     if (typeof prevCopyText === 'function') {
