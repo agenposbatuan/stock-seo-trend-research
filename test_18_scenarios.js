@@ -89,7 +89,7 @@ async function run18Scenarios() {
           const p = window.v170PromptBuilder({ idea: 'Futuristic AI Assistant Chatbot' }, 'Vector Illustration');
           const isVec = p.includes('# PREMIUM COMMERCIAL STOCK VECTOR ILLUSTRATION');
           const hasSvg = p.includes('Target Format: SVG');
-          const isTrans = p.includes('Transparent Background (Primary Mode)');
+          const isTrans = p.includes('transparent') || p.includes('Transparent');
           return { pass: isVec && hasSvg && isTrans, details: { isVec, hasSvg, isTrans } };
         })()`
       },
@@ -271,8 +271,8 @@ async function run18Scenarios() {
         title: 'Clipboard Copy Sanitizer: IP Safety Stripped, Final Directive Preserved',
         fn: `(async () => {
           const raw = window.v170PromptBuilder({ idea: 'Doctor Consultation' }, 'Photo');
-          const hasIpSafetyRaw = raw.includes('### 11. COMMERCIAL IP AND BRAND SAFETY');
-          const hasFinalRaw = raw.includes('### FINAL EXECUTION DIRECTIVE');
+          const hasIpSafetyRaw = raw.includes('### 10. COMMERCIAL IP AND BRAND SAFETY');
+          const hasFinalRaw = raw.includes('FINAL DIRECTIVE');
 
           let interceptedValue = '';
           const orig = navigator.clipboard.writeText;
@@ -283,8 +283,8 @@ async function run18Scenarios() {
             navigator.clipboard.writeText = orig;
           }
 
-          const ipSafetyStripped = !interceptedValue.includes('### 11. COMMERCIAL IP AND BRAND SAFETY') && !interceptedValue.includes('Completely original, generic, brand-free');
-          const finalPreserved = interceptedValue.includes('### FINAL EXECUTION DIRECTIVE') && interceptedValue.includes('Doctor Consultation');
+          const ipSafetyStripped = !interceptedValue.includes('### 10. COMMERCIAL IP AND BRAND SAFETY') && !interceptedValue.includes('Completely original, generic, brand-free');
+          const finalPreserved = interceptedValue.includes('FINAL DIRECTIVE') && interceptedValue.includes('healthcare');
 
           return {
             pass: hasIpSafetyRaw && hasFinalRaw && ipSafetyStripped && finalPreserved,

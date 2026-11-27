@@ -3748,7 +3748,7 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
       const formula = $('formulaText');
       if(formula && !formula.dataset.v170UniversalPrompt){
         formula.dataset.v170UniversalPrompt = '1';
-        formula.innerHTML += '<br><br><b>V1.7.0 Universal Commercial Stock Prompt Engine:</b> Dynamic Semantic Extraction + Asset Profile (Vector, Photo, Raster, Footage) + Format Target Resolution (10 Formats) dengan Strict Semantic Preservation, Original Commercial Quality, dan Zero IP Risk.';
+        formula.innerHTML += '<br><br><b>V1.7.0 Universal Commercial Stock Prompt Engine:</b> Format penulisan Salin Prompt dengan Universal Source Meaning Preservation & Profile-Adaptive Production (13 Standar Produksi, Dynamic Extraction, Zero IP Risk).';
       }
     }catch(_){}
   }
@@ -3757,7 +3757,7 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
   window.applyVersion = setVersion170;
 
   function cleanText(v, max=1000){
-    return String(v || '').replace(/```[a-z]*|```/gi, ' ').replace(/[\r\n]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max).trim();
+    return String(v || '').replace(/\`\`\`[a-z]*|\`\`\`/gi, ' ').replace(/[\r\n]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max).trim();
   }
 
   // ==========================================
@@ -3935,132 +3935,174 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
   // ==========================================
   // LAYER A: DYNAMIC SEMANTIC EXTRACTION ENGINE
   // ==========================================
-  function extractSemanticDomain(sourceText){
-    const s = String(sourceText || '').toLowerCase();
-
-    // Healthcare & Medical
-    if (/\b(doctor|physician|surgeon|nurse|patient|medical|clinic|hospital|healthcare|telemedicine|diagnostic|pharma|vaccine|laboratory|biotech)\b/.test(s)) {
-      return {
-        role: 'Healthcare professional, clinical physician, certified nurse, or engaged medical specialist',
-        activity: 'Professional clinical diagnosis, empathetic patient consultation, or medical laboratory procedure',
-        objects: 'Believable modern medical diagnostic instruments, digital patient chart tablet, clean stethoscope, or laboratory apparatus',
-        relationships: 'Compassionate, professional, and trustworthy interaction between clinician, patient, and modern medical technology',
-        environment: 'Contemporary, pristine medical clinic, diagnostic laboratory, or well-lit modern hospital room with authentic clinical aesthetics',
-        lighting: 'Clean, high-CRI soft medical daylight or balanced clinical interior lighting, pristine skin tones, and gentle fill',
-        niche: 'Healthcare, clinical medicine, telemedicine, hospital advertising, and pharmaceutical marketing',
-        palette: 'Clinical trust palette: sterile cyan, deep navy, mint green, pure white, and gentle warm coral accents',
-        camera: 'Eye-level stable commercial framing, gentle organic push-in, shallow depth of field focusing on human connection'
-      };
-    }
-
-    // Technology, AI & Software
-    if (/\b(ai|artificial intelligence|chatbot|bot|robot|developer|software|programming|code|cloud|server|cybersecurity|data|algorithm|machine learning|app|saas|fintech)\b/.test(s)) {
-      return {
-        role: 'Technology professional, software engineer, data scientist, or intelligent automated AI assistant',
-        activity: 'Developing intelligent systems, analyzing data streams, interacting with modern digital interfaces, or automated customer support',
-        objects: 'Clean multi-monitor workstation, sleek laptops, glowing digital UI cards, data visualization graphs, conversational interface components',
-        relationships: 'Synergistic relationship between human innovation, clean user interfaces, and automated digital intelligence',
-        environment: 'Modern tech office, innovative collaborative workspace, glass-partitioned startup lab, or isolated clean UI canvas',
-        lighting: 'High-tech commercial production lighting with cool blue/cyan ambient tones, crisp rim separation, and clean monitor screen glow',
-        niche: 'Technology, artificial intelligence, software engineering, SaaS marketing, and corporate IT communications',
-        palette: 'Tech-forward palette: corporate navy, vibrant cyan, electric blue, neutral slate, crisp white, with subtle purple or teal highlights',
-        camera: 'Clean cinematic dolly tracking, low-angle empowerment perspective, or crisp isolated UI presentation'
-      };
-    }
-
-    // Finance, Business & Corporate
-    if (/\b(business|corporate|executive|manager|meeting|entrepreneur|finance|banking|investment|money|crypto|stock market|consultant|office)\b/.test(s)) {
-      return {
-        role: 'Corporate executive, business strategist, financial consultant, or collaborative professional team',
-        activity: 'Conducting strategic business planning, analyzing fiscal growth charts, or closing an enterprise partnership',
-        objects: 'Executive conference table, high-end tablet with financial analytics, clean architectural glass partitions, professional notebooks',
-        relationships: 'Confident, professional, and mutually respectful peer-to-peer business collaboration',
-        environment: 'Contemporary high-rise corporate boardroom, open-plan modern executive office, or architectural skyline terrace',
-        lighting: 'Bright, natural daylight through expansive floor-to-ceiling windows complemented by soft corporate fill lighting',
-        niche: 'Corporate business, financial services, enterprise software, banking, and professional consulting',
-        palette: 'Corporate prestige palette: deep navy, slate gray, rich emerald, warm beige, and crisp white',
-        camera: 'Steady tripod or stabilized slider shot, balanced rule-of-thirds composition with generous negative space for typography'
-      };
-    }
-
-    // Food, Culinary & Hospitality
-    if (/\b(food|culinary|chef|baker|cooking|kitchen|restaurant|cafe|coffee|barista|dish|recipe|gourmet|organic food)\b/.test(s)) {
-      return {
-        role: 'Artisan chef, professional barista, baker, or passionate culinary specialist',
-        activity: 'Artfully plating gourmet cuisine, pulling an artisanal espresso shot, or preparing fresh organic farm-to-table ingredients',
-        objects: 'Professional chef knives, copper cookware, espresso portafilter, fresh vibrant herbs, artisanal ceramic plating',
-        relationships: 'Intimate, focused mastery of craft between artisan creator, fresh ingredients, and sensory presentation',
-        environment: 'Warm industrial modern restaurant kitchen, artisan cafe espresso bar, or rustic wooden culinary studio',
-        lighting: 'Warm, appetizing directional lighting with soft side-raking highlights accentuating food texture, freshness, and steam',
-        niche: 'Food & beverage, gourmet hospitality, culinary arts, restaurant branding, and lifestyle dining',
-        palette: 'Warm appetizing palette: rich terracotta, espresso brown, warm honey, olive green, and cream white',
-        camera: 'Intimate macro or medium close-up, shallow optical depth of field, gentle slow-motion emphasis on texture'
-      };
-    }
-
-    // Nature, Sustainability & Green Energy
-    if (/\b(eco|green|solar|wind|sustainable|environment|recycle|nature|agriculture|farmer|harvest|forest|mountain|clean energy)\b/.test(s)) {
-      return {
-        role: 'Clean energy technician, sustainable agricultural grower, or environmental conservationist',
-        activity: 'Inspecting solar arrays, cultivating organic crops, or monitoring clean ecological systems',
-        objects: 'Photovoltaic solar panels, modern wind turbine blades, sustainable farming tools, lush healthy botanical saplings',
-        relationships: 'Positive, harmonious connection between forward-thinking human technology and natural environmental health',
-        environment: 'Expansive open-air solar farm, organic agricultural greenhouse, or pristine natural landscape under open skies',
-        lighting: 'Natural golden hour or bright morning sun, rich natural specular reflections, and vibrant organic shadows',
-        niche: 'Renewable energy, sustainability, environmental conservation, clean tech, and ESG reporting',
-        palette: 'Ecological palette: vibrant leaf green, sky blue, solar amber, earthy taupe, and clean white',
-        camera: 'Expansive wide-angle or smooth aerial drone sweep, grounded horizon, breathing natural space'
-      };
-    }
-
-    // Fitness, Wellness & Sports
-    if (/\b(fitness|athlete|workout|gym|running|runner|trainer|yoga|wellness|exercise|sport|marathon)\b/.test(s)) {
-      return {
-        role: 'Dedicated athlete, certified fitness instructor, or focused wellness practitioner',
-        activity: 'Performing intense athletic training, executing mindful yoga poses, or maintaining disciplined cardio conditioning',
-        objects: 'Clean professional training gear, kettlebells, yoga mat, breathable athletic apparel, water bottle',
-        relationships: 'Empowered, self-disciplined determination focused on vitality, resilience, and personal physical health',
-        environment: 'Minimalist industrial gym with natural brick accents, modern boutique wellness studio, or scenic sunrise outdoor track',
-        lighting: 'Dramatic athletic rim lighting, high-contrast directional key light emphasizing muscle definition, sweat sheen, and energy',
-        niche: 'Fitness, sports performance, wellness lifestyle, athletic apparel marketing, and health motivation',
-        palette: 'Athletic vitality palette: energetic charcoal, vibrant electric orange, athletic teal, and stark pure white',
-        camera: 'Dynamic tracking gimbal shot at subject eye level, crisp shutter speed freezing kinetic motion'
-      };
-    }
-
-    // Default Commercial
-    return {
-      role: 'Subject strictly dictated by the source concept and commercial context',
-      activity: 'Authentic, purposeful commercial activity embodying the exact theme of the source concept',
-      objects: 'Believable, domain-specific props, tools, or interface components essential to the theme',
-      relationships: 'Logical, engaging, and commercially versatile relationship between subject and context',
-      environment: 'Contextually authentic real-world or studio environment specifically required by the source concept',
-      lighting: 'Balanced professional commercial lighting, natural color temperature, and clear subject separation',
-      niche: 'Commercial advertising, marketing campaigns, editorial publication, and stock licensing',
-      palette: 'Harmonious commercial palette: balanced primary tones, versatile neutrals, and tasteful contrast accents',
-      camera: 'Professional commercial framing, balanced proportions, and deliberate negative space for copy placement'
-    };
+  function deriveSubtitle(concept, context, niche){
+    const text = (concept + ' ' + context + ' ' + (niche||'')).toLowerCase();
+    if (/e-commerce|shop|cart|checkout|store|retail|buy/.test(text)) return 'E-COMMERCE UI/UX ASSET';
+    if (/ai|chatbot|assistant|bot|virtual/.test(text)) return 'CONVERSATIONAL AI & UI/UX ASSET';
+    if (/cybersecurity|security|shield|lock|defense|network/.test(text)) return 'IT SECURITY & ENTERPRISE ASSET';
+    if (/doctor|medical|health|clinic|nurse|patient/.test(text)) return 'HEALTHCARE & CLINICAL ASSET';
+    if (/food|chef|cooking|culinary|restaurant|cafe/.test(text)) return 'CULINARY & HOSPITALITY ASSET';
+    if (/solar|eco|energy|green|sustainable/.test(text)) return 'CLEAN ENERGY & ESG ASSET';
+    if (/finance|bank|money|budget|investment/.test(text)) return 'FINTECH & FINANCIAL ASSET';
+    if (/fitness|gym|workout|athlete|sport/.test(text)) return 'FITNESS & WELLNESS ASSET';
+    return 'COMMERCIAL STOCK ASSET';
   }
 
-  function extractCommercialPurpose(sourceConcept, sourceContext, intent){
-    if (intent && intent.length > 10) return intent;
-    const s = (sourceConcept + ' ' + sourceContext).toLowerCase();
-    if (s.includes('health') || s.includes('doctor') || s.includes('medical')) {
-      return 'Healthcare marketing campaigns, hospital advertising, clinical software presentations, and medical wellness licensing.';
+  function deriveSemanticDetails(concept, context){
+    const s = (concept + ' ' + context).toLowerCase();
+
+    // 1. E-Commerce & Shopping Cart
+    if (/e-commerce|cart|checkout|shop|store/.test(s)) {
+      return {
+        conceptPhrase: 'a shopping cart checkout icon',
+        primarySubject: 'Shopping cart icon',
+        coreFunction: 'E-commerce checkout and online shopping',
+        visualIdentity: 'A recognizable shopping cart symbol',
+        commercialContext: 'Digital retail, online shopping, and e-commerce interface design',
+        intendedUsers: 'UI/UX designers, web designers, application developers, and digital product designers',
+        intendedApplication: 'Checkout buttons, shopping interface elements, website navigation, and mobile application UI',
+        subjectShort: 'shopping cart icon',
+        themeWord: 'checkout and online shopping',
+        structuralElements: 'appropriate wheels, basket structure, and handle',
+        optionalCues: 'a simple checkmark or minimal checkout-related symbol',
+        unrelatedEnvironments: 'shopping environments, storefronts',
+        compositionType: 'icon',
+        domainName: 'e-commerce',
+        domainPalette: 'vibrant modern blue, clean emerald green, charcoal slate, and crisp white',
+        camera: 'Clean frontal or isometric perspective with balanced proportions',
+        lighting: 'Clean, even high-contrast commercial studio lighting',
+        usability: [
+          'E-commerce website interfaces.',
+          'Shopping cart and checkout buttons.',
+          'Mobile application interfaces.',
+          'UI/UX design systems.',
+          'Digital retail platforms.',
+          'Web design projects.'
+        ]
+      };
     }
-    if (s.includes('ai') || s.includes('tech') || s.includes('software') || s.includes('bot') || s.includes('cloud')) {
-      return 'B2B software marketing, AI product landing pages, tech startup branding, and enterprise IT promotional collateral.';
+
+    // 2. AI & Chatbot Technology
+    if (/ai|chatbot|assistant|bot|virtual/.test(s)) {
+      return {
+        conceptPhrase: 'an AI assistant chatbot visual asset',
+        primarySubject: 'AI assistant or chatbot technology',
+        coreFunction: 'Automated conversational assistance, user support, and intelligent communication',
+        visualIdentity: 'An intelligent, friendly, and recognizable AI assistant or chatbot symbol',
+        commercialContext: 'Artificial intelligence platforms, automated customer support, and modern tech software',
+        intendedUsers: 'Software developers, UI/UX designers, technology companies, and digital product teams',
+        intendedApplication: 'AI chat interfaces, customer support buttons, tech mobile applications, and SaaS platforms',
+        subjectShort: 'AI assistant chatbot',
+        themeWord: 'conversational assistance',
+        structuralElements: 'clean digital interface cards, conversational speech bubbles, and intelligent focal elements',
+        optionalCues: 'subtle digital sparkle cues or modern audio wave indicators',
+        unrelatedEnvironments: 'industrial factory machinery or unrelated heavy hardware',
+        compositionType: 'tech visual',
+        domainName: 'conversational AI and software',
+        domainPalette: 'corporate blue, vibrant cyan, deep navy, neutral white, with subtle purple or teal accents',
+        camera: 'Eye-level modern commercial framing with prominent center focus',
+        lighting: 'High-tech commercial lighting with soft cyan-blue glow and clean rim separation',
+        usability: [
+          'AI customer service platforms and web applications.',
+          'Mobile conversational UI/UX interface components.',
+          'SaaS technology marketing campaigns and product landing pages.',
+          'Corporate software presentations and technical whitepapers.',
+          'Digital onboarding flows for automated customer support tools.',
+          'Microstock contributor portfolios and tech asset catalogs.'
+        ]
+      };
     }
-    if (s.includes('business') || s.includes('finance') || s.includes('bank') || s.includes('corporate')) {
-      return 'Corporate annual reports, fintech marketing, banking promotional materials, and enterprise website visual assets.';
+
+    // 3. Healthcare & Medical
+    if (/doctor|medical|health|clinic|nurse|patient/.test(s)) {
+      return {
+        conceptPhrase: 'a modern healthcare and medical clinical asset',
+        primarySubject: 'Healthcare professional and modern clinical care',
+        coreFunction: 'Medical diagnosis, compassionate patient consultation, and healthcare service',
+        visualIdentity: 'A credible healthcare specialist engaging in authentic medical interaction',
+        commercialContext: 'Clinical medicine, hospital communications, telemedicine, and wellness campaigns',
+        intendedUsers: 'Healthcare marketers, medical publishers, clinic administrators, and UI/UX designers',
+        intendedApplication: 'Healthcare website hero sections, telemedicine app interfaces, and medical marketing materials',
+        subjectShort: 'healthcare specialist',
+        themeWord: 'clinical care and consultation',
+        structuralElements: 'authentic clinical tools, clean modern stethoscope, and digital medical charts',
+        optionalCues: 'a digital tablet displaying patient diagnostic charts',
+        unrelatedEnvironments: 'fictional dramatic sci-fi laboratories or fantasy settings',
+        compositionType: 'clinical commercial',
+        domainName: 'healthcare and medicine',
+        domainPalette: 'sterile medical cyan, deep trust navy, soft mint green, pure white, and gentle coral accents',
+        camera: 'Eye-level stable framing with gentle depth of field emphasizing human empathy',
+        lighting: 'Clean, high-CRI soft medical daylight with balanced ambient fill',
+        usability: [
+          'Hospital and healthcare system advertising campaigns.',
+          'Telemedicine application interfaces and patient portals.',
+          'Pharmaceutical, wellness, and medical insurance collateral.',
+          'Editorial healthcare publications and medical articles.',
+          'Corporate healthcare presentations and patient education guides.',
+          'Commercial stock licensing for medical and wellness industries.'
+        ]
+      };
     }
-    if (s.includes('food') || s.includes('culinary') || s.includes('coffee') || s.includes('restaurant')) {
-      return 'Food and beverage advertising, restaurant menu design, culinary packaging, and hospitality promotional campaigns.';
+
+    // 4. Clean Energy & Solar
+    if (/solar|eco|energy|green|sustainable/.test(s)) {
+      return {
+        conceptPhrase: 'a clean renewable solar energy commercial asset',
+        primarySubject: 'Solar energy technology and sustainable clean power',
+        coreFunction: 'Solar energy generation, environmental conservation, and clean tech monitoring',
+        visualIdentity: 'Photovoltaic solar arrays and sustainable clean technology in harmonious nature',
+        commercialContext: 'Renewable energy, sustainability initiatives, and corporate ESG reporting',
+        intendedUsers: 'Clean tech companies, sustainability consultants, environmental organizations, and media editors',
+        intendedApplication: 'Corporate sustainability reports, clean energy commercials, and environmental campaign websites',
+        subjectShort: 'solar energy asset',
+        themeWord: 'sustainability and clean energy',
+        structuralElements: 'photovoltaic solar panels, clean modern framing, and vibrant natural surroundings',
+        optionalCues: 'clean energy telemetry indicators or environmental sustainability icons',
+        unrelatedEnvironments: 'industrial pollution or fossil fuel extraction sites',
+        compositionType: 'environmental commercial',
+        domainName: 'clean energy and sustainability',
+        domainPalette: 'fresh leaf green, solar amber, sky blue, earthy taupe, and pristine clean white',
+        camera: 'Expansive wide-angle or smooth aerial drone sweep at balanced horizon',
+        lighting: 'Natural golden hour or crisp morning sunlight with rich natural specular reflections',
+        usability: [
+          'Corporate ESG reports and clean energy marketing campaigns.',
+          'Renewable energy website headers and commercial presentations.',
+          'Environmental awareness initiatives and green tech brochures.',
+          'Social media sustainability campaigns and educational visuals.',
+          'Digital media articles on climate technology and clean power.',
+          'Commercial stock licensing across green business catalogs.'
+        ]
+      };
     }
-    if (s.includes('eco') || s.includes('solar') || s.includes('energy') || s.includes('sustainable')) {
-      return 'Sustainability reports, clean energy commercials, environmental awareness campaigns, and corporate ESG visual communications.';
-    }
-    return 'Commercial advertising campaigns, corporate decks, modern website hero banners, and high-value stock licensing.';
+
+    // 5. Default Commercial Stock Asset
+    return {
+      conceptPhrase: concept,
+      primarySubject: concept,
+      coreFunction: 'Clear visual communication of ' + concept + ' for commercial stock licensing',
+      visualIdentity: 'A professional, immediately recognizable visual symbol representing ' + concept,
+      commercialContext: 'Commercial advertising, marketing campaigns, digital design, and stock licensing',
+      intendedUsers: 'Creative directors, marketing professionals, graphic designers, and content creators',
+      intendedApplication: 'Digital marketing collateral, website hero sections, and commercial presentations',
+      subjectShort: concept,
+      themeWord: concept,
+      structuralElements: 'authentic domain-specific components and balanced proportional geometry',
+      optionalCues: 'subtle contextual accents reinforcing the core concept',
+      unrelatedEnvironments: 'unrelated visual clutter or distracting decorative objects',
+      compositionType: 'commercial asset',
+      domainName: 'commercial stock design',
+      domainPalette: 'harmonious primary tones, versatile neutral grays, and tasteful contrast accents',
+      camera: 'Professional commercial framing with balanced proportions and deliberate negative space',
+      lighting: 'Balanced professional commercial lighting with natural color temperature',
+      usability: [
+        'Modern digital advertising campaigns and marketing landing pages.',
+        'Website hero sections, blog banners, and application UI components.',
+        'Social media promotional graphics and content creation.',
+        'Corporate decks, annual reports, and investor presentations.',
+        'Commercial print publications, merchandise, and editorial features.',
+        'Professional microstock marketplace catalogs (Adobe Stock, Freepik, Shutterstock).'
+      ]
+    };
   }
 
   // ==========================================
@@ -4068,215 +4110,232 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
   // ==========================================
   function buildUniversalVectorPrompt(item, assetProfile, formatInfo){
     const sourceConcept = cleanText(item?.niche || item?.idea || item?.title || item?.keyword || 'Commercial vector illustration concept', 300);
-    const sourceContext = cleanText(item?.description || item?.why || item?.sourceTrendQuery || item?.source_query || ('Sangat relevan untuk ilustrasi ' + sourceConcept + ' pada kebutuhan komersial, pemasaran, dan antarmuka aplikasi.'), 400);
-    const intent = cleanText(item?.commercial_intent || item?.intent || '', 300);
-    const domain = extractSemanticDomain(sourceConcept + ' ' + sourceContext);
-    const commercialPurpose = extractCommercialPurpose(sourceConcept, sourceContext, intent);
-    const isTransparentFmt = formatInfo.key === 'SVG' || formatInfo.key === 'PNG Transparan';
+    const sourceContext = cleanText(item?.description || item?.why || item?.sourceTrendQuery || item?.source_query || ('Responds to the needs of UI/UX designers seeking a clean, professional, easily integrable vector illustration for digital interfaces.'), 400);
+    const niche = cleanText(item?.niche || '', 100);
+    const sem = deriveSemanticDetails(sourceConcept, sourceContext);
+    const subtitle = deriveSubtitle(sourceConcept, sourceContext, niche);
+    const upperConcept = sourceConcept.toUpperCase().replace(/[.]+$/, '');
 
     const blocks = [
       '# PREMIUM COMMERCIAL STOCK VECTOR ILLUSTRATION',
-      '## UNIVERSAL VECTOR PRODUCTION — STRICT SOURCE MEANING PRESERVATION',
+      '## ' + upperConcept + ' — ' + subtitle,
+      '### UNIVERSAL SOURCE MEANING PRESERVATION — PROFILE-ADAPTIVE PRODUCTION',
       '',
       '### 1. PRIMARY OBJECTIVE',
-      'Create a premium, original commercial stock vector illustration based strictly on the supplied source concept.',
       '',
-      '**SOURCE CONCEPT:**',
-      sourceConcept + '.',
+      'Create a premium, original commercial stock vector illustration representing ' + sem.conceptPhrase + ', specifically designed for ' + sem.intendedApplication + '.',
       '',
-      '**SOURCE CONTEXT:**',
-      sourceContext + '.',
+      '**SOURCE CONCEPT:** ' + sourceConcept + (sourceConcept.endsWith('.') ? '' : '.'),
       '',
-      '**COMMERCIAL PURPOSE:**',
-      commercialPurpose + '.',
+      '**SOURCE CONTEXT:** ' + sourceContext + (sourceContext.endsWith('.') ? '' : '.'),
       '',
-      '**ASSET PROFILE:** ' + assetProfile + '.',
-      '**TARGET CONTAINER & FORMAT:** ' + formatInfo.displayName + '.',
+      'The final artwork must preserve the exact semantic meaning and commercial purpose of the source concept.',
       '',
-      'The final artwork must unmistakably communicate the original source concept.',
-      'Preserve its specific niche, subject, technological identity, function, objects, relationships, industry, and intended commercial applications.',
-      'Do not generalize, replace, dilute, or reinterpret the source into an unrelated generic technology illustration.',
+      'Do not replace, generalize, dilute, reinterpret, or introduce an unrelated visual concept.',
       '',
-      '### 2. STRICT SEMANTIC PRESERVATION',
-      'Before creating the illustration, identify the essential semantic elements:',
-      '- Main subject: ' + sourceConcept + '.',
-      '- Technological / Professional identity: ' + domain.role + '.',
-      '- Primary function / activity: ' + domain.activity + '.',
-      '- Supporting objects: ' + domain.objects + '.',
-      '- Relationships: ' + domain.relationships + '.',
-      '- Commercial niche: ' + domain.niche + '.',
+      '### 2. STRICT SOURCE MEANING PRESERVATION',
       '',
-      'All essential elements must remain visually recognizable.',
-      'The artwork must communicate the concept even without its title or metadata.',
-      'Do not introduce unrelated technologies, professions, or decorative objects that weaken the original meaning.',
+      'Preserve all essential semantic components of the original concept:',
       '',
-      '### 3. VECTOR ILLUSTRATION STYLE',
-      'Produce genuine vector-style artwork, not a photograph, photorealistic rendering, or raster image disguised as vector art.',
-      'Use:',
-      '- Clean, precise vector shapes.',
-      '- Smooth Bézier curves.',
-      '- Well-defined geometric forms.',
-      '- Consistent stroke widths.',
-      '- Carefully controlled outlines.',
-      '- Smooth color transitions where appropriate.',
-      '- Clean layered shapes.',
-      '- Professional color relationships.',
-      '- Balanced proportions.',
-      '- Crisp, clearly defined edges.',
-      '- Visually coherent vector geometry.',
+      '- **Primary subject:** ' + sem.primarySubject + '.',
+      '- **Core function:** ' + sem.coreFunction + '.',
+      '- **Visual identity:** ' + sem.visualIdentity + '.',
+      '- **Commercial context:** ' + sem.commercialContext + '.',
+      '- **Intended users:** ' + sem.intendedUsers + '.',
+      '- **Intended application:** ' + sem.intendedApplication + '.',
       '',
-      'The illustration should look professionally designed and suitable for premium commercial stock licensing.',
-      'Avoid excessive complexity, inconsistent outlines, rough edges, unnecessary gradients, and poorly constructed shapes.',
+      'The ' + sem.subjectShort + ' must remain the dominant and immediately recognizable visual element.',
       '',
-      '### 4. SUBJECT AND VISUAL REPRESENTATION',
-      'Represent the ' + sourceConcept + ' concept using a visually clear and immediately recognizable combination of relevant elements.',
-      'Possible visual elements include:',
-      '- An original primary subject representation or iconic symbolic character.',
-      '- ' + domain.objects + '.',
-      '- Clean functional indicators and domain-specific interaction cues.',
-      '- Modern interface or contextual environment framing.',
+      'Supporting elements, if included, must reinforce the ' + sem.themeWord + ' meaning rather than introduce a different concept.',
       '',
-      'Select only elements that genuinely strengthen the source concept.',
-      '**IMPORTANT:**',
-      '- Do not introduce human characters unless they materially support the source concept.',
-      '- Do not introduce additional people merely for decoration.',
-      '- If a character or mascot is used, make its design original, generic, and visually distinct.',
-      '- Avoid designs resembling recognizable copyrighted mascots, commercial brand identities, or existing proprietary characters.',
-      '- Keep the core function and visual meaning immediately understandable.',
+      '### 3. ASSET PROFILE — VECTOR ILLUSTRATION',
       '',
-      '### 5. COMPOSITION AND LAYOUT',
-      'Use a professional commercial vector composition.',
-      'Prioritize:',
-      '- Clear primary subject hierarchy.',
-      '- Strong visual recognition.',
-      '- Balanced proportions.',
-      '- Natural spatial relationships.',
-      '- Appropriate spacing between elements.',
-      '- Clean geometric organization.',
+      '**Selected Asset Profile: ' + assetProfile + '**',
+      '',
+      'Use this profile exclusively to determine the visual production technique and presentation characteristics.',
+      '',
+      'The artwork must exhibit professional vector illustration properties:',
+      '',
+      '- Clean geometric construction.',
+      '- Precise, smooth Bézier curves.',
+      '- Consistent stroke thickness.',
+      '- Accurate proportions and symmetrical alignment where appropriate.',
+      '- Clearly defined shapes and contours.',
+      '- Harmonious, controlled color palette.',
+      '- Crisp edges without pixelation.',
+      '- Scalable graphic appearance.',
       '- Consistent visual weight.',
-      '- Appropriate negative space for commercial copy and headline text.',
-      '- Professional commercial presentation.',
+      '- Professional commercial stock illustration aesthetics.',
       '',
-      'Use centered, isolated, balanced, or asymmetric compositions according to the source concept.',
-      'Do not force a composition that weakens the meaning.',
-      'Keep essential visual elements fully visible.',
-      'Avoid unnecessary overlapping, awkward cropping, excessive decorative elements, or visually confusing arrangements.',
+      'Do not generate photographic imagery, photorealistic objects, realistic human anatomy, photographic skin textures, or camera-based visual effects.',
       '',
-      '### 6. COLOR AND VISUAL DESIGN',
-      'Use a sophisticated color palette appropriate for the concept: ' + domain.palette + '.',
-      'Colors must remain harmonious, balanced, and commercially versatile.',
-      'Avoid excessive neon, uncontrolled glow, extreme saturation, and overly complicated color transitions.',
-      'Do not use a predetermined palette if the source concept or requested visual reference requires another direction.',
+      '### 4. SUBJECT DESIGN AND VISUAL COMPOSITION',
       '',
-      '### 7. BACKGROUND AND TRANSPARENCY',
-      isTransparentFmt
-        ? '**A. Transparent Background (Primary Mode):**\n- Isolated vector artwork on a clean, pure transparent canvas.\n- Zero background bounding boxes, zero simulated checkerboard patterns.\n- Optimized for seamless UI overlay, web placement, and responsive layouts.'
-        : '**A. Clean Isolated Canvas:**\n- Isolated vector artwork on a clean, solid background (white, subtle neutral, or transparent canvas).\n- Balanced composition suitable for versatile stock licensing and commercial use.',
+      'Create a clean, recognizable ' + sem.subjectShort + '.',
       '',
-      'When transparency is requested, preserve genuine alpha transparency in supported output formats.',
-      'Do not simulate transparency using a checkerboard pattern.',
+      'Design requirements:',
       '',
-      '### 8. VECTOR GEOMETRY AND TECHNICAL INTEGRITY',
-      'Construct the artwork with genuine editable vector elements.',
-      'Requirements:',
-      '- Clean vector paths.',
-      '- Accurate Bézier control points.',
-      '- Consistent stroke properties.',
-      '- Properly closed shapes where required.',
-      '- Correct object layering.',
-      '- Organized element grouping.',
-      '- Consistent alignment.',
-      '- Clean intersections.',
-      '- No malformed paths.',
-      '- No accidental overlapping artifacts.',
-      '- No broken or unintended clipping.',
-      '- No unnecessary embedded raster imagery.',
+      '- ' + sem.subjectShort + ' must be the primary focal point.',
+      '- Use a simple, recognizable silhouette.',
+      '- Include ' + sem.structuralElements + '.',
+      '- Maintain accurate geometric relationships between components.',
+      '- Use clean and controlled outlines or solid shapes.',
+      '- Ensure visual clarity at both small and large display sizes.',
+      '- Maintain balanced proportions and visual hierarchy.',
+      '- Avoid unnecessary decorative elements.',
+      '- Avoid excessive complexity or overcrowded composition.',
       '',
-      'Use scalable vector geometry that maintains visual quality at different sizes.',
-      'Where possible, maintain editable text and shape elements. Convert text to outlines only when required for reliable portability and font independence.',
+      'Optional cues, such as ' + sem.optionalCues + ', may be included only when they strengthen the original concept.',
       '',
-      '### 9. COMMERCIAL STOCK QUALITY',
-      'The illustration must be suitable for:',
-      '- Modern digital advertising campaigns.',
-      '- Website hero sections and application onboarding graphics.',
-      '- SaaS promotional graphics and marketing collateral.',
-      '- Corporate decks, whitepapers, and presentation graphics.',
-      '- Microstock contributor portfolios (Adobe Stock, Freepik, Shutterstock).',
-      '- Commercial stock licensing.',
+      'Do not introduce unrelated objects, people, ' + sem.unrelatedEnvironments + ', or lifestyle scenes.',
       '',
-      'Prioritize immediate concept recognition, professional visual hierarchy, originality, clean execution, and practical design versatility.',
-      'Do not make the illustration generic simply to increase its commercial applications.',
+      '### 5. COMPOSITION AND SPATIAL ARRANGEMENT',
+      '',
+      'Use a balanced, intentional, isolated ' + sem.compositionType + ' composition.',
+      '',
+      '- Position the primary visual centrally.',
+      '- Maintain sufficient whitespace around the artwork.',
+      '- Keep the complete illustration inside the canvas.',
+      '- Avoid cropping or cutting off any component.',
+      '- Maintain a visually balanced silhouette.',
+      '- Ensure the artwork remains recognizable when scaled down.',
+      '- Avoid unnecessary visual clutter.',
+      '',
+      'The composition must prioritize practical integration into professional ' + sem.domainName + ' interfaces.',
+      '',
+      '### 6. COLOR AND GRAPHIC STYLE',
+      '',
+      'Use a professional, commercially versatile color palette.',
+      '',
+      '- Choose harmonious colors suitable for modern ' + sem.domainName + ' interfaces: ' + sem.domainPalette + '.',
+      '- Maintain sufficient contrast between the primary subject and its background.',
+      '- Use consistent color relationships.',
+      '- Avoid excessive gradients, textures, shadows, and decorative effects.',
+      '- Avoid unnecessary neon colors or artificial glow.',
+      '- Use flat colors or subtle vector gradients only when they improve the artwork.',
+      '- Ensure the design remains visually effective against a white background.',
+      '',
+      'The final illustration should look modern, clean, timeless, and suitable for professional commercial stock licensing.',
+      '',
+      '### 7. BACKGROUND REQUIREMENTS',
+      '',
+      '**Preferred background:** Pure white or transparent (with genuine transparent alpha in SVG / PNG).',
+      '',
+      '- Keep the visual artwork isolated.',
+      '- Do not introduce unnecessary environments.',
+      '- Avoid photographic backgrounds.',
+      '- Avoid textures, patterns, and distracting decorative elements.',
+      '- Ensure clean separation between the artwork and background.',
+      '',
+      'When transparency is supported, preserve genuine transparent alpha rather than simulating transparency with a checkerboard pattern.',
+      '',
+      '### 8. VECTOR QUALITY CONTROL',
+      '',
+      'The final artwork must satisfy professional vector production standards.',
+      '',
+      'Ensure:',
+      '',
+      '- Clean and closed vector paths where appropriate.',
+      '- Smooth curves and precise anchor points.',
+      '- Consistent stroke alignment.',
+      '- Accurate shape intersections.',
+      '- No malformed geometry.',
+      '- No accidental overlapping shapes.',
+      '- No duplicated components.',
+      '- No stray anchor points.',
+      '- No broken outlines.',
+      '- No unwanted gaps.',
+      '- No pixelated edges.',
+      '- No visual artifacts.',
+      '- No unintended clipping.',
+      '- No inconsistent line weights.',
+      '',
+      'All components must form a cohesive and technically clean vector illustration.',
+      '',
+      '### 9. COMMERCIAL USABILITY',
+      '',
+      'The artwork must be suitable for:',
+      '',
+      sem.usability.map(u => '- ' + u).join('\n'),
+      '- Commercial presentations.',
+      '- Professional stock illustration marketplaces.',
+      '',
+      'Prioritize clarity, flexibility, scalability, and practical integration.',
+      '',
+      'The design must remain useful across different interface sizes and layouts.',
       '',
       '### 10. COMMERCIAL IP AND BRAND SAFETY',
-      'Create a completely original vector illustration.',
+      '',
+      'Create a completely original visual design.',
+      '',
       'Do not reproduce, imitate, or closely resemble:',
+      '',
       '- Existing company logos.',
-      '- Recognizable brand mascots or proprietary characters.',
+      '- Registered trademarks.',
+      '- Proprietary brand symbols.',
+      '- Recognizable corporate identities.',
       '- Copyrighted characters.',
-      '- Commercial application interfaces.',
-      '- Proprietary icons or symbols.',
-      '- Distinctive branded UI designs.',
-      '- Protected corporate visual identities.',
+      '- Distinctive protected commercial designs.',
+      '- Branded application interfaces.',
+      '- Existing proprietary icon designs.',
       '',
-      'All devices, interfaces, symbols, characters, and design elements must be original, generic, and brand-free.',
-      'Do not include logos, trademarks, brand names, watermarks, recognizable branded interfaces, or unnecessary readable text.',
-      'Use fictional interface content and original visual symbols where appropriate.',
+      'Do not include logos, trademarks, brand names, watermarks, or recognizable corporate identities.',
       '',
-      '### 11. VISUAL DEFECT PREVENTION',
-      'Avoid:',
-      '- Distorted vector geometry.',
-      '- Inconsistent proportions.',
-      '- Broken outlines.',
-      '- Uneven stroke widths.',
-      '- Unintentional gaps.',
-      '- Poorly aligned elements.',
-      '- Unclean intersections.',
-      '- Accidental duplicate shapes.',
-      '- Unintended clipping.',
-      '- Pixelated edges.',
-      '- Unnecessary raster effects.',
-      '- Excessive gradients.',
-      '- Uncontrolled glow.',
-      '- Unreadable interface elements.',
-      '- Unnecessary text.',
-      '- Copyrighted visual references.',
+      'All graphic elements must be generic, original, and commercially independent.',
       '',
-      'Maintain consistent design language throughout the illustration.',
+      '### 11. MOTION REQUIREMENTS',
       '',
-      '### 12. TARGET OUTPUT AND FORMAT RESOLUTION',
-      '**Primary Asset Profile:** ' + assetProfile + '.',
+      '**Asset type:** Static vector illustration.',
+      '',
+      '- No animation.',
+      '- No implied movement.',
+      '- No motion blur.',
+      '- No dynamic environmental effects.',
+      '- All visual components must remain stable.',
+      '',
+      '### 12. OUTPUT FORMAT AND TECHNICAL SPECIFICATIONS',
+      '',
+      '**Primary target:** Editable vector artwork.',
+      '',
       '**Target Format Selection:** ' + formatInfo.displayName + '.',
-      formatInfo.conflictNote ? ('**TECHNICAL COMPATIBILITY NOTE:**\n' + formatInfo.conflictNote) : null,
+      formatInfo.conflictNote ? ('\n**TECHNICAL COMPATIBILITY NOTE:**\n' + formatInfo.conflictNote + '\n') : '',
       '**Technical Format Specifications:**',
       formatInfo.specs,
       '',
-      'Never claim that a raster image is an editable vector file.',
-      'If the generation system cannot produce genuine SVG or EPS files directly, generate the artwork as a visual reference and use a separate vectorization or export workflow to create the actual vector deliverables.',
+      'Preferred export formats:',
       '',
-      '### 13. FINAL QUALITY CONTROL',
-      'Before finalizing, validate:',
-      '- Semantic Accuracy: Does the artwork clearly represent ' + sourceConcept + '?',
-      '- Vector Quality: Are shapes clean, scalable, and Bézier curves consistent?',
-      '- Commercial Quality: Is the visual original, brand-free, and suitable for commercial licensing?',
-      '- Technical Quality: Is vector geometry pristine without unnecessary rasterization?',
+      '- EPS — primary vector delivery format.',
+      '- SVG — scalable and editable vector format.',
+      '- PDF — vector-preserving document format.',
       '',
-      '### 14. FINAL PRIORITY HIERARCHY',
-      '1. Exact preservation of source meaning.',
-      '2. Accurate representation of the core concept and functional domain.',
-      '3. Professional vector illustration quality.',
-      '4. Clear visual composition and hierarchy.',
-      '5. Originality and IP safety.',
-      '6. Editable and scalable vector construction.',
-      '7. Commercial versatility.',
-      '8. Technical export integrity.',
+      'Optional preview:',
       '',
-      'No lower-priority requirement may compromise a higher-priority requirement.',
+      '- High-resolution PNG.',
+      '- Transparent background when supported.',
+      '- White-background preview when required.',
       '',
-      '### FINAL EXECUTION INSTRUCTION',
-      'Create a premium, original, professionally designed commercial stock vector illustration representing: **' + sourceConcept + '**.',
-      'The artwork must communicate ' + commercialPurpose + '.',
-      'Preserve the original commercial meaning while optimizing visual clarity, vector construction, originality, and stock-market usability.',
-      '**CREATE GENUINE VECTOR ARTWORK. PRESERVE THE SOURCE CONCEPT. NEVER SUBSTITUTE PHOTOREALISM FOR VECTOR DESIGN.**'
+      'Maintain clean vector paths and preserve the original artwork proportions.',
+      '',
+      'Do not describe a raster-only image as an editable vector file. If the image-generation system cannot produce actual vector files, provide a high-resolution raster preview and treat vector conversion/export as a separate production step.',
+      '',
+      '### 13. FINAL VALIDATION',
+      '',
+      'Before finalizing, verify that:',
+      '',
+      '1. The image communicates ' + sem.themeWord + ' immediately.',
+      '2. The original source meaning remains unchanged.',
+      '3. The artwork follows the Vector Illustration profile.',
+      '4. The composition is clean, balanced, and isolated.',
+      '5. The ' + sem.subjectShort + ' is recognizable at small interface sizes.',
+      '6. No unnecessary people or environmental elements are introduced.',
+      '7. The artwork contains no brand identity or protected logo.',
+      '8. The vector construction is clean and technically consistent.',
+      '9. The output format is accurately identified.',
+      '10. The final asset is commercially usable and professionally presented.',
+      '',
+      '**FINAL DIRECTIVE:**',
+      '',
+      'Produce a premium, original, professionally designed ' + sem.subjectShort + ' vector illustration that faithfully preserves the source concept and is optimized for modern ' + sem.domainName + ' integration and commercial stock licensing.'
     ];
 
     return blocks.filter(Boolean).join('\n').trim();
@@ -4288,90 +4347,146 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
   function buildUniversalPhotoPrompt(item, assetProfile, formatInfo){
     const sourceConcept = cleanText(item?.niche || item?.idea || item?.title || item?.keyword || 'Commercial stock photography concept', 300);
     const sourceContext = cleanText(item?.description || item?.why || item?.sourceTrendQuery || item?.source_query || ('Authentic commercial stock photograph representing ' + sourceConcept + ' for editorial, commercial advertising, and marketing.'), 400);
-    const intent = cleanText(item?.commercial_intent || item?.intent || '', 300);
-    const domain = extractSemanticDomain(sourceConcept + ' ' + sourceContext);
-    const commercialPurpose = extractCommercialPurpose(sourceConcept, sourceContext, intent);
+    const niche = cleanText(item?.niche || '', 100);
+    const sem = deriveSemanticDetails(sourceConcept, sourceContext);
+    const subtitle = deriveSubtitle(sourceConcept, sourceContext, niche);
+    const upperConcept = sourceConcept.toUpperCase().replace(/[.]+$/, '');
 
     const blocks = [
       '# PREMIUM COMMERCIAL STOCK PHOTOGRAPHY',
-      '## PROFESSIONAL COMMERCIAL PRODUCTION — STRICT SOURCE PRESERVATION',
+      '## ' + upperConcept + ' — ' + subtitle,
+      '### UNIVERSAL SOURCE MEANING PRESERVATION — PROFILE-ADAPTIVE PRODUCTION',
       '',
-      '### 1. ROLE AND OBJECTIVE',
-      'Act as a world-class commercial advertising photographer, director of photography, casting director, and stock-licensing specialist. Create a premium, photorealistic commercial stock photograph based strictly on the supplied source concept without altering semantic meaning, subject identity, profession, activity, niche, or intended commercial purpose.',
+      '### 1. PRIMARY OBJECTIVE',
       '',
-      '### 2. DYNAMIC SOURCE INPUT — SOURCE OF TRUTH',
-      '**SOURCE CONCEPT:** ' + sourceConcept,
-      '**SOURCE CONTEXT / DESCRIPTION:** ' + sourceContext,
-      '**COMMERCIAL PURPOSE / INTENDED USE:** ' + commercialPurpose,
-      '**ASSET PROFILE:** ' + assetProfile,
-      '**TARGET CONTAINER & FORMAT:** ' + formatInfo.displayName,
+      'Create a premium, original, photorealistic commercial stock photograph representing ' + sem.conceptPhrase + ', specifically designed for ' + sem.intendedApplication + '.',
       '',
-      'The source information is the authoritative reference for this entire photographic production.',
+      '**SOURCE CONCEPT:** ' + sourceConcept + (sourceConcept.endsWith('.') ? '' : '.'),
       '',
-      '### 3. STRICT SEMANTIC PRESERVATION ENGINE',
-      '- Main Subject: Explicitly communicates ' + sourceConcept + '.',
-      '- Subject Identity & Role: ' + domain.role + '.',
-      '- Primary Activity: ' + domain.activity + '.',
-      '- Objects and Props: ' + domain.objects + '.',
-      '- Subject Relationships: ' + domain.relationships + '.',
-      '- Environmental Setting: ' + domain.environment + '.',
-      '- Commercial Niche: ' + domain.niche + '.',
+      '**SOURCE CONTEXT:** ' + sourceContext + (sourceContext.endsWith('.') ? '' : '.'),
       '',
-      '### 4. PHOTOGRAPHIC STYLE AND REALISM',
-      '- Authentic optical capture, not a 3D rendering, plastic AI illustration, or cartoonish CGI.',
-      '- Genuine full-frame 35mm optical camera aesthetic (f/2.8 to f/5.6 for natural depth of field).',
-      '- Realistic optical bokeh with gentle focal roll-off; tack-sharp subject eye and key focal point.',
-      '- Authentic skin micro-textures: natural skin pores, fine wrinkles, realistic skin tone gradations, zero waxy or smoothed plastic skin.',
-      '- Realistic fabric weaves, material specular reflections, and physical light interaction.',
+      'The final photograph must preserve the exact semantic meaning and commercial purpose of the source concept.',
       '',
-      '### 5. COMMERCIAL COMPOSITION AND FRAMING',
-      domain.camera + '.',
-      '- Intentional commercial composition with generous, clean negative space for corporate copy, headlines, and advertising layouts.',
-      '- Strong visual hierarchy: primary subject instantly draws viewer focus.',
-      '- Balanced rule-of-thirds or clean symmetrical commercial framing; zero awkward subject cropping or visual clutter.',
+      'Do not replace, generalize, dilute, reinterpret, or introduce an unrelated visual concept.',
       '',
-      '### 6. LIGHTING AND ATMOSPHERE',
-      domain.lighting + '.',
-      '- Soft diffuse key light with gentle rim separation, believable ambient fill, natural specular highlights on eyes and surfaces.',
-      '- Zero harsh unnatural clipping, blown-out hotspots, or muddy underexposed shadows.',
+      '### 2. STRICT SOURCE MEANING PRESERVATION',
       '',
-      '### 7. HUMAN SUBJECT AUTHENTICITY AND CASTING',
-      '- Natural, unforced human emotion and authentic facial expressions appropriate to the theme.',
-      '- Believable body language, authentic diversity, and professional wardrobe suitable for ' + domain.niche + '.',
-      '- No frozen artificial smiling or theatrical posing.',
+      'Preserve all essential semantic components of the original concept:',
       '',
-      '### 8. ENVIRONMENT AND PROP AUTHENTICITY',
-      '- Physically believable, contemporary real-world environment: ' + domain.environment + '.',
-      '- Props are authentic, functional tools: ' + domain.objects + '.',
-      '- Zero surreal or nonsensical objects.',
+      '- **Primary subject:** ' + sem.primarySubject + '.',
+      '- **Core function:** ' + sem.coreFunction + '.',
+      '- **Visual identity:** ' + sem.visualIdentity + '.',
+      '- **Commercial context:** ' + sem.commercialContext + '.',
+      '- **Intended users:** ' + sem.intendedUsers + '.',
+      '- **Intended application:** ' + sem.intendedApplication + '.',
       '',
-      '### 9. COMMERCIAL VALUE AND STOCK LICENSING UTILITY',
-      '- Immediate commercial buyer appeal across enterprise advertising, billboard campaigns, digital editorial articles, and website hero banners.',
-      '- High versatile licensing utility across Adobe Stock, Shutterstock, and Getty Images commercial catalogs.',
+      'The ' + sem.subjectShort + ' must remain the dominant and immediately recognizable visual element.',
       '',
-      '### 10. TECHNICAL PHOTOGRAPHIC SPECIFICATIONS',
-      '**Primary Asset Profile:** ' + assetProfile + '.',
-      '**Selected Target Format:** ' + formatInfo.displayName + '.',
-      formatInfo.conflictNote ? ('**TECHNICAL COMPATIBILITY ADVISORY:**\n' + formatInfo.conflictNote) : null,
-      '**Technical Specifications:**',
+      '### 3. ASSET PROFILE — COMMERCIAL STOCK PHOTOGRAPHY',
+      '',
+      '**Selected Asset Profile: ' + assetProfile + '**',
+      '',
+      'Use this profile exclusively to determine the photographic production technique and optical capture characteristics:',
+      '',
+      '- Authentic 35mm optical capture aesthetics (f/2.8 to f/5.6 natural depth of field).',
+      '- Tack-sharp focus on the primary subject and eyes; soft natural bokeh fall-off.',
+      '- Authentic skin micro-textures: natural skin pores, fine lines, genuine skin tones, zero waxy smoothing.',
+      '- Physically believable fabric weaves, surface textures, and natural light reflections.',
+      '- Zero plastic CGI look, artificial AI sheen, or cartoonish rendering.',
+      '',
+      '### 4. SUBJECT DESIGN AND VISUAL COMPOSITION',
+      '',
+      'Create a clean, natural, and recognizable photographic composition of ' + sem.subjectShort + '.',
+      '',
+      '- Primary human subject displays authentic, unforced expressions and believable body language.',
+      '- Include authentic, functional tools: ' + sem.structuralElements + '.',
+      '- Maintain believable real-world proportions and natural physical positioning.',
+      '- Avoid over-the-top theatrical posing, fake smiles, or stiff stock cliches.',
+      '',
+      '### 5. COMPOSITION AND SPATIAL ARRANGEMENT',
+      '',
+      sem.camera + '.',
+      '',
+      '- Generous, intentional negative space for commercial copy, headlines, and corporate layouts.',
+      '- Clear visual hierarchy centering on the core interaction.',
+      '- Balanced rule-of-thirds framing; zero awkward limb or subject cropping.',
+      '',
+      '### 6. LIGHTING AND PHOTOGRAPHIC ATMOSPHERE',
+      '',
+      sem.lighting + '.',
+      '',
+      '- Soft diffuse commercial illumination with gentle rim separation and natural specular highlights.',
+      '- Balanced shadows and highlights without harsh clipping or muddy tones.',
+      '',
+      '### 7. BACKGROUND & ENVIRONMENT REQUIREMENTS',
+      '',
+      '**Environment Setting:** Contextually authentic real-world commercial setting.',
+      '',
+      '- Clean, believable environment free of unnecessary distractions.',
+      '- Pure optical background separation; zero artificial halos or cutout artifacts.',
+      '- Maintain genuine spatial depth between subject and background.',
+      '',
+      '### 8. PHOTOGRAPHIC QUALITY CONTROL',
+      '',
+      'Ensure:',
+      '',
+      '- Pristine optical sharpness on primary focal points.',
+      '- Correct human anatomy: realistic hands, accurate fingers, natural posture.',
+      '- Coherent lighting directions across all elements.',
+      '- Natural perspective and realistic depth.',
+      '- No unnatural digital noise or chromatic aberrations.',
+      '',
+      '### 9. COMMERCIAL USABILITY',
+      '',
+      'The photograph must be suitable for:',
+      '',
+      sem.usability.map(u => '- ' + u).join('\n'),
+      '- Commercial billboard and advertising campaigns.',
+      '- Professional stock photography marketplaces.',
+      '',
+      '### 10. COMMERCIAL IP AND BRAND SAFETY',
+      '',
+      'Create a completely original photographic scene.',
+      '',
+      'Do not include logos, trademarks, brand names, watermarks, or recognizable corporate identities.',
+      '',
+      'All attire, devices, props, and architectural backgrounds must be generic, unbranded, and commercially independent.',
+      '',
+      '### 11. MOTION REQUIREMENTS',
+      '',
+      '**Asset type:** Static commercial photograph.',
+      '',
+      '- Controlled shutter speed freezing kinetic motion crisply.',
+      '- No artificial motion blur unless intentionally used for artistic panning.',
+      '- Visual components remain stable and clearly defined.',
+      '',
+      '### 12. OUTPUT FORMAT AND TECHNICAL SPECIFICATIONS',
+      '',
+      '**Primary target:** High-resolution commercial photograph.',
+      '',
+      '**Target Format Selection:** ' + formatInfo.displayName + '.',
+      formatInfo.conflictNote ? ('\n**TECHNICAL COMPATIBILITY ADVISORY:**\n' + formatInfo.conflictNote + '\n') : '',
+      '**Technical Format Specifications:**',
       formatInfo.specs,
-      '- Resolution & Quality: Pristine high-resolution commercial capture, 300 DPI equivalent, 24-bit sRGB color space, uncompressed master.',
       '',
-      '### 11. COMMERCIAL IP AND BRAND SAFETY',
-      'Completely original, generic, brand-free, logo-free, and trademark-free. Do not reproduce, imitate, or approximate any protected commercial logos, corporate identities, trademarks, proprietary product designs, or copyrighted characters.',
+      'Resolution & Quality: High-resolution full-frame commercial capture, 300 DPI equivalent, 24-bit sRGB color space.',
       '',
-      '### 12. VISUAL DEFECT PREVENTION',
-      'Strictly avoid:',
-      '- Anatomical errors: extra fingers, fused hands, distorted facial features, warped limbs, unnatural teeth.',
-      '- Incoherent perspective, floating objects, mismatched lighting directions.',
-      '- Gibberish text on clothing, signage, or computer screens.',
-      '- Unnatural AI skin smoothing, plastic sheen, or CGI look.',
+      '### 13. FINAL VALIDATION',
       '',
-      '### 13. FINAL QUALITY CONTROL',
-      'Validate: Does this image look like an authentic, award-winning commercial stock photograph representing ' + sourceConcept + '?',
+      'Before finalizing, verify that:',
       '',
-      '### FINAL EXECUTION DIRECTIVE',
-      'Generate a premium, authentic, photorealistic commercial stock photograph that communicates the exact meaning of: "' + sourceConcept + '". PRESERVE THE SOURCE MEANING. CAPTURE AUTHENTIC REALISM. NEVER SUBSTITUTE CGI OR CARTOON STYLES.'
+      '1. The image communicates ' + sem.themeWord + ' immediately.',
+      '2. The original source meaning remains unchanged.',
+      '3. The photograph exhibits authentic optical realism.',
+      '4. The composition features clean balance and intentional negative space.',
+      '5. The human subjects look natural, authentic, and unforced.',
+      '6. The photograph contains zero logos or protected brands.',
+      '7. The technical specifications match the intended delivery format.',
+      '8. The final asset is commercially licensing-ready for top-tier agencies.',
+      '',
+      '**FINAL DIRECTIVE:**',
+      '',
+      'Produce a premium, authentic, photorealistic commercial stock photograph representing ' + sem.conceptPhrase + ' that faithfully preserves the source concept and is optimized for modern ' + sem.domainName + ' commercial licensing.'
     ];
 
     return blocks.filter(Boolean).join('\n').trim();
@@ -4383,77 +4498,136 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
   function buildUniversalRasterPrompt(item, assetProfile, formatInfo){
     const sourceConcept = cleanText(item?.niche || item?.idea || item?.title || item?.keyword || 'Commercial raster artwork concept', 300);
     const sourceContext = cleanText(item?.description || item?.why || item?.sourceTrendQuery || item?.source_query || ('High-resolution commercial raster illustration representing ' + sourceConcept + ' for digital and print commercial licensing.'), 400);
-    const intent = cleanText(item?.commercial_intent || item?.intent || '', 300);
-    const domain = extractSemanticDomain(sourceConcept + ' ' + sourceContext);
-    const commercialPurpose = extractCommercialPurpose(sourceConcept, sourceContext, intent);
+    const niche = cleanText(item?.niche || '', 100);
+    const sem = deriveSemanticDetails(sourceConcept, sourceContext);
+    const subtitle = deriveSubtitle(sourceConcept, sourceContext, niche);
+    const upperConcept = sourceConcept.toUpperCase().replace(/[.]+$/, '');
 
     const isIsolated = assetProfile.includes('PNG') || assetProfile.includes('Isolated') || formatInfo.key === 'PNG Transparan';
 
     const blocks = [
       '# PREMIUM COMMERCIAL STOCK RASTER ARTWORK',
-      '## DIGITAL ARTWORK & RASTER PRODUCTION — STRICT SOURCE PRESERVATION',
+      '## ' + upperConcept + ' — ' + subtitle,
+      '### UNIVERSAL SOURCE MEANING PRESERVATION — PROFILE-ADAPTIVE PRODUCTION',
       '',
-      '### 1. ROLE AND OBJECTIVE',
-      'Act as a master digital illustrator, commercial concept artist, and stock-content creative director. Create a premium, high-resolution commercial raster artwork based strictly on the supplied source concept without altering semantic meaning, subject identity, activity, niche, or commercial purpose.',
+      '### 1. PRIMARY OBJECTIVE',
       '',
-      '### 2. DYNAMIC SOURCE INPUT — SOURCE OF TRUTH',
-      '**SOURCE CONCEPT:** ' + sourceConcept,
-      '**SOURCE CONTEXT / DESCRIPTION:** ' + sourceContext,
-      '**COMMERCIAL PURPOSE / INTENDED USE:** ' + commercialPurpose,
-      '**ASSET PROFILE:** ' + assetProfile,
-      '**TARGET CONTAINER & FORMAT:** ' + formatInfo.displayName,
+      'Create a premium, original commercial stock raster artwork representing ' + sem.conceptPhrase + ', specifically designed for ' + sem.intendedApplication + '.',
       '',
-      '### 3. STRICT SEMANTIC PRESERVATION ENGINE',
-      '- Main Subject: Explicitly communicates ' + sourceConcept + '.',
-      '- Subject Identity: ' + domain.role + '.',
-      '- Primary Activity: ' + domain.activity + '.',
-      '- Supporting Objects: ' + domain.objects + '.',
-      '- Relationships: ' + domain.relationships + '.',
-      '- Commercial Niche: ' + domain.niche + '.',
+      '**SOURCE CONCEPT:** ' + sourceConcept + (sourceConcept.endsWith('.') ? '' : '.'),
       '',
-      '### 4. RASTER ARTWORK AND DIGITAL PAINTING STYLE',
+      '**SOURCE CONTEXT:** ' + sourceContext + (sourceContext.endsWith('.') ? '' : '.'),
+      '',
+      'The final artwork must preserve the exact semantic meaning and commercial purpose of the source concept.',
+      '',
+      'Do not replace, generalize, dilute, reinterpret, or introduce an unrelated visual concept.',
+      '',
+      '### 2. STRICT SOURCE MEANING PRESERVATION',
+      '',
+      'Preserve all essential semantic components of the original concept:',
+      '',
+      '- **Primary subject:** ' + sem.primarySubject + '.',
+      '- **Core function:** ' + sem.coreFunction + '.',
+      '- **Visual identity:** ' + sem.visualIdentity + '.',
+      '- **Commercial context:** ' + sem.commercialContext + '.',
+      '- **Intended users:** ' + sem.intendedUsers + '.',
+      '- **Intended application:** ' + sem.intendedApplication + '.',
+      '',
+      'The ' + sem.subjectShort + ' must remain the dominant and immediately recognizable visual element.',
+      '',
+      '### 3. ASSET PROFILE — COMMERCIAL STOCK RASTER ARTWORK',
+      '',
+      '**Selected Asset Profile: ' + assetProfile + '**',
+      '',
+      'Use this profile exclusively to determine the digital raster production technique and presentation characteristics:',
+      '',
       '- Genuine digital raster artwork / commercial digital painting, rich in tactile brushwork, nuanced texture, and depth.',
-      '- High aesthetic polish suitable for book covers, premium editorial features, advertising banners, and gaming/tech lifestyle graphics.',
-      '- Sophisticated color harmony: ' + domain.palette + '.',
+      '- High aesthetic polish suitable for book covers, premium editorial features, advertising banners, and digital graphics.',
+      '- Sophisticated color harmony: ' + sem.domainPalette + '.',
       '- Expressive, controlled rendering with rich volume, atmospheric depth, and purposeful focal contrast.',
       '',
-      '### 5. COMPOSITION, LAYOUT, AND FRAMING',
-      '- Balanced commercial layout with deliberate negative space for title and copy placement.',
-      '- Clear visual hierarchy centering on the core theme of ' + sourceConcept + '.',
-      '- Well-defined silhouette and boundary separation between foreground subject and background.',
+      '### 4. SUBJECT DESIGN AND VISUAL COMPOSITION',
       '',
-      '### 6. BACKGROUND, CANVAS, AND ISOLATION',
+      'Create a clean, recognizable ' + sem.subjectShort + '.',
+      '',
+      '- ' + sem.subjectShort + ' must be the primary focal point.',
+      '- Include ' + sem.structuralElements + '.',
+      '- Maintain balanced proportions and visual hierarchy.',
+      '- Avoid excessive complexity or overcrowded composition.',
+      '',
+      '### 5. COMPOSITION AND SPATIAL ARRANGEMENT',
+      '',
+      'Use a balanced, intentional, isolated ' + sem.compositionType + ' composition.',
+      '',
+      '- Position the primary artwork centrally.',
+      '- Maintain sufficient whitespace around the artwork.',
+      '- Keep the complete illustration inside the canvas.',
+      '- Avoid cropping or cutting off any component.',
+      '- Maintain a visually balanced silhouette.',
+      '',
+      '### 6. COLOR AND GRAPHIC STYLE',
+      '',
+      'Use a professional, commercially versatile color palette.',
+      '',
+      '- Harmonious colors suitable for modern ' + sem.domainName + ' interfaces.',
+      '- Rich organic brush texture, deep color gradation, uncompressed commercial presentation.',
+      '',
+      '### 7. BACKGROUND REQUIREMENTS',
+      '',
       isIsolated
-        ? '**Isolated Cutout Mode (Pure Alpha Transparency):**\n- Isolated subject on a 100% clean, pure transparent canvas.\n- Meticulous alpha-channel masking with anti-aliased edges, zero background bounding box, zero simulated checkerboard pattern.'
-        : '**Full-Canvas Environmental Background:**\n- Richly painted atmospheric background: ' + domain.environment + ', with harmonious color gradation and soft atmospheric depth.',
+        ? '**Preferred background:** Isolated on pure alpha transparency canvas, anti-aliased clean contour edges, zero white fringe.'
+        : '**Preferred background:** Rich atmospheric background with harmonious color gradation.',
       '',
-      '### 7. TECHNICAL RASTER INTEGRITY',
+      '### 8. RASTER QUALITY CONTROL',
+      '',
+      'Ensure:',
+      '',
       '- Pristine pixel resolution (4K to 8K master canvas, 300 DPI equivalent).',
-      '- Zero pixelation, banding, or lossy JPEG compression halos on edges.',
+      '- Zero pixelation, banding, or lossy compression halos on edges.',
       '- High dynamic range in highlight and shadow detail without clipping.',
       '',
-      '### 8. COMMERCIAL VALUE AND STOCK LICENSING UTILITY',
-      '- Broad commercial utility for marketing campaigns, editorial storytelling, app onboarding screens, and print merchandise.',
-      '- Immediate concept recognition and visual impact.',
+      '### 9. COMMERCIAL USABILITY',
       '',
-      '### 9. TECHNICAL SPECIFICATIONS & FORMAT RESOLUTION',
-      '**Primary Asset Profile:** ' + assetProfile + '.',
-      '**Target Format:** ' + formatInfo.displayName + '.',
-      formatInfo.conflictNote ? ('**TECHNICAL COMPATIBILITY ADVISORY:**\n' + formatInfo.conflictNote) : null,
-      '**Format Specifications:**',
-      formatInfo.specs,
+      'The artwork must be suitable for:',
+      '',
+      sem.usability.map(u => '- ' + u).join('\n'),
+      '- Commercial print and merchandise applications.',
+      '- Professional stock raster marketplaces.',
       '',
       '### 10. COMMERCIAL IP AND BRAND SAFETY',
-      'Completely original, generic, brand-free, logo-free, and trademark-free. Do not reproduce, imitate, or approximate any protected commercial logos, corporate identities, trademarks, proprietary product designs, or copyrighted characters.',
       '',
-      '### 11. VISUAL DEFECT PREVENTION',
-      'Avoid muddy textures, anatomical deformities, unintentional noise, broken silhouettes, and unreadable focal areas.',
+      'Create a completely original visual design.',
       '',
-      '### 12. FINAL QUALITY CONTROL',
-      'Validate: Does the raster artwork communicate ' + sourceConcept + ' with exceptional craft and commercial appeal?',
+      'Do not include logos, trademarks, brand names, watermarks, or recognizable corporate identities.',
       '',
-      '### FINAL EXECUTION DIRECTIVE',
-      'Create a premium commercial stock raster artwork representing: "' + sourceConcept + '". PRESERVE THE SOURCE MEANING. DELIVER OUTSTANDING DIGITAL CRAFT. NEVER DEVIATE FROM THE CORE THEME.'
+      '### 11. MOTION REQUIREMENTS',
+      '',
+      '**Asset type:** Static raster artwork.',
+      '',
+      '- No animation, motion blur, or dynamic environmental effects.',
+      '',
+      '### 12. OUTPUT FORMAT AND TECHNICAL SPECIFICATIONS',
+      '',
+      '**Primary target:** High-resolution raster artwork.',
+      '',
+      '**Target Format Selection:** ' + formatInfo.displayName + '.',
+      formatInfo.conflictNote ? ('\n**TECHNICAL COMPATIBILITY ADVISORY:**\n' + formatInfo.conflictNote + '\n') : '',
+      '**Technical Format Specifications:**',
+      formatInfo.specs,
+      '',
+      '### 13. FINAL VALIDATION',
+      '',
+      'Before finalizing, verify that:',
+      '',
+      '1. The image communicates ' + sem.themeWord + ' immediately.',
+      '2. The original source meaning remains unchanged.',
+      '3. The artwork follows the Raster Artwork profile.',
+      '4. The composition is clean, balanced, and isolated.',
+      '5. The final asset is commercially usable and professionally presented.',
+      '',
+      '**FINAL DIRECTIVE:**',
+      '',
+      'Produce a premium, original, professionally designed ' + sem.subjectShort + ' raster artwork that faithfully preserves the source concept and is optimized for modern ' + sem.domainName + ' commercial stock licensing.'
     ];
 
     return blocks.filter(Boolean).join('\n').trim();
@@ -4465,78 +4639,124 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
   function buildUniversalFootagePrompt(item, assetProfile, formatInfo){
     const sourceConcept = cleanText(item?.niche || item?.idea || item?.title || item?.keyword || 'Commercial stock footage concept', 300);
     const sourceContext = cleanText(item?.description || item?.why || item?.sourceTrendQuery || item?.source_query || ('Contextually authentic commercial stock footage representing ' + sourceConcept + '.'), 400);
-    const intent = cleanText(item?.commercial_intent || item?.intent || '', 300);
-    const domain = extractSemanticDomain(sourceConcept + ' ' + sourceContext);
-    const commercialPurpose = extractCommercialPurpose(sourceConcept, sourceContext, intent);
+    const niche = cleanText(item?.niche || '', 100);
+    const sem = deriveSemanticDetails(sourceConcept, sourceContext);
+    const subtitle = deriveSubtitle(sourceConcept, sourceContext, niche);
+    const upperConcept = sourceConcept.toUpperCase().replace(/[.]+$/, '');
 
     const isChroma = assetProfile.includes('Animation') || String(item?.asset || '').toLowerCase().includes('animation') || String(item?.asset || '').toLowerCase().includes('motion') || (formatInfo.raw.toUpperCase().includes('GREEN') || formatInfo.raw.toUpperCase().includes('CHROMA'));
 
     const cameraMovement = isChroma
       ? 'Locked-off static camera on professional heavy-duty tripod, level perspective, stable framing with consistent subject bounds for clean chroma-key isolation.'
-      : domain.camera + ' at smooth, controlled cinematic speed, perfectly stable horizon, and consistent focal distance.';
+      : sem.camera + ' at smooth, controlled cinematic speed, perfectly stable horizon, and consistent focal distance.';
 
     const lighting = isChroma
       ? 'Uniform, flat, even 360-degree commercial studio lighting specifically calibrated for green screen keying. Zero spill, soft diffuse fill, balanced illumination on subject and backdrop without harsh shadows or contrast hotspots.'
-      : domain.lighting + ' with soft key light, gentle rim separation, and balanced shadow gradation.';
+      : sem.lighting + ' with soft key light, gentle rim separation, and balanced shadow gradation.';
 
     const environment = isChroma
       ? 'Solid pure green screen (#00FF00) chroma-key background, perfectly flat, uniform, matte, seamless, and completely devoid of textures, gradients, furniture, or distracting environmental elements.'
-      : domain.environment + '.';
+      : 'Contextually authentic commercial setting: ' + sem.commercialContext + '.';
 
     const blocks = [
       '# UNIVERSAL MASTER PROMPT — PREMIUM COMMERCIAL STOCK FOOTAGE',
-      '## STRICT SEMANTIC PRESERVATION • PROFESSIONAL VIDEO PRODUCTION • COMMERCIAL STOCK OPTIMIZATION',
+      '## ' + upperConcept + ' — ' + subtitle,
+      '### UNIVERSAL SOURCE MEANING PRESERVATION — PROFILE-ADAPTIVE PRODUCTION',
       '',
-      '### 1. ROLE AND OBJECTIVE',
-      'Act as an expert commercial stock-footage director, cinematographer, visual storyteller, video production specialist, and stock-content creative strategist. Create a premium, photorealistic commercial stock-footage video concept based strictly on the supplied source information without altering semantic meaning, subject identity, activity, niche, relationships, or intended commercial purpose.',
+      '### 1. PRIMARY OBJECTIVE',
       '',
-      '### 2. DYNAMIC SOURCE INPUT — SOURCE OF TRUTH',
-      '**SOURCE CONCEPT:** ' + sourceConcept,
-      '**SOURCE CONTEXT / DESCRIPTION:** ' + sourceContext,
-      '**COMMERCIAL PURPOSE / INTENDED USE:** ' + commercialPurpose,
-      '**ASSET PROFILE:** ' + assetProfile + (isChroma ? ' (Chroma Key)' : ''),
-      '**TARGET CONTAINER & FORMAT:** ' + formatInfo.displayName,
+      'Create a premium, photorealistic commercial stock-footage video concept representing ' + sem.conceptPhrase + ', specifically designed for ' + sem.intendedApplication + '.',
       '',
-      '### 3. STRICT SEMANTIC PRESERVATION ENGINE',
-      '- Main Subject: Explicitly communicates ' + sourceConcept + '.',
-      '- Subject Identity: ' + domain.role + '.',
-      '- Primary Activity: ' + domain.activity + '.',
-      '- Objects and Props: ' + domain.objects + '.',
-      '- Environmental Setting: ' + environment,
-      '- Commercial Niche: ' + domain.niche + '.',
+      '**SOURCE CONCEPT:** ' + sourceConcept + (sourceConcept.endsWith('.') ? '' : '.'),
+      '',
+      '**SOURCE CONTEXT / DESCRIPTION:** ' + sourceContext + (sourceContext.endsWith('.') ? '' : '.'),
+      '',
+      'The final video must preserve the exact semantic meaning and commercial purpose of the source concept.',
+      '',
+      'Do not replace, generalize, dilute, reinterpret, or introduce an unrelated visual concept.',
+      '',
+      '### 2. STRICT SOURCE MEANING PRESERVATION',
+      '',
+      'Preserve all essential semantic components of the original concept:',
+      '',
+      '- **Primary subject:** ' + sem.primarySubject + '.',
+      '- **Core function:** ' + sem.coreFunction + '.',
+      '- **Visual identity:** ' + sem.visualIdentity + '.',
+      '- **Commercial context:** ' + sem.commercialContext + '.',
+      '- **Intended users:** ' + sem.intendedUsers + '.',
+      '- **Intended application:** ' + sem.intendedApplication + '.',
+      '',
+      '### 3. ASSET PROFILE — COMMERCIAL STOCK FOOTAGE',
+      '',
+      '**Selected Asset Profile: ' + assetProfile + (isChroma ? ' (Chroma Key)' : '') + '**',
       '',
       '### 4. CINEMATOGRAPHY AND CAMERA CONTROL',
+      '',
       cameraMovement,
       '',
       '### 5. PROFESSIONAL STOCK-FOOTAGE COMPOSITION',
+      '',
       'Clear visibility of essential subjects and actions. Strong visual hierarchy, natural foreground-to-background separation, intentional negative space for flexible text placement and advertising layouts without cropping essential subjects.',
       '',
       '### 6. LIGHTING AND ATMOSPHERE',
+      '',
       lighting,
       '',
-      '### 7. NATURAL MOTION AND PHYSICAL REALISM',
+      '### 7. BACKGROUND & ENVIRONMENT REQUIREMENTS',
+      '',
+      environment,
+      '',
+      '### 8. TEMPORAL AND MOTION QUALITY CONTROL',
+      '',
       'Physically believable movement and timing. Natural human body mechanics, realistic inertia, correct gravity, coherent environmental motion. Zero morphing, flickering, jitter, sudden position jumps, or temporal discontinuities.',
+      'Pristine frame-to-frame continuity from first to last frame. Single continuous usable stock clip.',
       '',
-      '### 8. TEMPORAL AND SUBJECT CONSISTENCY',
-      'Pristine frame-to-frame continuity from first to last frame. Single continuous usable stock clip. Subject identity, appearance, wardrobe, object dimensions, and environmental geometry remain perfectly stable throughout the footage.',
+      '### 9. COMMERCIAL USABILITY',
       '',
-      '### 9. COMMERCIAL VALUE AND STOCK USABILITY',
-      'Immediate concept recognition, authentic visual storytelling, broad licensing utility across digital advertising, corporate communications, social media campaigns, and high-end video editing.',
+      'The video footage must be suitable for:',
       '',
-      '### 10. TECHNICAL VIDEO SPECIFICATIONS',
-      '**Primary Asset Profile:** ' + assetProfile + '.',
+      sem.usability.map(u => '- ' + u).join('\n'),
+      '- Commercial video advertising and broadcast licensing.',
+      '- Professional stock video marketplaces.',
+      '',
+      '### 10. COMMERCIAL IP AND BRAND SAFETY',
+      '',
+      'Create a completely original visual design.',
+      '',
+      'Do not include logos, trademarks, brand names, watermarks, or recognizable corporate identities.',
+      '',
+      '### 11. MOTION REQUIREMENTS',
+      '',
+      '**Asset type:** Dynamic commercial stock footage.',
+      '',
+      '- Frame Rate: 24 / 30 / 60 fps progressive scan.',
+      '- Aspect Ratio: 16:9 4K UHD (3840x2160).',
+      '- Smooth, natural cadence with zero artificial stuttering.',
+      '',
+      '### 12. OUTPUT FORMAT AND TECHNICAL SPECIFICATIONS',
+      '',
+      '**Primary target:** High-resolution commercial stock video.',
+      '',
       '**Target Video Container & Format:** ' + formatInfo.displayName + '.',
-      formatInfo.conflictNote ? ('**TECHNICAL COMPATIBILITY ADVISORY:**\n' + formatInfo.conflictNote) : null,
+      formatInfo.conflictNote ? ('\n**TECHNICAL COMPATIBILITY ADVISORY:**\n' + formatInfo.conflictNote + '\n') : '',
       '**Container & Codec Specifications:**',
       formatInfo.specs,
-      '- Aspect Ratio & Resolution: 16:9 4K UHD (3840x2160) progressive scan.',
-      '- Audio: Clean visual footage with no unnecessary background music, voiceover, or artificial audio unless explicitly requested.',
       '',
-      '### 11. COMMERCIAL IP AND BRAND SAFETY',
-      'Completely original, generic, brand-free, logo-free, and trademark-free. Do not reproduce, imitate, or approximate any protected commercial logos, corporate identities, trademarks, proprietary product designs, or copyrighted characters.',
+      'Target Format: MP4 Container (or MOV). 4K UHD (3840x2160), progressive scan, high bitrate.',
       '',
-      '### FINAL EXECUTION DIRECTIVE',
-      'Generate a premium, photorealistic, professionally produced commercial stock-footage video that communicates the exact meaning of: "' + sourceConcept + '". PRESERVE THE SOURCE. ENHANCE THE EXECUTION. NEVER CHANGE THE CONCEPT.'
+      '### 13. FINAL VALIDATION',
+      '',
+      'Before finalizing, verify that:',
+      '',
+      '1. The footage communicates ' + sem.themeWord + ' immediately.',
+      '2. The original source meaning remains unchanged.',
+      '3. Motion cadence and temporal stability are pristine.',
+      '4. The footage contains zero protected brands or logos.',
+      '5. The final asset is commercially usable and licensing-ready.',
+      '',
+      '**FINAL DIRECTIVE:**',
+      '',
+      'Produce a premium, photorealistic, professionally produced ' + sem.subjectShort + ' commercial stock video that faithfully preserves the source concept and is optimized for modern commercial stock licensing.'
     ];
 
     return blocks.filter(Boolean).join('\n').trim();
@@ -4584,8 +4804,8 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
     let v = value;
     try { if (typeof v === 'string' && v.startsWith('"')) v = JSON.parse(v); } catch(_) {}
     if (typeof v === 'string') {
-      // Strip Brand & IP Safety and Commercial Stock IP Safety blocks
-      v = v.replace(/(?:^|\n)\s*###\s*(?:10|11)\.\s*COMMERCIAL\s+IP\s+AND\s+BRAND\s+SAFETY[\s\S]*?(?=\n\s*###\s*(?:11|12|13|14|FINAL)|$)/gi, '');
+      // Strip Brand & IP Safety blocks cleanly while preserving final directive
+      v = v.replace(/(?:^|\n)\s*###\s*(?:10|11)\.\s*COMMERCIAL\s+IP\s+AND\s+BRAND\s+SAFETY[\s\S]*?(?=\n\s*###\s*(?:11|12|13|14|FINAL)|\n\s*\*\*FINAL\s+DIRECTIVE|\n\s*FINAL\s+DIRECTIVE|$)/gi, '');
       v = v.replace(/(?:^|\n)\s*(?:Commercial\s+Stock\s+IP\s+Safety|Commercial\s+stock\s+IP\s+safety|Brand\s*&\s*IP\s+Safety)\s*:\s*[\s\S]*?(?=\n\s*(?:###|Clean\s+Output|Target\s+Format|[A-Z][A-Za-z &\/.-]{2,60}:)\s*:|$)/gi, '');
       v = v.replace(/\n[ \t]+\n/g, '\n\n').replace(/\n{3,}/g, '\n\n').trim();
     }
