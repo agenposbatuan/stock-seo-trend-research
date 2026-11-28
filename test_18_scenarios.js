@@ -69,7 +69,8 @@ async function run18Scenarios() {
     await evalJs(`new Promise(resolve => {
       const start = Date.now();
       const check = () => {
-        if (document.getElementById('discoverTargetFormat') || Date.now() - start > 5000) resolve(true);
+        if (window.v170PromptBuilder && document.getElementById('discoverTargetFormat')) resolve(true);
+        else if (Date.now() - start > 15000) resolve(false);
         else setTimeout(check, 100);
       };
       check();

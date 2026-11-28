@@ -1038,8 +1038,8 @@ try{
    ========================================================== */
 (function(){
   const VERSION='STOCK SEO TREND RESEARCH V1.6.1.25';
-  const FORMAT_OPTIONS=['Auto','Semua Format','AI','EPS','Green Screen / Chroma Key','JPEG / JPG','MOV','MP4','PNG','SVG','WEBP'];
-  const CANON_FORMATS=['SVG','EPS','AI','PNG','JPEG','WEBP','MP4','MOV','GREEN SCREEN / CHROMA KEY'];
+  const FORMAT_OPTIONS=['Auto','Semua Format','AI','EPS','Green Screen','Chroma Key','JPEG / JPG','MOV','MP4','PNG','SVG','WEBP'];
+  const CANON_FORMATS=['SVG','EPS','AI','PNG','JPEG','WEBP','MP4','MOV','GREEN SCREEN','CHROMA KEY','GREEN SCREEN / CHROMA KEY'];
   const ASSET_OPTIONS=[
     ['All','Semua','All'],
     ['Frame / Border / Decorative Elements','Frame / Border / Decorative Elements','Frame / Border / Decorative Elements'],
@@ -1146,8 +1146,24 @@ try{
   window.assetLabel=function(value){const p=assetProfile(value);return state.lang==='id'?(p.labelId||'Kecocokan Aset'):(p.labelEn||'Asset Fit')}; try{assetLabel=window.assetLabel;}catch(_){ }
   function optionLabel(asset){const row=ASSET_OPTIONS.find(a=>a[0]===asset);return state.lang==='id'?(row?.[1]||asset):(row?.[2]||asset)}
   function populateAssetSelect(id){const el=$(id);if(!el)return;const old=normalizeAssetType(el.value);el.innerHTML=ASSET_OPTIONS.map(([v,idText,enText])=>`<option value="${esc(v)}">${esc(state.lang==='id'?idText:enText)}</option>`).join('');el.value=[...el.options].some(o=>o.value===old)?old:'Vector Illustration';}
-  function fmtCanon(v){let s=String(v||'Auto').trim();if(/all|semua/i.test(s))return 'All Formats';if(/^jpe?g/i.test(s))return 'JPEG';if(/green\s*screen|chroma\s*key/i.test(s))return 'GREEN SCREEN / CHROMA KEY';if(!s||/auto/i.test(s))return 'Auto';return s.toUpperCase().replace('JPG','JPEG')}
-  function fmtDisplay(f){return f==='All Formats'?(state.lang==='id'?'Semua Format':'All Formats'):(f==='JPEG'?'JPEG / JPG':(f==='GREEN SCREEN / CHROMA KEY'?'Green Screen / Chroma Key':f))}
+  function fmtCanon(v){
+    let s=String(v||'Auto').trim();
+    if(/all|semua/i.test(s))return 'All Formats';
+    if(/^jpe?g/i.test(s))return 'JPEG';
+    if(/green\s*screen\s*[\/\&]\s*chroma\s*key|chroma\s*key\s*[\/\&]\s*green\s*screen/i.test(s))return 'GREEN SCREEN / CHROMA KEY';
+    if(/green\s*screen/i.test(s))return 'GREEN SCREEN';
+    if(/chroma\s*key/i.test(s))return 'CHROMA KEY';
+    if(!s||/auto/i.test(s))return 'Auto';
+    return s.toUpperCase().replace('JPG','JPEG');
+  }
+  function fmtDisplay(f){
+    return f==='All Formats'?(state.lang==='id'?'Semua Format':'All Formats')
+      :(f==='JPEG'?'JPEG / JPG'
+      :(f==='GREEN SCREEN'?'Green Screen'
+      :(f==='CHROMA KEY'?'Chroma Key'
+      :(f==='GREEN SCREEN / CHROMA KEY'?'Green Screen / Chroma Key'
+      :f))));
+  }
   function selectHtml(id, options){return `<select class="select" id="${id}">${options.map(o=>`<option value="${esc(o)}">${esc(o)}</option>`).join('')}</select>`}
   function fieldBlock(id,labelId,labelEn,selectHtmlString){return `<div class="v157Field" id="${id}Wrap"><label class="label v157Label" data-label-id="${esc(labelId)}" data-label-en="${esc(labelEn)}">${esc(state.lang==='id'?labelId:labelEn)}</label>${selectHtmlString}</div>`}
   function insertAfterSelect(anchorId, wrapId, labelId, labelEn, selectString){const anchor=$(anchorId);if(!anchor||$(wrapId+'Wrap'))return;const parent=anchor.closest('div'); if(!parent||!parent.parentNode)return;parent.insertAdjacentHTML('afterend',fieldBlock(wrapId,labelId,labelEn,selectString));}
@@ -1161,7 +1177,21 @@ try{
     insertAfterSelect('seriesSubtype','seriesTargetFormat','Target Format','Target Format',selectHtml('seriesTargetFormat',FORMAT_OPTIONS));
     updateSubtypeOptions('discover');updateSubtypeOptions('research');updateSubtypeOptions('series');
   }
-  function updateTargetFormatOptions(context){const id=context==='discover'?'discoverTargetFormat':context==='series'?'seriesTargetFormat':'assetTargetFormat';const el=$(id);if(!el)return;const asset=selectedAsset157(context);const old=fmtCanon(el.value||'Auto');const opts=FORMAT_OPTIONS.filter(o=>o!=='Green Screen / Chroma Key'||asset==='Motion Graphics / Animation');el.innerHTML=opts.map(o=>`<option value="${esc(o)}">${esc(o)}</option>`).join('');const keep=opts.some(o=>fmtCanon(o)===old);el.value=keep?old:'Auto';}
+  function updateTargetFormatOptions(context){
+    const id=context==='discover'?'discoverTargetFormat':context==='series'?'seriesTargetFormat':'assetTargetFormat';
+    const el=$(id);if(!el)return;
+    const asset=selectedAsset157(context);
+    let old=fmtCanon(el.value||'Auto');
+    if(old==='GREEN SCREEN / CHROMA KEY')old='GREEN SCREEN';
+    const isVideoOrMotion=asset==='Motion Graphics / Animation'||asset==='Video / Stock Footage';
+    const opts=FORMAT_OPTIONS.filter(o=>{
+      if(o==='Green Screen'||o==='Chroma Key'||o==='Green Screen / Chroma Key')return isVideoOrMotion;
+      return true;
+    });
+    el.innerHTML=opts.map(o=>`<option value="${esc(o)}">${esc(o)}</option>`).join('');
+    const matchedOpt=opts.find(o=>fmtCanon(o)===old);
+    el.value=matchedOpt?matchedOpt:'Auto';
+  }
   function updateSubtypeOptions(context){const aid=context==='discover'?'discoverAsset':context==='series'?'seriesAssetType':'assetType';const sid=context==='discover'?'discoverSubtype':context==='series'?'seriesSubtype':'assetSubtype';const el=$(sid), asset=selectedAsset157(context);if(!el)return;const old=el.value||'Auto';const opts=SUBTYPES[asset]||['Auto'];el.innerHTML=opts.map(o=>`<option value="${esc(o)}">${esc(o)}</option>`).join('');el.value=opts.includes(old)?old:'Auto';updateTargetFormatOptions(context);}
   function selectedSubtype(context='research'){const id=context==='discover'?'discoverSubtype':context==='series'?'seriesSubtype':'assetSubtype';return $(id)?.value||'Auto'}
   const commercialLifestyleAutoRule157='AUTO PROFILE RULE — Commercial Lifestyle Portrait: select this profile only when ALL are clearly satisfied: (1) exactly one primary human subject, (2) medium-shot framing from approximately chest/torso upward or equivalent medium framing, not full-body and not extreme close-up, (3) natural believable pose and expression, (4) bright clean solid-color background, and (5) meaningful intentional negative space around the subject for commercial copy placement. If any one condition is not satisfied, do not force this profile; use the existing matching profile instead.';
@@ -1226,10 +1256,31 @@ try{
   function selectedFormatForAsset157(asset,context,topic='',aiData={}){const sel=selectedTargetFormat(context||'discover');let f=defaultFormatByAsset157(asset,topic,aiData);if(CANON_FORMATS.includes(sel)){if(f.primary!==sel)f={primary:sel,alternative:f.primary};}return f}
   function formatReason157(topic,asset,primary,manual=false){const p=assetProfile(asset);if(state.lang==='id')return manual?`Target Format dipilih manual sebagai ${fmtDisplay(primary)}. Kecocokan tetap dihitung dari hubungan niche “${topic}”, jenis aset ${p.name}, dan kebutuhan produksi Adobe Stock.`:`Format ${fmtDisplay(primary)} dipilih karena niche “${topic}” cocok dengan profil ${p.name}, karakter visualnya, dan kebutuhan produksi stock.`;return manual?`Target Format is manually set to ${fmtDisplay(primary)}. Suitability is still evaluated from the niche “${topic}”, ${p.name}, and Adobe Stock production needs.`:`${fmtDisplay(primary)} is selected because the niche “${topic}” fits the ${p.name} profile, its visual characteristics, and stock production needs.`}
   window.recommendedFormatData=function(topic,assetValue,aiData={}){const asset=normalizeAssetType(assetValue), ctx=aiData?.v157_context||'discover';const target=selectedTargetFormat(ctx);const f=selectedFormatForAsset157(asset,ctx,topic,aiData);const reason=aiData?.format_reason||aiData?.formatReason||formatReason157(topic,asset,f.primary,CANON_FORMATS.includes(target));return {primary:f.primary,alternative:f.alternative&&f.alternative!==f.primary?f.alternative:'',alternatives:f.alternative?[f.alternative]:[],reason};}; try{recommendedFormatData=window.recommendedFormatData;}catch(_){ }
-  function outputForFormat157(fmt,asset){if(fmt==='SVG')return 'Stock-ready SVG';if(fmt==='EPS')return 'Stock-ready EPS';if(fmt==='AI')return 'Editable AI template/vector';if(fmt==='PNG')return 'Stock-ready transparent PNG';if(fmt==='JPEG')return 'Stock-ready JPEG';if(fmt==='WEBP')return 'Stock-ready WEBP';if(fmt==='MP4')return 'Stock-ready MP4 footage';if(fmt==='MOV')return 'Stock-ready MOV footage';if(fmt==='GREEN SCREEN / CHROMA KEY')return 'Stock-ready green-screen/chroma-key motion footage';return 'Stock-ready asset'}
+  function outputForFormat157(fmt,asset){
+    if(fmt==='SVG')return 'Stock-ready SVG';
+    if(fmt==='EPS')return 'Stock-ready EPS';
+    if(fmt==='AI')return 'Editable AI template/vector';
+    if(fmt==='PNG')return 'Stock-ready transparent PNG';
+    if(fmt==='JPEG')return 'Stock-ready JPEG';
+    if(fmt==='WEBP')return 'Stock-ready WEBP';
+    if(fmt==='MP4')return 'Stock-ready MP4 footage';
+    if(fmt==='MOV')return 'Stock-ready MOV footage';
+    if(fmt==='GREEN SCREEN')return 'Stock-ready green screen motion footage';
+    if(fmt==='CHROMA KEY')return 'Stock-ready chroma key compositing footage';
+    if(fmt==='GREEN SCREEN / CHROMA KEY')return 'Stock-ready green-screen/chroma-key motion footage';
+    return 'Stock-ready asset';
+  }
   function finalPromptInstruction157(asset,subtype,format){const p=assetProfile(asset);const f=fmtDisplay(format);const n=p.name; if(n==='Photo' && subtype==='Commercial Lifestyle Portrait – Medium Shot, Single Subject, Natural Pose, Bright Solid-Color Background, Negative Space Composition')return `Commercial Lifestyle Stock Photo — SOURCE NICHE IS THE SEMANTIC SOURCE OF TRUTH: preserve the source niche's primary subject, profession or role, activity, commercial context, intended use, target audience/context, and every explicit composition instruction. PROFILE IS VISUAL/COMPOSITION ONLY: it must never replace, genericize, or erase the source niche. If the source says “small business owner”, keep “small business owner”; never convert it to a generic woman/man/person. If the source specifies an activity, preserve that activity. If no activity is specified, do not invent a new activity. Preserve explicit copy-space direction exactly. If source says copy space on the LEFT, position the subject on the RIGHT, keep the LEFT side clean and reserve the LEFT side for advertising copy. If source says copy space on the RIGHT, position the subject on the LEFT, keep the RIGHT side clean and reserve the RIGHT side for advertising copy. If no direction is specified, use generous intentional negative space on one side and choose the side according to balanced commercial composition. TRUE MEDIUM SHOT. SINGLE ADULT SUBJECT. WAIST-UP FRAMING. NATURAL RELAXED POSE. NATURAL FACIAL EXPRESSION. SUBJECT OCCUPIES APPROXIMATELY 45–60% OF THE FRAME. SUBJECT SLIGHTLY OFF-CENTER. CLEAR UPPER-BODY CONTEXT. If copy space is requested, approximately 30–40% of the frame must be genuinely clean, usable negative space for headline/advertising copy, with no hair, body, props, or unrelated objects intruding into that area. BRIGHT CLEAN SOLID-COLOR BACKGROUND: prefer white, cream, light blue, yellow, orange, pastel, or another bright solid color; simple, clean, uniform, low distraction. Do not add a park, complex office, street, landscape, or unnecessary props unless the source niche explicitly requires that environment. CLEAN SUBJECT SEPARATION. PROFESSIONAL COMMERCIAL STOCK PHOTOGRAPHY. SIMPLE CASUAL WARDROBE. BRIGHT EVEN STUDIO LIGHTING. NO GENERIC PORTRAIT. NO HEADSHOT. NO EXTREME CLOSE-UP. NO TIGHT CROP. NO FACE-FILLING-FRAME. NO FULL-BODY SHOT. NO CENTERED OVERSIZED SUBJECT. NO WRONG COPY-SPACE DIRECTION. NO LOSS OF SOURCE NICHE. NO MULTIPLE PRIMARY SUBJECTS. NO BUSY BACKGROUND. NO UNNECESSARY PROPS. NO UNRELATED ACTIVITY. Target format: ${f}.`; if(n==='Photo' && subtype==='Commercial Lifestyle — Multiple People, Solid Background')return `COMMERCIAL LIFESTYLE — MULTIPLE PEOPLE, SOLID BACKGROUND: SOURCE NICHE IS THE SEMANTIC SOURCE OF TRUTH — preserve the specific subject, profession/role, activity, relationship or interaction, relevant objects/props, industry/domain, commercial purpose, intended use, and every explicit composition instruction. PROFILE IS HOW TO PRESENT MULTIPLE PEOPLE, NOT WHAT TO SHOW. REQUIRE TWO OR MORE PEOPLE ONLY WHEN THE SOURCE CONTEXT CALLS FOR THEM; infer the smallest contextually appropriate number from the niche, title, description, keywords, activity, profession, relationship, and commercial context. Never use a fixed count, never add random extra people, and never turn a specific single-subject concept into a group merely because the topic is lifestyle or business. Preserve source semantics exactly and do not reduce a specific niche to a generic group portrait. NATURAL BELIEVABLE INTERACTION: use an interaction that comes from the source, such as discussing, collaborating, consulting, presenting, listening, working together, assisting, sharing, communicating, teaching, or another explicit source activity. Do not make people stand in a stiff lineup, do not give everyone the same pose, and do not make everyone face the camera unless the source requires it. VISUAL HIERARCHY: preserve source-defined roles and relationships; for example, a consultant advising a client may have a clear primary consultant and secondary client, while a family or team may have balanced visual hierarchy. RELEVANT OBJECTS/PROPS MUST BE RETAINED when specified, while keeping them minimal and non-branded. COMPOSITION: use medium shot or medium-wide shot when extra space is required by the group; keep all primary subjects readable; use natural spacing; clear faces and body positioning; balanced group composition; clear visual hierarchy; clean subject separation; no accidental overlap; no cropped heads; no cropped essential body parts; no cramped composition. COPY-SPACE: if the source explicitly says copy space on the LEFT, place the people/group on the RIGHT and keep the LEFT side clean and empty; if the source explicitly says copy space on the RIGHT, place the people/group on the LEFT and keep the RIGHT side clean and empty; never reverse the direction. If no direction is specified, use balanced commercial negative space only when it remains natural. BACKGROUND DEFAULT: BRIGHT CLEAN SOLID-COLOR STUDIO BACKGROUND — bright, clean, solid-color, seamless, smooth, visually uniform, simple, low distraction, studio-style, suitable for commercial stock photography. Preferred clean bright colors include white, light gray, cream, pastel yellow, pastel blue, light teal, soft green, soft orange, or another clean bright solid color. SOLID BACKGROUND TAKES PRIORITY OVER ENVIRONMENT by default. Do NOT create an office, store, boutique, classroom, cafe, restaurant, home interior, park, street, landscape, warehouse, shelves, windows, plants, furniture, studio decorations, or other environmental scene unless the SOURCE NICHE EXPLICITLY REQUIRES THAT ENVIRONMENT. When an environment is explicitly required by the source, include only the minimum relevant environment needed to preserve the source meaning and keep it clean and commercially controlled; otherwise keep the entire background solid-color and seamless. Do not fill negative space with furniture, decorations, environmental clutter, or extra people. CONTEXTUAL OUTFIT: adapt each person's wardrobe automatically to their profession, role, activity, relationship, industry, and theme. Examples: business team = professional business-casual; fashion professionals = polished contemporary clothing; healthcare = appropriate healthcare-professional attire; family = natural casual lifestyle clothing; fitness = appropriate activewear; education = context-appropriate educator/student clothing; travel = practical casual travel clothing. Wardrobe should vary naturally between people and should not be identical unless a coordinated uniform is genuinely required by the source. No costumes, no exaggerated styling, no unnecessarily formal clothing, no overly casual clothing that conflicts with the role. No logos, brand names, trademarks, branded patterns, branded uniforms, or readable brand text. DOMAIN CONTEXT: preserve specific industry cues such as cybersecurity, IT, healthcare, education, finance, fashion, business, or another stated domain using subtle, non-branded visual cues only. Avoid complex technical environments, branded interfaces, readable UI text, or unnecessary scene detail. COMMERCIAL LIFESTYLE SOLID-BACKGROUND PROFILE: multiple people, natural interaction, professional commercial stock composition, clean studio presentation, bright solid-color background, intentional negative space when useful, realistic anatomy, believable relationship and context. SEMANTIC PRIORITY ORDER: SOURCE NICHE SEMANTICS > EXPLICIT ACTIVITY/CONTEXT > MULTIPLE PEOPLE REQUIREMENT > EXPLICIT COPY-SPACE DIRECTION > SOLID-COLOR BACKGROUND > NATURAL INTERACTION > CONTEXTUAL OUTFIT > COMMERCIAL STOCK STYLING. NO RANDOM EXTRA PEOPLE. NO UNRELATED PEOPLE. NO DUPLICATE IDENTICAL POSES. NO STIFF GROUP LINEUP. NO IDENTICAL OUTFITS UNLESS CONTEXT REQUIRES. NO CROPPED HEADS. NO CROPPED ESSENTIAL BODY PARTS. NO GENERIC GROUP PORTRAIT WHEN THE NICHE IS SPECIFIC. NO LOSS OF PROFESSION. NO LOSS OF ACTIVITY. NO LOSS OF CONTEXT. NO LOSS OF RELATIONSHIP. NO LOSS OF RELEVANT OBJECTS. NO WRONG COPY-SPACE DIRECTION. NO BUSY BACKGROUND. NO UNNECESSARY ENVIRONMENT. NO BRAND LOGOS. NO TRADEMARKS. NO READABLE BRAND TEXT. NO BRANDED CLOTHING. Target format: ${f}.`; if(n==='Photo' && subtype==='Commercial Lifestyle — Multiple People')return `COMMERCIAL LIFESTYLE — MULTIPLE PEOPLE: SOURCE NICHE IS THE SEMANTIC SOURCE OF TRUTH — preserve the specific subject, profession/role, activity, relationship or interaction, relevant objects, commercial purpose, intended use, and explicit composition. PROFILE IS HOW TO COMPOSE, NOT WHAT TO SHOW. Use TWO OR MORE adult subjects only when the source context requires them; do not add random extra people. Infer the smallest contextually appropriate number from the niche, title, description, keywords, activity, profession, and commercial context rather than using a fixed count. Examples: a small business team may require 2–5 coworkers; a consultant meeting a client requires 2; a family picnic may require 3–5 family members; a teacher teaching students may require a teacher plus several students when the source clearly calls for a classroom interaction; a healthcare consultation may require 2–3 people; a fintech advisor without an explicit multi-person interaction remains a single-subject concept. Preserve the source-specific profession, role, activity, relationship, domain, and relevant props — never reduce the concept to a generic group portrait. NATURAL BELIEVABLE INTERACTION: discussing, collaborating, consulting, presenting, listening, working together, assisting, sharing, or communicating as supported by the source. Do not make every person face the camera or use identical poses. COMMERCIAL STOCK COMPOSITION: use a medium shot or medium-wide shot when additional space is needed; all primary subjects must remain clearly readable; natural spacing; balanced composition; clear visual hierarchy; clean subject separation; no accidental overlap; no cropped heads or essential body parts. If the source explicitly requests copy space, preserve its direction exactly: copy space on the RIGHT means subjects/group on the LEFT with clean empty space on the RIGHT; copy space on the LEFT means subjects/group on the RIGHT with clean empty space on the LEFT. Do not reverse the direction. If no copy-space direction is specified, use balanced negative space only when it remains natural. BACKGROUND: if the source does not require an environment, use a bright clean solid-color background; if the source explicitly requires an environment such as a family picnic in a park or a business meeting in an office, use only the relevant environment and keep it controlled and commercially clean. OUTFIT: adapt each person's wardrobe to profession, activity, and context. Business team = professional business-casual; healthcare = appropriate healthcare attire; fitness = appropriate activewear; family lifestyle = natural casual clothing; travel = practical casual travel clothing; education = context-appropriate educator/student clothing. Do not make every person wear identical clothing unless the context requires a coordinated uniform. NO logos, trademarks, branded uniforms, readable brand text, or branded patterns. VISUAL HIERARCHY: a consultant advising a client may be primary while the client is secondary; a family or team may have balanced hierarchy. Do not give every subject identical poses. NEGATIVE CONSTRAINTS: NO RANDOM EXTRA PEOPLE, NO UNRELATED PEOPLE, NO DUPLICATE IDENTICAL POSES, NO STIFF GROUP LINEUP, NO IDENTICAL OUTFITS UNLESS CONTEXT REQUIRES, NO CROPPED HEADS, NO CROPPED ESSENTIAL BODY PARTS, NO GENERIC GROUP PORTRAIT WHEN THE NICHE IS SPECIFIC, NO LOSS OF PROFESSION, NO LOSS OF ACTIVITY, NO LOSS OF CONTEXT, NO WRONG COPY-SPACE DIRECTION, NO BRAND LOGOS, NO TRADEMARKS, NO READABLE BRAND TEXT. Target format: ${f}.`; if(n==='Wallpaper'){if(subtype==='Abstract / 3D Wallpaper')return `Create a premium commercial wallpaper with immersive abstract fluid forms, sculptural 3D shapes, flowing ribbons, balanced negative space, polished materials, rich controlled color transitions, cinematic depth, and a wide screen-friendly composition. Avoid text, logos, trademarks, and recognizable branded elements. Target format: ${f}.`; if(subtype==='Automotive / Landscape Wallpaper')return `Create a premium cinematic automotive landscape wallpaper with a vehicle as the focal subject, wide scenic composition, road perspective, mountains, countryside, or natural landscape as appropriate, balanced horizon, atmospheric depth, generous visual breathing room, and screen-friendly framing. Avoid logos, trademarks, readable license plates, and recognizable branded identity. Target format: ${f}.`; return `Create a premium commercial wallpaper with an immersive wide composition, balanced visual hierarchy, clean negative space where useful, high visual quality, and screen-friendly framing. Target format: ${f}.`; } if(n==='Photo')return subtype==='People / Lifestyle Photo'?`Create a realistic commercial stock photograph with a person as the primary subject, natural positive expression, authentic lifestyle context, natural pose or expressive pose, clean subject separation, realistic human anatomy, advertising-friendly composition, and useful copy space where appropriate. Avoid logos, trademarks, protected characters, and recognizable branded identity. Target format: ${f}.`:`Create a realistic professional stock photo. Use photographic composition, natural or studio lighting, authentic commercial scenario, clear subject, useful copy space when appropriate, no logos, no watermark, no protected brands. Target format: ${f}.`;
-    if(n==='Video / Stock Footage')return `Create a stock footage concept. Include clear action, shot type, camera movement, duration concept, motion direction, commercial use, optional loop potential, no logos, no watermark. Target format: ${f}.`;
-    if(n==='Motion Graphics / Animation')return `Create a reusable motion graphics/animation concept with loopability, simple motion, presentation/social media utility, clean layout, no logos, no watermark. Target format: ${f}.`;
+    if(n==='Video / Stock Footage'){
+      if(format==='GREEN SCREEN')return `Create a commercial stock footage concept with a solid green screen (#00FF00) background. Include clear action, shot type, camera movement, uniform flat lighting, zero shadows or gradients on background, clean subject separation, strict avoidance of green on subject, conventional green screen production. No logos, no watermark. Target format: ${f}.`;
+      if(format==='CHROMA KEY')return `Create a commercial stock footage concept optimized for chroma key removal and multi-layer compositing. Include clear action, shot type, camera movement, high-contrast key color backdrop (Green, Blue, or Custom), clean edges with zero color spill, no pre-keyed alpha transparency. No logos, no watermark. Target format: ${f}.`;
+      return `Create a stock footage concept. Include clear action, shot type, camera movement, duration concept, motion direction, commercial use, optional loop potential, no logos, no watermark. Target format: ${f}.`;
+    }
+    if(n==='Motion Graphics / Animation'){
+      if(format==='GREEN SCREEN')return `Create a reusable motion graphics/animation concept on a solid green screen (#00FF00) background. Flat uniform illumination, loopability, clean subject silhouettes, strict avoidance of green on animated elements, conventional green screen production, no logos, no watermark. Target format: ${f}.`;
+      if(format==='CHROMA KEY')return `Create a reusable motion graphics/animation concept optimized for chroma key compositing. High-contrast key color backdrop, loopability, crisp anti-aliased edge contours, zero color spill contamination, no automatic alpha, no logos, no watermark. Target format: ${f}.`;
+      return `Create a reusable motion graphics/animation concept with loopability, simple motion, presentation/social media utility, clean layout, no logos, no watermark. Target format: ${f}.`;
+    }
     if(n==='3D Render / Isolated 3D')return `Create a clean isolated 3D render with readable material, simple geometry, studio lighting, useful camera angle, white/transparent background, no SVG path rules, no logos, no watermark. Target format: ${f}.`;
     if(n==='Pattern')return `Create a seamless repeating pattern with a clean repeat unit, balanced spacing, tile consistency, no single oversized object, no visible seams, no logos or text. Target format: ${f}.`;
     if(n==='Icon / Icon Set')return `Create a professional icon asset with consistent stroke/geometry, high small-size readability, uniform visual family, clean spacing, simple shapes, no text/logo/watermark. Target format: ${f}.`;
@@ -1395,7 +1446,7 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
     '1 frame or 4–12 decorative elements':'1 bingkai atau 4–12 elemen dekoratif','Centered frame / border set with clear spacing':'Bingkai di tengah / set border dengan jarak jelas','Decorative element set':'Set elemen dekoratif','Clean decorative vector elements':'Elemen vektor dekoratif bersih',
     '1 product or 3–8 product variations':'1 produk atau 3–8 variasi produk','Isolated product or simple marketing scene':'Produk terisolasi atau scene marketing sederhana','Product illustration':'Ilustrasi produk','Clean product-focused stock illustration':'Ilustrasi stock fokus produk yang bersih',
     '1–5 people in a clear use-case scene':'1–5 orang dalam scene use-case jelas','Authentic lifestyle/commercial scene':'Scene gaya hidup/komersial autentik','Realistic environment or clean illustration scene':'Lingkungan realistis atau scene ilustrasi bersih','People/lifestyle stock asset':'Aset stock orang/gaya hidup','Authentic commercial lifestyle visual':'Visual gaya hidup komersial autentik',
-    'Stock-ready SVG':'SVG siap stock','Stock-ready EPS':'EPS siap stock','Editable AI template/vector':'Template/vektor AI editable','Stock-ready transparent PNG':'PNG transparan siap stock','Stock-ready JPEG':'JPEG siap stock','Stock-ready WEBP':'WEBP siap stock','Stock-ready MP4 footage':'Footage MP4 siap stock','Stock-ready MOV footage':'Footage MOV siap stock','Stock-ready asset':'Aset siap stock','Create Now':'Buat Sekarang','Rising':'Naik','Stable':'Stabil','Falling':'Turun','Evergreen':'Evergreen','Easy':'Mudah','Complex':'Kompleks','Hard':'Sulit'
+    'Stock-ready SVG':'SVG siap stock','Stock-ready EPS':'EPS siap stock','Editable AI template/vector':'Template/vektor AI editable','Stock-ready transparent PNG':'PNG transparan siap stock','Stock-ready JPEG':'JPEG siap stock','Stock-ready WEBP':'WEBP siap stock','Stock-ready MP4 footage':'Footage MP4 siap stock','Stock-ready MOV footage':'Footage MOV siap stock','Stock-ready green screen motion footage':'Footage motion green screen siap stock','Stock-ready chroma key compositing footage':'Footage compositing chroma key siap stock','Stock-ready green-screen/chroma-key motion footage':'Footage motion green screen / chroma key siap stock','Stock-ready asset':'Aset siap stock','Create Now':'Buat Sekarang','Rising':'Naik','Stable':'Stabil','Falling':'Turun','Evergreen':'Evergreen','Easy':'Mudah','Complex':'Kompleks','Hard':'Sulit'
   };
   const instructionId={
     'All':'Aplikasi menganalisis tren lalu memilih jenis aset terbaik, bukan mencampur semua gaya output.',
@@ -1427,7 +1478,16 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
   function idAsset(v){try{v=(window.normalizeAssetType?normalizeAssetType(v):v);}catch(_){} return assetId[v]||v||'';}
   function idSubtype(v){return subtypeId[v]||v||'';}
   function idPhrase(v){return phraseId[v]||v||'';}
-  function fmtId(v){let s=String(v||'Auto'); if(/auto/i.test(s))return 'Otomatis'; if(/all formats|semua format/i.test(s))return 'Semua Format'; return s==='JPEG'?'JPEG / JPG':s;}
+  function fmtId(v){
+    let s=String(v||'Auto');
+    if(/auto/i.test(s))return 'Otomatis';
+    if(/all formats|semua format/i.test(s))return 'Semua Format';
+    if(s==='JPEG')return 'JPEG / JPG';
+    if(s==='GREEN SCREEN'||/green\s*screen$/i.test(s))return 'Green Screen';
+    if(s==='CHROMA KEY'||/chroma\s*key$/i.test(s))return 'Chroma Key';
+    if(s==='GREEN SCREEN / CHROMA KEY'||/green\s*screen\s*[\/\&]\s*chroma\s*key/i.test(s))return 'Green Screen / Chroma Key';
+    return s;
+  }
   function currentAsset158(ctx='discover'){try{return window.selectedAsset?selectedAsset(ctx):($('discoverAsset')?.value||'Vector Illustration')}catch(_){return 'Vector Illustration'}}
   function selectedSubtype158(ctx='discover'){try{return window.v157SelectedSubtype?v157SelectedSubtype(ctx):($((ctx==='discover'?'discoverSubtype':ctx==='series'?'seriesSubtype':'assetSubtype'))?.value||'Auto')}catch(_){return 'Auto'}}
   function selectedFormat158(ctx='discover'){try{return window.v157SelectedTargetFormat?v157SelectedTargetFormat(ctx):($((ctx==='discover'?'discoverTargetFormat':ctx==='series'?'seriesTargetFormat':'assetTargetFormat'))?.value||'Auto')}catch(_){return 'Auto'}}
@@ -1964,6 +2024,9 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
     let s=String(v||'Auto').trim();
     if(/^jpe?g/i.test(s))return 'JPEG';
     if(/semua|all/i.test(s))return 'All Formats';
+    if(/green\s*screen\s*[\/\&]\s*chroma\s*key|chroma\s*key\s*[\/\&]\s*green\s*screen/i.test(s))return 'GREEN SCREEN / CHROMA KEY';
+    if(/green\s*screen/i.test(s))return 'GREEN SCREEN';
+    if(/chroma\s*key/i.test(s))return 'CHROMA KEY';
     if(!s||/auto/i.test(s))return 'Auto';
     return s.toUpperCase().replace('JPG','JPEG');
   }
@@ -3215,7 +3278,7 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
     try{
       const p=window.assetProfile(asset)||{};
       const bf=String(x?.best_format||p.bestFormat||'Auto');
-      return /JPEG|JPG/i.test(bf)?'JPEG':(/PNG/i.test(bf)?'PNG':(/MP4/i.test(bf)?'MP4':(/MOV/i.test(bf)?'MOV':(/SVG/i.test(bf)?'SVG':(/EPS/i.test(bf)?'EPS':bf)))));
+      return /JPEG|JPG/i.test(bf)?'JPEG':(/PNG/i.test(bf)?'PNG':(/MP4/i.test(bf)?'MP4':(/MOV/i.test(bf)?'MOV':(/SVG/i.test(bf)?'SVG':(/EPS/i.test(bf)?'EPS':(/green\s*screen\s*[\/\&]\s*chroma/i.test(bf)?'GREEN SCREEN / CHROMA KEY':(/green\s*screen/i.test(bf)?'GREEN SCREEN':(/chroma\s*key/i.test(bf)?'CHROMA KEY':bf))))))));
     }catch(_){return 'Auto'}
   }
   function sourceText1616(x){
@@ -3357,8 +3420,14 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
     const copy=sourceDirection1616(`${sourceForMeaning} ${sourceContext}`);
     const directionText=copy.replace(/^Copy-space direction:\s*/i,'');
     const wardrobe=wardrobe1616(sourceForMeaning,effectiveMultiple || single).replace(/^Outfit:\s*/i,'');
-    const greenScreen=a==='Motion Graphics / Animation' && fmt==='GREEN SCREEN / CHROMA KEY';
-    const background=greenScreen ? 'Background: solid green screen (#00FF00) chroma-key background, flat, uniform, seamless, clean, evenly lit, without gradients, textures, patterns, furniture, decorations, or unrelated environmental elements.' : background1616(sourceForMeaning,p,effectiveSubtype,a).replace(/^Background:\s*/i,'');
+    const isGS = (a === 'Motion Graphics / Animation' || a === 'Video / Stock Footage') && (fmt === 'GREEN SCREEN' || fmt === 'GREEN SCREEN / CHROMA KEY');
+    const isCK = (a === 'Motion Graphics / Animation' || a === 'Video / Stock Footage') && fmt === 'CHROMA KEY';
+    const greenScreen = isGS || isCK;
+    const background = isGS
+      ? 'Background: solid green screen (#00FF00) background, flat, uniform, seamless, clean, evenly lit, without gradients, textures, patterns, floor shadows, furniture, decorations, or environmental elements. Strictly avoid green color on the subject.'
+      : (isCK
+        ? 'Background: optimized high-contrast chroma key backdrop (Chroma Green #00FF00, Chroma Blue #0000FF, or contrasting key color), flat, uniform, seamless, clean, evenly lit, with rim light separation to prevent color spill. Note: opaque delivery without alpha channel.'
+        : background1616(sourceForMeaning, p, effectiveSubtype, a).replace(/^Background:\s*/i, ''));
     const rawCue=rawPrompt?supportingCues1616({...x,prompt:rawPrompt}):'';
     const relevantObjects=rawCue || 'Preserve all source-specific objects, tools, devices, props, domain cues, and visual details that are semantically relevant.';
     const profileRules=(()=>{
@@ -3386,7 +3455,11 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
       ? 'Natural, physically believable subject, camera, and environmental motion where applicable. Preserve stable geometry, consistent perspective, and coherent temporal continuity. Avoid sudden acceleration, flickering, morphing, deformation, jitter, or unnatural motion.'
       : 'Still-image asset. No implied subject motion or environmental movement. All visual elements should remain stable and consistent with a single photographic capture.';
     const target=video
-      ? (greenScreen ? 'High-resolution MP4 commercial stock footage with a solid green-screen/chroma-key background, suitable for professional keying, compositing, post-production, advertising, and commercial licensing.' : `High-resolution ${fmt||'MP4'} commercial stock footage suitable for professional post-production, advertising, licensing, and production use.`)
+      ? (isGS
+        ? 'High-resolution MP4 commercial stock footage with a solid green screen (#00FF00) background, suitable for conventional green screen keying, compositing, post-production, advertising, and commercial licensing.'
+        : (isCK
+          ? 'High-resolution MP4 commercial stock footage optimized for chroma key removal with clean edge separation and minimal color contamination, suitable for multi-layer compositing, post-production, advertising, and commercial licensing.'
+          : `High-resolution ${fmt||'MP4'} commercial stock footage suitable for professional post-production, advertising, licensing, and production use.`))
       : `High-resolution raster image suitable for professional production, post-production, advertising, commercial stock licensing, and commercial use. ${fmt&&fmt!=='Auto'?`Target format: ${fmt}.`:'JPEG/PNG compatible.'}`;
     const lead=video?'Commercial Stock Footage —':'Commercial Lifestyle Stock Photo —';
     const lines=[
@@ -3809,6 +3882,9 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
     else if (norm.includes('PNG')) resolvedKey = 'PNG Transparan';
     else if (norm === 'SVG') resolvedKey = 'SVG';
     else if (norm === 'WEBP') resolvedKey = 'WEBP';
+    else if (norm.includes('GREEN SCREEN') && norm.includes('CHROMA KEY')) resolvedKey = 'Green Screen';
+    else if (norm.includes('GREEN SCREEN') || norm === 'GREEN SCREEN') resolvedKey = 'Green Screen';
+    else if (norm.includes('CHROMA KEY') || norm === 'CHROMA KEY') resolvedKey = 'Chroma Key';
     else resolvedKey = raw;
 
     const res = {
@@ -3847,10 +3923,14 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
       } else if (resolvedKey === 'WEBP') {
         res.isCompatible = true;
         res.specs = 'Compatible Web Preview / Export: Lossless/high-quality WEBP raster export with preserved alpha transparency for responsive digital web application.';
-      } else if (resolvedKey === 'MP4' || resolvedKey === 'MOV') {
+      } else if (resolvedKey === 'MP4' || resolvedKey === 'MOV' || resolvedKey === 'Green Screen' || resolvedKey === 'Chroma Key') {
         res.isIncompatible = true;
-        res.conflictNote = 'FORMAT INCOMPATIBILITY ADVISORY: Target format ' + resolvedKey + ' is a temporal video container, while the selected asset profile is Vector Illustration. The asset remains strictly produced as an authentic scalable Vector Illustration. If animated motion is required, vector assets should be exported as separated SVG/AI graphic layers and rigged in motion design software.';
-        res.specs = 'Master Delivery: High-resolution Vector Graphics (SVG / EPS / AI). Vector elements structured into separated groups ready for motion graphics rigging.';
+        res.conflictNote = 'FORMAT INCOMPATIBILITY ADVISORY: Target format ' + resolvedKey + ' is a video/motion production container, while the selected asset profile is Vector Illustration. The asset remains strictly produced as an authentic scalable Vector Illustration. If animated motion or keying is required, vector assets should be exported as separated SVG/AI graphic layers and rigged in motion design software.';
+        res.specs = resolvedKey === 'Green Screen'
+          ? 'Master Delivery: High-resolution Vector Graphics (SVG / EPS / AI). Vector elements rendered against solid green screen (#00FF00) for video keying.'
+          : (resolvedKey === 'Chroma Key'
+            ? 'Master Delivery: High-resolution Vector Graphics (SVG / EPS / AI). Vector elements structured on contrasting key color backdrop for chroma key compositing.'
+            : 'Master Delivery: High-resolution Vector Graphics (SVG / EPS / AI). Vector elements structured into separated groups ready for motion graphics rigging.');
       }
     } else if (assetProfile === 'Commercial Stock Photography') {
       if (resolvedKey === 'Auto') {
@@ -3872,10 +3952,14 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
         res.isIncompatible = true;
         res.conflictNote = 'FORMAT INCOMPATIBILITY ADVISORY: Target format ' + resolvedKey + ' is an editable vector format, while the selected asset profile is Commercial Stock Photography. Photorealistic optical photography cannot be represented as native mathematical vector curves without loss of photographic integrity. The asset remains strictly produced as a high-resolution commercial photograph.';
         res.specs = 'Production Resolution: Produced as authentic high-resolution photography (JPEG/TIFF). A stylized vector trace is not a substitute for photographic realism.';
-      } else if (resolvedKey === 'MP4' || resolvedKey === 'MOV') {
+      } else if (resolvedKey === 'MP4' || resolvedKey === 'MOV' || resolvedKey === 'Green Screen' || resolvedKey === 'Chroma Key') {
         res.isIncompatible = true;
-        res.conflictNote = 'FORMAT INCOMPATIBILITY ADVISORY: Target format ' + resolvedKey + ' is a video stream container, while the selected asset profile is Commercial Photography (still image). The asset is produced as a high-resolution still commercial photograph. For moving footage, switch Asset Profile to Commercial Stock Footage.';
-        res.specs = 'Master Delivery: High-resolution still commercial photograph (JPEG 300 DPI equivalent).';
+        res.conflictNote = 'FORMAT INCOMPATIBILITY ADVISORY: Target format ' + resolvedKey + ' is a video/motion production format, while the selected asset profile is Commercial Photography (still image). The asset is produced as a high-resolution still commercial photograph. For moving footage, switch Asset Profile to Commercial Stock Footage.';
+        res.specs = resolvedKey === 'Green Screen'
+          ? 'Master Delivery: High-resolution still commercial photograph (JPEG 300 DPI equivalent) captured against a solid green screen (#00FF00) studio background.'
+          : (resolvedKey === 'Chroma Key'
+            ? 'Master Delivery: High-resolution still commercial photograph (JPEG 300 DPI equivalent) with high-contrast chroma key backdrop for subject extraction.'
+            : 'Master Delivery: High-resolution still commercial photograph (JPEG 300 DPI equivalent).');
       }
     } else if (assetProfile === 'Commercial Stock Raster Artwork') {
       if (resolvedKey === 'Auto') {
@@ -3897,10 +3981,14 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
         res.isIncompatible = true;
         res.conflictNote = 'FORMAT INCOMPATIBILITY ADVISORY: Target format ' + resolvedKey + ' is a vector format, while the selected asset profile is Raster Artwork (digital painting / pixel-based rendering). Raster artwork inherently relies on organic pixel brushwork and texture. To produce ' + resolvedKey + ', an automated or manual vector tracing bridge is required. The asset remains authentic high-resolution raster artwork.';
         res.specs = 'Production Resolution: High-resolution raster master (PNG/JPEG). Vector delivery requires a dedicated vectorization bridge.';
-      } else if (resolvedKey === 'MP4' || resolvedKey === 'MOV') {
+      } else if (resolvedKey === 'MP4' || resolvedKey === 'MOV' || resolvedKey === 'Green Screen' || resolvedKey === 'Chroma Key') {
         res.isIncompatible = true;
-        res.conflictNote = 'FORMAT INCOMPATIBILITY ADVISORY: Target format ' + resolvedKey + ' is a video container, while the selected asset profile is Raster Artwork (still artwork). The asset is produced as high-resolution still raster artwork.';
-        res.specs = 'Master Delivery: High-resolution still raster artwork (PNG / JPEG).';
+        res.conflictNote = 'FORMAT INCOMPATIBILITY ADVISORY: Target format ' + resolvedKey + ' is a video container / motion specification, while the selected asset profile is Raster Artwork (still artwork). The asset is produced as high-resolution still raster artwork.';
+        res.specs = resolvedKey === 'Green Screen'
+          ? 'Master Delivery: High-resolution still raster artwork (PNG / JPEG) rendered on a solid green screen (#00FF00) background.'
+          : (resolvedKey === 'Chroma Key'
+            ? 'Master Delivery: High-resolution still raster artwork (PNG / JPEG) with high-contrast background optimized for chroma key extraction.'
+            : 'Master Delivery: High-resolution still raster artwork (PNG / JPEG).');
       }
     } else if (assetProfile === 'Commercial Stock Footage') {
       if (resolvedKey === 'Auto') {
@@ -3915,6 +4003,12 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
       } else if (resolvedKey === 'MOV') {
         res.isNative = true;
         res.specs = 'Target Format: QuickTime MOV. Broadcast-grade Apple ProRes 422 HQ / ProRes 4444 codec, 10-bit color depth, uncompressed dynamic latitude for professional post-production color grading.';
+      } else if (resolvedKey === 'Green Screen') {
+        res.isNative = true;
+        res.specs = 'Target Format: Green Screen Video Master. 4K UHD MP4/MOV footage with a solid, uniform pure green background (#00FF00). Flat, evenly illuminated with zero shadows or gradients, complete subject isolation, strict avoidance of green hues on subject for conventional keying.';
+      } else if (resolvedKey === 'Chroma Key') {
+        res.isNative = true;
+        res.specs = 'Target Format: Chroma Key Video Master. 4K UHD footage optimized for chroma key removal. High-contrast key backdrop (Chroma Green #00FF00, Chroma Blue #0000FF, or Custom), clean edge contours, minimal color spill, uncompressed color sub-sampling without automatic alpha transparency.';
       } else {
         res.isIncompatible = true;
         res.conflictNote = 'FORMAT INCOMPATIBILITY ADVISORY: Target format ' + resolvedKey + ' is a static still image or vector format, while the selected asset profile is Commercial Stock Footage (video). A static file format cannot represent temporal frame continuity or moving footage. The asset remains strictly produced as a commercial stock video clip. A ' + resolvedKey + ' format can only serve as a single thumbnail preview frame or storyboard poster.';
@@ -4215,7 +4309,11 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
 
     // 1. Background requirements for Section 10
     let bgRequirements = '';
-    if (k === 'SVG' || k.includes('PNG')) {
+    if (k === 'GREEN SCREEN' || (k.includes('GREEN') && k.includes('SCREEN'))) {
+      bgRequirements = '**BACKGROUND: Solid Green Screen (#00FF00) Studio Isolation.**\n\nRequirements:\n\n- Uniform solid pure green screen background (#00FF00) across the entire frame.\n- Perfectly flat and evenly lit illumination with zero gradients, vignettes, textures, patterns, wrinkles, or floor shadows.\n- Sharp, distinct physical separation between the subject and the green backdrop.\n- Strict color avoidance: No green clothing, green accessories, or green details on the subject that could cause accidental keying or loss of detail.\n- Engineered for conventional post-production green screen keying and background replacement.';
+    } else if (k === 'CHROMA KEY' || (k.includes('CHROMA') && k.includes('KEY'))) {
+      bgRequirements = '**BACKGROUND: Optimized High-Contrast Chroma Key Studio Backdrop.**\n\nRequirements:\n\n- Uniform, consistent key color backdrop providing maximum visual contrast against the subject.\n- Supported key colors: Pure Chroma Green (#00FF00), Chroma Blue (#0000FF), or high-contrast Custom key color tailored to subject tones.\n- Clean edge definition: Backlighting and rim separation to eliminate key color spill, fringe, and edge color contamination on the subject.\n- Note: Chroma Key footage does NOT have built-in alpha transparency; background remains solid key color for clean matte extraction in video editing suites.\n- Prioritizes clean edge matte pulling, high contrast subject isolation, and zero color spill contamination.';
+    } else if (k === 'SVG' || k.includes('PNG')) {
       bgRequirements = '**BACKGROUND: Pure transparent canvas (alpha channel enabled).**\n\nRequirements:\n\n- Completely isolated illustration on transparent canvas.\n- True alpha transparency channel (no white background bounding box).\n- No simulated transparency using checkerboard patterns.\n- Generous negative space around the artwork bounds.\n- Clean separation between the artwork and background.';
     } else if (k === 'MP4' || k === 'MOV') {
       bgRequirements = '**BACKGROUND: Professional motion studio isolation or seamless pure background.**\n\nRequirements:\n\n- High contrast subject isolation suitable for motion design and video compositing.\n- Generous negative space around the primary subject bounds.\n- If Chroma Key is requested, use solid pure green screen (#00FF00) with zero spill.';
@@ -4257,6 +4355,29 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
       outputRequirements = conflict + '**Selected Target Format:** MP4 Container (H.264 / H.265).\n**Asset Type:** ' + (isFootage ? 'Commercial Stock Video Footage.' : 'Motion Graphics / Animated Video Asset.') + '\n\nTechnical specifications:\n- Resolution: 16:9 4K UHD (3840x2160) progressive scan.\n- Smooth 30/60 fps temporal playback.\n- Clean H.264 / H.265 codec compression with high bitrate.\n\nExport deliverables:\n1. MP4 — high-definition master video file.';
     } else if (k === 'MOV') {
       outputRequirements = conflict + '**Selected Target Format:** QuickTime MOV (Apple ProRes 422 HQ).\n**Asset Type:** Broadcast-Grade Stock Video Asset.\n\nTechnical specifications:\n- Apple ProRes 422 HQ / ProRes 4444 with pristine color fidelity.\n- 10-bit 4:2:2 or 4:4:4:4 color depth for professional studio compositing.\n- Progressive scan 4K UHD mastering.\n\nExport deliverables:\n1. QuickTime MOV — broadcast master video file.';
+    } else if (k === 'GREEN SCREEN' || (k.includes('GREEN') && k.includes('SCREEN'))) {
+      outputRequirements = conflict + '**Selected Target Format:** Green Screen (Conventional Solid Green Production Footage).\n' +
+        '**Asset Type:** ' + (isFootage ? 'Commercial Stock Video Footage with Green Screen.' : (isPhoto ? 'Commercial Photography with Green Screen Backdrop.' : 'Visual Stock Asset with Green Screen Studio Isolation.')) + '\n\n' +
+        'Technical specifications:\n' +
+        '- Resolution: 16:9 4K UHD (3840x2160) progressive scan.\n' +
+        '- Background: Solid pure green (#00FF00) background, 100% uniform and evenly illuminated.\n' +
+        '- Zero background gradients, textures, shadows, wrinkles, or environmental props.\n' +
+        '- Subject isolation: Clear edge separation; strict avoidance of green hues on subject.\n' +
+        '- High-bitrate H.264/H.265 or Apple ProRes 422 HQ master.\n\n' +
+        'Export deliverables:\n' +
+        '1. MP4 / MOV — production-ready Green Screen stock footage master.';
+    } else if (k === 'CHROMA KEY' || (k.includes('CHROMA') && k.includes('KEY'))) {
+      outputRequirements = conflict + '**Selected Target Format:** Chroma Key (Optimized Multi-Color Keying Footage).\n' +
+        '**Asset Type:** ' + (isFootage ? 'Commercial Stock Video Footage Optimized for Chroma Keying.' : (isPhoto ? 'Commercial Photography Optimized for Chroma Keying.' : 'Visual Stock Asset for Chroma Key Compositing.')) + '\n\n' +
+        'Technical specifications:\n' +
+        '- Resolution: 16:9 4K UHD (3840x2160) progressive scan.\n' +
+        '- Keying Color: High-contrast key backdrop (Chroma Green #00FF00, Chroma Blue #0000FF, or Custom contrasting hue).\n' +
+        '- Spill Suppression: Rim lighting and controlled separation to eliminate color spill on edges.\n' +
+        '- Edge Quality: Pristine anti-aliased edge contours for sub-pixel matte extraction without haloing.\n' +
+        '- Alpha Channel Note: Delivered as opaque video with solid key color (not pre-keyed alpha transparency).\n' +
+        '- 10-bit color precision (ProRes 422 HQ / ProRes 4444 or high-bitrate MP4).\n\n' +
+        'Export deliverables:\n' +
+        '1. MP4 / QuickTime MOV — broadcast-ready Chroma Key stock footage master.';
     } else if (k.includes('SEMUA') || k.includes('ALL')) {
       outputRequirements = '**Selected Target Format:** Semua Format (Comprehensive Multi-Format Stock Package).\n**Asset Type:** Complete Commercial Vector & Raster Stock Bundle.\n\nTechnical specifications:\n- Complete Vector Distribution Package: SVG (Scalable web), EPS (Print & production interchange), AI (Layered Adobe Illustrator native), plus high-resolution PNG Transparan and JPEG previews.\n- Multi-resolution assets covering digital, print, and UI/UX requirements.\n\nExport deliverables:\n1. EPS-10 — universal microstock vector format.\n2. SVG — clean scalable web vector format.\n3. AI — editable layered source format.\n4. PNG — transparent cutout raster graphic.\n5. JPEG — high-resolution catalog preview.';
     } else {
