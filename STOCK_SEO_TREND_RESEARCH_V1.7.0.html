@@ -160,10 +160,35 @@
           <div class="card section">
             <h3 style="margin-top:0">Gemini API</h3>
             <div class="two">
-              <div><label class="label" data-i18n="apiKeyLabel">Gemini API Key</label><input class="input" id="apiKey" type="password" placeholder="Tempel API key di sini" data-i18n-placeholder="apiPlaceholder" /><div class="mini danger" id="apiWarning">Untuk aplikasi publik/hosting, jangan simpan API key di frontend. V1.5 ini ditujukan untuk penggunaan lokal/pribadi.</div></div>
-              <div><label class="label" data-i18n="modelLabel">Model</label><select class="select" id="model"><option value="gemini-3.5-flash-lite" selected>gemini-3.5-flash-lite</option><option value="gemini-3.5-flash">gemini-3.5-flash</option><option value="gemini-3.8-flash">gemini-3.8-flash</option></select><div class="mini" id="modelHelp">Default dipilih untuk biaya/kecepatan. Anda bisa ganti model.</div></div>
+              <div>
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;gap:8px">
+                  <label class="label" style="margin:0" data-i18n="apiKeyLabel">Gemini API Key</label>
+                  <span id="apiKeyStorageBadge" class="badge est">BELUM TERSIMPAN</span>
+                </div>
+                <div style="position:relative;display:flex;align-items:center">
+                  <input class="input" id="apiKey" type="password" placeholder="Tempel API key di sini" data-i18n-placeholder="apiPlaceholder" style="padding-right:48px" autocomplete="off" />
+                  <button type="button" id="toggleApiKeyVisibility" class="sbtn" style="position:absolute;right:6px;padding:5px 8px;font-size:13px;background:#142b44;border:1px solid #2a4966;border-radius:6px;cursor:pointer;color:#d8e6f4" title="Tampilkan / Sembunyikan API Key" aria-label="Toggle API Key Visibility">👁️</button>
+                </div>
+                <div class="mini" id="apiStorageStatus" style="margin-top:6px;color:#9fb6cc">Status penyimpanan: Belum ada API Key tersimpan.</div>
+                <div class="mini danger" id="apiWarning" style="margin-top:7px">Peringatan: Penyimpanan Local Storage browser tidak terenkripsi dan dapat diakses oleh skrip pada origin ini. Untuk aplikasi yang dipublikasikan atau multi-user, prioritaskan backend proxy yang aman dengan penyimpanan rahasia di server.</div>
+              </div>
+              <div>
+                <label class="label" data-i18n="modelLabel">Model</label>
+                <select class="select" id="model">
+                  <option value="gemini-3.5-flash-lite" selected>gemini-3.5-flash-lite</option>
+                  <option value="gemini-3.5-flash">gemini-3.5-flash</option>
+                  <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+                </select>
+                <div class="mini" id="modelHelp">Default dipilih untuk biaya/kecepatan. Anda bisa ganti model.</div>
+              </div>
             </div>
-            <div class="toolbar"><button class="btn good" id="saveSettings" data-i18n="saveSession">Simpan untuk sesi ini</button><button class="btn secondary" id="testApi" data-i18n="testApi">Uji API</button><div class="loader" id="settingsLoader"><span class="dot"></span> <span data-i18n="testing">Menguji...</span></div></div>
+            <div class="toolbar" style="margin-top:14px">
+              <button class="btn good" id="saveSettings" data-i18n="saveSession">Simpan untuk sesi ini</button>
+              <button class="btn secondary" id="editApiKeyBtn" type="button">Ubah API Key</button>
+              <button class="btn secondary" id="deleteApiKeyBtn" type="button" style="border-color:#6d3940;color:#ff9e9e">Hapus API Key</button>
+              <button class="btn secondary" id="testApi" data-i18n="testApi">Uji Koneksi API</button>
+              <div class="loader" id="settingsLoader"><span class="dot"></span> <span data-i18n="testing">Menguji...</span></div>
+            </div>
             <div class="notice" id="apiStatus" style="margin-top:14px" data-i18n="apiUntested">API key belum diuji.</div>
           </div>
         </section>
@@ -173,7 +198,8 @@
   <div class="footer" id="footerText">STOCK SEO TREND RESEARCH V1.7.0 • Developed by eNDe Studio • skor adalah alat bantu keputusan, bukan prediksi penjualan</div>
 </div>
 <script>
-const state={trend:null,trendingRows:[],trendingFileName:'',discover:[],selected:new Set(),saved:[],series:[],apiKey:'',model:'gemini-3.5-flash-lite',diagnostics:{input:0,eligible:0,excluded:0,created:0,passed:0,fallback:false},lang:(()=>{try{return localStorage.getItem('stockSeoLanguageV15')||localStorage.getItem('stockSeoLanguageV14')||localStorage.getItem('stockSeoLanguageV13')||localStorage.getItem('stockSeoLanguageV12')||'id'}catch{return 'id'}})()};
+const state={trend:null,trendingRows:[],trendingFileName:'',discover:[],selected:new Set(),saved:[],series:[],apiKey:(()=>{try{return localStorage.getItem('stockSeoGeminiApiKey')||''}catch{return ''}})(),model:'gemini-3.5-flash-lite',diagnostics:{input:0,eligible:0,excluded:0,created:0,passed:0,fallback:false},lang:(()=>{try{return localStorage.getItem('stockSeoLanguageV15')||localStorage.getItem('stockSeoLanguageV14')||localStorage.getItem('stockSeoLanguageV13')||localStorage.getItem('stockSeoLanguageV12')||'id'}catch{return 'id'}})()};
+window.state=state;
 const $=id=>document.getElementById(id);
 const I18N={
 id:{
@@ -224,7 +250,7 @@ function applyLanguage(){
  staticHtml('adobeCountHelp','Isi jumlah hasil pencarian untuk membuat Celah Kompetisi lebih berbasis data.','Enter the result count to make Competition Gap more data-based.');
  staticHtml('trendsNotice','<b>Kenapa CSV?</b> Google Trends API resmi masih terbatas. V1.5.3 membaca CSV hasil ekspor Google Trends tanpa scraping. Data yang berhasil dibaca diberi label REAL SIGNAL.<br><br><b>Untuk Temukan Niche Trending:</b> gunakan file ekspor dari Google Trends <i>Trending Now</i>. Untuk Analisis Niche, gunakan CSV Interest over time.','<b>Why CSV?</b> Official Google Trends API access is still limited. V1.5 reads exported Google Trends CSV files without scraping. Parsed data is labeled REAL SIGNAL.<br><br><b>For Discover Trending Niches:</b> use a Google Trends <i>Trending Now</i> export. For Analyze Niche, use an Interest over time CSV.');
  staticHtml('trendCsvHelp','Format umum: tanggal/periode pada kolom pertama, nilai interest pada kolom berikutnya.','Typical format: date/period in the first column and interest values in the next column.');
- staticHtml('apiWarning','Untuk aplikasi publik/hosting, jangan simpan API key di frontend. V1.5 ini ditujukan untuk penggunaan lokal/pribadi.','For public/hosted apps, do not store an API key in the frontend. V1.5 is intended for local/private use.');
+ staticHtml('apiWarning','Peringatan: Penyimpanan Local Storage browser tidak terenkripsi dan dapat diakses oleh skrip pada origin ini. Untuk aplikasi yang dipublikasikan atau multi-user, prioritaskan backend proxy yang aman dengan penyimpanan rahasia di server.','Warning: Browser Local Storage is unencrypted and accessible to scripts on this origin. For public or multi-user applications, prioritize a secure backend proxy with server-side secret storage.');
  staticHtml('modelHelp','Default dipilih untuk biaya/kecepatan. Anda bisa ganti model.','The default is chosen for cost/speed. You can change the model.');
  staticHtml('footerText','STOCK SEO TREND RESEARCH V1.7.0 • Developed by eNDe Studio • skor adalah alat bantu keputusan, bukan prediksi penjualan','STOCK SEO TREND RESEARCH V1.7.0 • Developed by eNDe Studio • scoring is decision support, not sales prediction');
  staticHtml('seriesAssetHelp','Generator V1.5.3 membaca tema, jenis aset, target pasar, dan hasil analisis niche agar seri tetap relevan.','V1.5.2 generator reads topic, asset type, target market, and niche analysis so the series stays relevant.');
@@ -233,12 +259,24 @@ function applyLanguage(){
  if(!state.discover.length){const e=$('discoverEmpty');if(e)e.innerHTML=state.lang==='id'?'Impor CSV Trending Now lalu klik <b>Temukan Niche Trending</b>. Anda juga dapat menjalankan tanpa CSV, tetapi hasil akan diberi label AI/ESTIMATED.':'Import a Trending Now CSV, then click <b>Discover Trending Niches</b>. You can also run without CSV, but results will be labeled AI/ESTIMATED.'}
  if(state.discover.length)renderDiscovery(state.discover,state.lastDiscoverySummary||'');
  if(state.series.length){const topic=$('seriesTopic').value.trim();$('seriesOutput').innerHTML=`<div class="card resultCard"><h3>${state.lang==='id'?'Seri Stock':'Stock Series'}: ${esc(topic)}</h3></div>${renderIdeasTable(state.series,trendValueFor(topic)??65,55)}`}
- updateSvgModeHint();}
+ updateSvgModeHint();
+ try{if(typeof updateApiKeyUI==='function')updateApiKeyUI();}catch(_){}
+}
 function clamp(v,a=0,b=100){return Math.max(a,Math.min(b,v))}
 function esc(s=''){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
 function scoreClass(n){return n>=80?'good':n>=60?'mid':'low'}
 function setLoader(id,on){$(id).classList.toggle('show',on)}
-function currentKey(){return $('apiKey').value.trim()||state.apiKey}
+function currentKey(){
+  const el=$('apiKey');
+  const inputVal=(el?el.value:'').trim();
+  if(inputVal)return inputVal;
+  if(state.apiKey)return state.apiKey;
+  try{
+    const stored=localStorage.getItem('stockSeoGeminiApiKey')||'';
+    if(stored){state.apiKey=stored;return stored;}
+  }catch(_){}
+  return '';
+}
 function currentModel(){return $('model').value||state.model}
 function trendValueFor(keyword){if(!state.trend)return null;return state.trend.score}
 function compGap(count){if(count===null||count===''||isNaN(Number(count)))return null; let c=Math.max(0,Number(count)); if(c===0)return 100; return clamp(Math.round(100-(Math.log10(c+1)/6)*100));}
@@ -296,7 +334,7 @@ $('seriesAssetType')?.addEventListener('change',()=>{handleAssetTypeChange($('se
 $('adobeCount')?.addEventListener('input',()=>{refreshRankedIdeaViews();});
 
 // Gemini
-async function gemini(prompt,imagePart=null){const key=currentKey();if(!key)throw new Error(state.lang==='id'?'Masukkan Gemini API Key di menu API & Pengaturan.':'Enter a Gemini API Key in API & Settings.');const model=currentModel();const parts=[{text:prompt}];if(imagePart)parts.push(imagePart);const url=`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{role:'user',parts}],generationConfig:{temperature:.35,responseMimeType:'application/json'}})});const data=await r.json();if(!r.ok)throw new Error(data?.error?.message||('HTTP '+r.status));let text=data?.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('')||'';text=text.trim().replace(/^```json\s*/i,'').replace(/```$/,'').trim();try{return JSON.parse(text)}catch{throw new Error((state.lang==='id'?'Respons Gemini bukan JSON valid. ':'Gemini response is not valid JSON. ')+text.slice(0,160))}}
+async function gemini(prompt,imagePart=null){const key=currentKey();if(!key)throw new Error(state.lang==='id'?'Masukkan Gemini API Key di menu API & Pengaturan.':'Enter a Gemini API Key in API & Settings.');const model=currentModel();const parts=[{text:prompt}];if(imagePart)parts.push(imagePart);const url=`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{role:'user',parts}],generationConfig:{temperature:.35,responseMimeType:'application/json'}})});const data=await r.json();if(!r.ok){const rawMsg=data?.error?.message||('HTTP '+r.status);throw new Error(String(rawMsg).replace(/key=[^&\s]+/gi,'key=***'));}let text=data?.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('')||'';text=text.trim().replace(/^```json\s*/i,'').replace(/```$/,'').trim();try{return JSON.parse(text)}catch{throw new Error((state.lang==='id'?'Respons Gemini bukan JSON valid. ':'Gemini response is not valid JSON. ')+text.slice(0,160))}}
 function isSvgMode(){return selectedAsset('discover')==='SVG Vector'}
 // V1.5 Asset Profile Engine — PATCH ONLY extension from V1.4
 const ASSET_PROFILES={
@@ -449,9 +487,203 @@ $('imageFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)ret
 function fileAsBase64(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(file)})}
 $('imageAnalyzeBtn').onclick=async()=>{const f=$('imageFile').files[0];if(!f){alert(state.lang==='id'?'Pilih gambar terlebih dahulu.':'Select an image first.');return}setLoader('imageLoader',true);try{const b64=await fileAsBase64(f);const explanationLanguage=state.lang==='id'?'Bahasa Indonesia':'English';const prompt=`Analyze the supplied image strictly for Adobe Stock metadata. Describe only visible content. ${$('imageNotes').value}. Write category explanation and quality_notes in ${explanationLanguage}. Keep Adobe Stock title, keywords, and generation prompt in English. Return JSON object only: {"title":"natural English title max 70 chars","keywords":["15-35 highly relevant English keywords ordered by importance; first 10 strongest; no brands unless objectively required and legally appropriate; no artist names"],"category":"short stock category","commercial_score":0-100,"quality_notes":["short observations"],"prompt":"a faithful English stock-generation prompt describing the visible image, without adding objects"}.`;const d=await gemini(prompt,{inlineData:{mimeType:f.type,data:b64}});const kws=d.keywords||[];state.lastImage=d;$('imageOutput').innerHTML=`<div class="card resultCard"><h3>${esc(d.title||L('imageSeoResult'))}</h3><div class="three"><div><span class="badge ai">AI ANALYSIS</span><p><b>${L('commercial')}:</b> ${clamp(Number(d.commercial_score)||0)}/100</p></div><div><b>${L('category')}</b><p>${esc(d.category||'—')}</p></div><div><b>${L('keywordCount')}</b><p>${kws.length}</p></div></div><h4>${L('top10Keywords')}</h4><div class="kw top10">${kws.slice(0,10).map(k=>`<span>${esc(k)}</span>`).join('')}</div><h4>${L('remainingKeywords')}</h4><div class="kw">${kws.slice(10).map(k=>`<span>${esc(k)}</span>`).join('')}</div><h4>${L('qualityNotes')}</h4><div class="notice">${(d.quality_notes||[]).map(x=>'• '+esc(x)).join('<br>')||'—'}</div><h4>${L('generationPrompt')}</h4><textarea class="textarea" readonly>${esc(d.prompt||'')}</textarea><div class="toolbar"><button class="btn secondary" onclick='copyText(${JSON.stringify(JSON.stringify((d.title||'')))})'>${L('copyTitle')}</button><button class="btn secondary" onclick='copyText(${JSON.stringify(JSON.stringify(kws.join(", ")))})'>${L('copyKeywords')}</button><button class="btn secondary" onclick='copyText(${JSON.stringify(JSON.stringify((d.prompt||'')))})'>${L('copyPrompt')}</button></div></div>`}catch(e){$('imageOutput').innerHTML=`<div class="card empty">${esc(e.message)}</div>`}finally{setLoader('imageLoader',false)}};
 
-// Settings
-$('saveSettings').onclick=()=>{state.apiKey=$('apiKey').value.trim();state.model=$('model').value;$('engineLabel').textContent=$('model').selectedOptions[0].textContent;$('apiStatus').innerHTML=state.apiKey?'API key disimpan <b>hanya di memori sesi halaman ini</b>.':'API key dikosongkan.'};
-$('testApi').onclick=async()=>{setLoader('settingsLoader',true);try{const d=await gemini(`Return JSON only: {"ok":true,"message":"${state.lang==='id'?'Gemini API terhubung':'Gemini API connected'}"}.`);$('apiStatus').innerHTML='<span class="badge real">CONNECTED</span> '+esc(d.message||(state.lang==='id'?'Gemini API terhubung.':'Gemini API connected.'))}catch(e){$('apiStatus').innerHTML='<span class="badge" style="color:#ff9e9e;border:1px solid #6d3940">ERROR</span> '+esc(e.message)}finally{setLoader('settingsLoader',false)}};
+// Persistent Gemini API Key Storage & Settings Manager
+const API_KEY_STORAGE_KEY = 'stockSeoGeminiApiKey';
+
+function getStoredApiKey(){
+  try { return localStorage.getItem(API_KEY_STORAGE_KEY) || ''; } catch(_) { return ''; }
+}
+
+function setStoredApiKey(key){
+  try {
+    if(key) localStorage.setItem(API_KEY_STORAGE_KEY, key);
+    else localStorage.removeItem(API_KEY_STORAGE_KEY);
+    return true;
+  } catch(_) { return false; }
+}
+
+function updateApiKeyUI(customStatusMessage = null){
+  const key = currentKey();
+  const badge = $('apiKeyStorageBadge');
+  const storageStatus = $('apiStorageStatus');
+  const input = $('apiKey');
+  const isId = (state.lang || 'id') === 'id';
+
+  if(input && key && !input.value) {
+    input.value = key;
+  }
+
+  const stored = getStoredApiKey();
+  const isPersisted = !!stored && stored === key;
+
+  if(badge){
+    if(isPersisted){
+      badge.className = 'badge real';
+      badge.textContent = isId ? 'LOCAL STORAGE TERSIMPAN' : 'SAVED IN LOCAL STORAGE';
+    } else if(key){
+      badge.className = 'badge est';
+      badge.textContent = isId ? 'SESI SAJA' : 'SESSION ONLY';
+    } else {
+      badge.className = 'badge est';
+      badge.textContent = isId ? 'BELUM TERSIMPAN' : 'NOT SAVED';
+    }
+  }
+
+  if(storageStatus){
+    if(isPersisted){
+      storageStatus.innerHTML = isId
+        ? 'Status penyimpanan: <b>Tersimpan di Local Storage</b>. Otomatis dimuat setiap kali aplikasi dibuka.'
+        : 'Storage status: <b>Saved in Local Storage</b>. Automatically loaded on every app startup.';
+    } else if(key){
+      storageStatus.innerHTML = isId
+        ? 'Status penyimpanan: <b>Tersimpan di memori sesi saat ini</b> (belum disimpan ke Local Storage).'
+        : 'Storage status: <b>Saved in current session memory</b> (not yet saved to Local Storage).';
+    } else {
+      storageStatus.innerHTML = isId
+        ? 'Status penyimpanan: <b>Belum ada API Key tersimpan</b>.'
+        : 'Storage status: <b>No API Key saved</b>.';
+    }
+  }
+
+  if(customStatusMessage){
+    if($('apiStatus')) $('apiStatus').innerHTML = customStatusMessage;
+  } else if($('apiStatus')){
+    if(isPersisted){
+      $('apiStatus').innerHTML = isId
+        ? '<span class="badge real">READY</span> Gemini API Key aktif dan dimuat dari Local Storage. Klik <b>Uji Koneksi API</b> untuk memverifikasi kuota & koneksi.'
+        : '<span class="badge real">READY</span> Gemini API Key is active and loaded from Local Storage. Click <b>Test API</b> to verify quota & connection.';
+    } else if(key){
+      $('apiStatus').innerHTML = isId
+        ? '<span class="badge ai">SESSION KEY</span> Gemini API Key aktif untuk sesi ini. Klik <b>Simpan untuk sesi ini</b> untuk menyimpannya secara persisten ke Local Storage.'
+        : '<span class="badge ai">SESSION KEY</span> Gemini API Key is active for this session. Click <b>Save for this session</b> to store it persistently in Local Storage.';
+    } else {
+      $('apiStatus').innerHTML = isId
+        ? '<span class="badge est">LOCAL FALLBACK READY</span> Belum ada Gemini API Key. Aplikasi berjalan dalam mode fallback offline untuk Analisis Niche, Temukan Niche, dan Seri Stock. Masukkan Gemini API Key untuk analisis AI penuh.'
+        : '<span class="badge est">LOCAL FALLBACK READY</span> No Gemini API Key provided. Running in offline fallback mode for Analyze Niche, Discover Niches, and Stock Series. Enter a Gemini API Key for full AI output.';
+    }
+  }
+}
+
+// Show/Hide Toggle
+if($('toggleApiKeyVisibility')){
+  $('toggleApiKeyVisibility').onclick=()=>{
+    const input=$('apiKey');
+    if(!input) return;
+    const isPassword = input.type === 'password';
+    input.type = isPassword ? 'text' : 'password';
+    $('toggleApiKeyVisibility').textContent = isPassword ? '🙈' : '👁️';
+  };
+}
+
+// Save Settings / Save API Key
+$('saveSettings').onclick=()=>{
+  const rawKey = ($('apiKey')?.value || '').trim();
+  state.model = $('model')?.value || 'gemini-3.5-flash-lite';
+  if($('engineLabel') && $('model')) {
+    $('engineLabel').textContent = $('model').selectedOptions[0]?.textContent || state.model;
+  }
+  const isId = (state.lang || 'id') === 'id';
+
+  if(!rawKey){
+    updateApiKeyUI(
+      `<span class="badge" style="color:#ff9e9e;border:1px solid #6d3940">API KEY KOSONG</span> ${isId ? 'Masukkan Gemini API Key terlebih dahulu sebelum menyimpan.' : 'Please enter a Gemini API Key before saving.'}`
+    );
+    if(typeof toast === 'function') toast(isId ? '⚠️ Masukkan Gemini API Key terlebih dahulu' : '⚠️ Please enter a Gemini API Key', 'error', 2000);
+    return;
+  }
+
+  state.apiKey = rawKey;
+  setStoredApiKey(rawKey);
+
+  if($('apiKey')){
+    $('apiKey').type = 'password';
+    const tog = $('toggleApiKeyVisibility');
+    if(tog) tog.textContent = '👁️';
+  }
+
+  updateApiKeyUI(
+    `<span class="badge real">TERSIMPAN PERSISTEN</span> ${isId ? 'Gemini API Key berhasil disimpan secara persisten di Local Storage browser. Pada penggunaan berikutnya, API Key akan otomatis dimuat tanpa perlu input ulang.' : 'Gemini API Key successfully saved to browser Local Storage. It will be loaded automatically on next use without re-entering.'}`
+  );
+  if(typeof toast === 'function') toast(isId ? '✅ Gemini API Key berhasil disimpan persisten' : '✅ Gemini API Key saved persistently', 'success', 2200);
+};
+
+// Edit API Key
+if($('editApiKeyBtn')){
+  $('editApiKeyBtn').onclick=()=>{
+    const input = $('apiKey');
+    const isId = (state.lang || 'id') === 'id';
+    if(input){
+      input.type = 'text';
+      const tog = $('toggleApiKeyVisibility');
+      if(tog) tog.textContent = '🙈';
+      input.focus();
+      input.select();
+    }
+    updateApiKeyUI(
+      `<span class="badge ai">MODE UBAH</span> ${isId ? 'Silakan perbarui atau tempel Gemini API Key baru pada kolom di atas, lalu klik <b>Simpan untuk sesi ini</b>.' : 'Please enter or paste your new Gemini API Key in the field above, then click <b>Save for this session</b>.'}`
+    );
+  };
+}
+
+// Delete API Key
+if($('deleteApiKeyBtn')){
+  $('deleteApiKeyBtn').onclick=()=>{
+    const isId = (state.lang || 'id') === 'id';
+    const confirmed = window.confirm(
+      isId ? 'Hapus Gemini API Key dari penyimpanan lokal browser (Local Storage)?' : 'Delete Gemini API Key from browser Local Storage?'
+    );
+    if(!confirmed) return;
+
+    setStoredApiKey('');
+    state.apiKey = '';
+    if($('apiKey')){
+      $('apiKey').value = '';
+      $('apiKey').type = 'password';
+    }
+    const tog = $('toggleApiKeyVisibility');
+    if(tog) tog.textContent = '👁️';
+
+    updateApiKeyUI(
+      `<span class="badge" style="color:#ff9e9e;border:1px solid #6d3940">DIHAPUS</span> ${isId ? 'Gemini API Key telah dihapus dari Local Storage dan memori. Aplikasi kembali ke mode fallback lokal.' : 'Gemini API Key has been deleted from Local Storage and memory. Running in local fallback mode.'}`
+    );
+    if(typeof toast === 'function') toast(isId ? '🗑️ API Key berhasil dihapus' : '🗑️ API Key deleted', 'success', 2000);
+  };
+}
+
+// Test API Connection
+$('testApi').onclick=async()=>{
+  const isId = (state.lang || 'id') === 'id';
+  const key = currentKey();
+  if(!key){
+    updateApiKeyUI(
+      `<span class="badge" style="color:#ff9e9e;border:1px solid #6d3940">TIDAK ADA API KEY</span> ${isId ? 'Masukkan atau simpan Gemini API Key terlebih dahulu sebelum melakukan uji koneksi.' : 'Enter or save a Gemini API Key before testing the connection.'}`
+    );
+    return;
+  }
+
+  setLoader('settingsLoader',true);
+  try{
+    const d=await gemini(`Return JSON only: {"ok":true,"message":"${isId ? 'Gemini API terhubung & siap digunakan' : 'Gemini API connected & ready'}"}.`);
+    $('apiStatus').innerHTML='<span class="badge real">CONNECTED</span> '+esc(d?.message||(isId ? 'Gemini API terhubung & siap digunakan.' : 'Gemini API connected & ready.'));
+    if(typeof toast === 'function') toast(isId ? '✅ Gemini API terhubung!' : '✅ Gemini API connected!', 'success', 2000);
+  }catch(e){
+    const sanitizedErr = esc(String(e.message||'').replace(/key=[^&\s]+/gi, 'key=***'));
+    $('apiStatus').innerHTML='<span class="badge" style="color:#ff9e9e;border:1px solid #6d3940">TIDAK VALID / ERROR</span> '+(isId ? 'Koneksi Gemini API gagal atau API Key tidak valid: ' : 'Gemini API connection failed or invalid key: ')+sanitizedErr+`<br><small style="color:var(--muted)">${isId ? 'Pastikan API Key benar dan memiliki kuota yang cukup pada Google AI Studio.' : 'Please verify the API Key and quota in Google AI Studio.'}</small>`;
+    if(typeof toast === 'function') toast(isId ? '❌ Gagal terhubung ke Gemini API' : '❌ Failed to connect to Gemini API', 'error', 2500);
+  }finally{
+    setLoader('settingsLoader',false);
+  }
+};
+
+// Initialize stored key and UI on load
+try {
+  const initStoredKey = getStoredApiKey();
+  if(initStoredKey){
+    state.apiKey = initStoredKey;
+    if($('apiKey')) $('apiKey').value = initStoredKey;
+  }
+  updateApiKeyUI();
+} catch(_) {}
 
 
 /* ==================================================
@@ -1603,7 +1835,7 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
         const csvHelp=$('trendingCsvHelp'); if(csvHelp)csvHelp.textContent='Ekspor CSV dari halaman Google Trends Trending Now. Aplikasi membaca query, volume, growth/status jika tersedia.';
         const adobeHelp=$('adobeCountHelp'); if(adobeHelp)adobeHelp.textContent='Isi jumlah hasil pencarian untuk membuat Celah Kompetisi lebih berbasis data.';
         const modelHelp=$('modelHelp'); if(modelHelp)modelHelp.textContent='Default dipilih untuk biaya/kecepatan. Anda bisa ganti model.';
-        const apiWarn=$('apiWarning'); if(apiWarn)apiWarn.textContent='Untuk aplikasi publik/hosting, jangan simpan API key di frontend. V1.5.9 ini ditujukan untuk penggunaan lokal/pribadi.';
+        const apiWarn=$('apiWarning'); if(apiWarn)apiWarn.textContent='Peringatan: Penyimpanan Local Storage browser tidak terenkripsi dan dapat diakses oleh skrip pada origin ini. Untuk aplikasi yang dipublikasikan atau multi-user, prioritaskan backend proxy yang aman dengan penyimpanan rahasia di server.';
         const empty=$('discoverEmpty'); if(empty)empty.innerHTML='Impor CSV Trending Now lalu klik <b>Temukan Niche Trending</b>. Anda juga dapat menjalankan tanpa CSV, tetapi hasil akan diberi label AI/ESTIMATED.';
         document.querySelectorAll('#diagInputLabel').forEach(e=>e.textContent='CSV dibaca'); document.querySelectorAll('#diagEligibleLabel').forEach(e=>e.textContent='Dapat dikonversi'); document.querySelectorAll('#diagExcludedLabel').forEach(e=>e.textContent='Dibuang total'); document.querySelectorAll('#diagCreatedLabel').forEach(e=>e.textContent='Niche dibuat'); document.querySelectorAll('#diagPassedLabel').forEach(e=>e.textContent='Lolos filter'); document.querySelectorAll('#diagFallbackLabel').forEach(e=>e.textContent='Smart fallback');
         document.querySelectorAll('#discoverDiagnostics .diagItem:nth-child(1) .sub').forEach(e=>e.textContent='INPUT NYATA');
