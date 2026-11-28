@@ -187,6 +187,16 @@ async function runTests() {
           const pass = legacyCanon.key === 'Green Screen' || legacyCanon.key === 'Chroma Key';
           return { pass, key: legacyCanon.key, displayName: legacyCanon.displayName };
         })()`
+      },
+      {
+        name: 'Kolom Pasar di Penemuan Niche Trending bernilai default Global',
+        fn: `(() => {
+          const el = document.getElementById('discoverMarket');
+          const opts = [...el.options].map(o => o.value);
+          const isGlobal = el.value === 'global';
+          const hasAllOptions = opts.includes('global') && opts.includes('ID') && opts.includes('US') && opts.includes('EU') && opts.includes('ASIA');
+          return { pass: isGlobal && hasAllOptions, value: el.value, options: opts };
+        })()`
       }
     ];
 
