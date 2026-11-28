@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>STOCK SEO TREND RESEARCH V1.6.0</title>
+<title>STOCK SEO TREND RESEARCH V1.7.0</title>
 <style>
 :root{--bg:#07111f;--panel:#0d1b2c;--panel2:#10243a;--line:#203a56;--text:#eaf2fb;--muted:#8ea6bf;--accent:#35c2ff;--accent2:#7c5cff;--good:#2dd4a8;--warn:#f7c948;--bad:#ff6b6b;--chip:#142a42;--shadow:0 18px 55px rgba(0,0,0,.28)}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#102842 0,#07111f 36%,#050b14 100%);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}.app{max-width:1500px;margin:auto;padding:22px}.top{display:flex;gap:18px;align-items:center;justify-content:space-between;margin-bottom:18px}.brand{display:flex;gap:14px;align-items:center}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:900;color:white;box-shadow:0 10px 30px rgba(53,194,255,.22)}.title h1{font-size:22px;margin:0;letter-spacing:.3px}.title p{margin:3px 0 0;color:var(--muted);font-size:13px}.status{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.pill{padding:7px 10px;border:1px solid var(--line);background:rgba(13,27,44,.72);border-radius:999px;font-size:12px;color:var(--muted)}.pill strong{color:var(--text)}
@@ -18,7 +18,7 @@
 <body>
 <div class="app">
   <div class="top">
-    <div class="brand"><div class="logo">SEO</div><div class="title"><h1>STOCK SEO TREND RESEARCH V1.6.0</h1><p id="brandTagline">Sinyal tren • celah kompetisi • peluang stock • metadata • prompt</p></div></div>
+    <div class="brand"><div class="logo">SEO</div><div class="title"><h1>STOCK SEO TREND RESEARCH V1.7.0</h1><p id="brandTagline">Sinyal tren • celah kompetisi • peluang stock • metadata • prompt</p></div></div>
     <div class="status"><span class="pill"><span data-i18n="mode">Mode</span>: <strong id="modeLabel">Adobe Stock Vector / SVG</strong></span><span class="pill"><span data-i18n="engine">Engine</span>: <strong id="engineLabel">Gemini 3.5 Flash-Lite</strong></span><div class="languageBox"><label for="appLanguage" data-i18n="language">Bahasa</label><select class="select" id="appLanguage"><option value="id">🇮🇩 Bahasa Indonesia</option><option value="en">🇬🇧 English</option></select></div></div>
   </div>
 
@@ -170,7 +170,7 @@
       </div>
     </main>
   </div>
-  <div class="footer" id="footerText">STOCK SEO TREND RESEARCH V1.6.0 • Developed by eNDe Studio • skor adalah alat bantu keputusan, bukan prediksi penjualan</div>
+  <div class="footer" id="footerText">STOCK SEO TREND RESEARCH V1.7.0 • Developed by eNDe Studio • skor adalah alat bantu keputusan, bukan prediksi penjualan</div>
 </div>
 <script>
 const state={trend:null,trendingRows:[],trendingFileName:'',discover:[],selected:new Set(),saved:[],series:[],apiKey:'',model:'gemini-3.5-flash-lite',diagnostics:{input:0,eligible:0,excluded:0,created:0,passed:0,fallback:false},lang:(()=>{try{return localStorage.getItem('stockSeoLanguageV15')||localStorage.getItem('stockSeoLanguageV14')||localStorage.getItem('stockSeoLanguageV13')||localStorage.getItem('stockSeoLanguageV12')||'id'}catch{return 'id'}})()};
@@ -226,7 +226,7 @@ function applyLanguage(){
  staticHtml('trendCsvHelp','Format umum: tanggal/periode pada kolom pertama, nilai interest pada kolom berikutnya.','Typical format: date/period in the first column and interest values in the next column.');
  staticHtml('apiWarning','Untuk aplikasi publik/hosting, jangan simpan API key di frontend. V1.5 ini ditujukan untuk penggunaan lokal/pribadi.','For public/hosted apps, do not store an API key in the frontend. V1.5 is intended for local/private use.');
  staticHtml('modelHelp','Default dipilih untuk biaya/kecepatan. Anda bisa ganti model.','The default is chosen for cost/speed. You can change the model.');
- staticHtml('footerText','STOCK SEO TREND RESEARCH V1.6.0 • Developed by eNDe Studio • skor adalah alat bantu keputusan, bukan prediksi penjualan','STOCK SEO TREND RESEARCH V1.6.0 • Developed by eNDe Studio • scoring is decision support, not sales prediction');
+ staticHtml('footerText','STOCK SEO TREND RESEARCH V1.7.0 • Developed by eNDe Studio • skor adalah alat bantu keputusan, bukan prediksi penjualan','STOCK SEO TREND RESEARCH V1.7.0 • Developed by eNDe Studio • scoring is decision support, not sales prediction');
  staticHtml('seriesAssetHelp','Generator V1.5.3 membaca tema, jenis aset, target pasar, dan hasil analisis niche agar seri tetap relevan.','V1.5.2 generator reads topic, asset type, target market, and niche analysis so the series stays relevant.');
  renderSignalStatus();
  renderDiagnostics();
@@ -498,9 +498,9 @@ try{if($('apiStatus')&&!currentKey())$('apiStatus').innerHTML='<span class="badg
 (function(){
 'use strict';
 try{
-  document.title='STOCK SEO TREND RESEARCH V1.6.0';
-  const h1=document.querySelector('.title h1'); if(h1)h1.textContent='STOCK SEO TREND RESEARCH V1.6.0';
-  const footer=document.getElementById('footerText'); if(footer)footer.textContent='STOCK SEO TREND RESEARCH V1.6.0 • Developed by eNDe Studio • skor adalah alat bantu keputusan, bukan prediksi penjualan';
+  document.title='STOCK SEO TREND RESEARCH V1.7.0';
+  const h1=document.querySelector('.title h1'); if(h1)h1.textContent='STOCK SEO TREND RESEARCH V1.7.0';
+  const footer=document.getElementById('footerText'); if(footer)footer.textContent='STOCK SEO TREND RESEARCH V1.7.0 • Developed by eNDe Studio • skor adalah alat bantu keputusan, bukan prediksi penjualan';
 }catch(_){ }
 
 const V154_FORMATS=['SVG','EPS','AI','PNG','JPEG'];
@@ -762,7 +762,7 @@ window.seriesCsv=function(items){
 if($('exportSeriesBtn')){$('exportSeriesBtn').onclick=()=>{if(!state.series.length)return;const topic=$('seriesTopic')?.value.trim()||'';const asset=selectedAsset('series');const ranked=rankIdeasForAsset(state.series,trendValueFor(topic)||65,55,asset).map(r=>r.item);download('adobe_stock_metadata_v154_source_trace.csv',seriesCsv(ranked));};}
 
 const oldApplyLanguage=window.applyLanguage;
-window.applyLanguage=function(){ if(oldApplyLanguage)oldApplyLanguage(); try{document.title='STOCK SEO TREND RESEARCH V1.6.0'; const h1=document.querySelector('.title h1'); if(h1)h1.textContent='STOCK SEO TREND RESEARCH V1.6.0'; const footer=$('footerText'); if(footer)footer.textContent='STOCK SEO TREND RESEARCH V1.6.0 • Developed by eNDe Studio • '+(state.lang==='id'?'skor adalah alat bantu keputusan, bukan prediksi penjualan':'scoring is decision support, not sales prediction'); const f=$('formulaText'); if(f)f.innerHTML=(state.lang==='id'?'Discovery V1.5.5: Tren 25% • Celah Kompetisi 20% • Komersial 20% • Kecocokan Jenis Aset 20% • Relevansi Stock 10% • Metadata 5%<br><br><b>Source Trend Trace:</b> CSV Google Trends → Trend Asli → Niche Stock → Jenis Aset → Format Terbaik.':'V1.5.5 discovery: Trend 25% • Competition Gap 20% • Commercial 20% • Asset Type Suitability 20% • Stock Relevance 10% • Metadata 5%<br><br><b>Source Trend Trace:</b> Google Trends CSV → Original Trend → Stock Niche → Asset Type → Best Format.'); }catch(_){}};
+window.applyLanguage=function(){ if(oldApplyLanguage)oldApplyLanguage(); try{document.title='STOCK SEO TREND RESEARCH V1.7.0'; const h1=document.querySelector('.title h1'); if(h1)h1.textContent='STOCK SEO TREND RESEARCH V1.7.0'; const footer=$('footerText'); if(footer)footer.textContent='STOCK SEO TREND RESEARCH V1.7.0 • Developed by eNDe Studio • '+(state.lang==='id'?'skor adalah alat bantu keputusan, bukan prediksi penjualan':'scoring is decision support, not sales prediction'); const f=$('formulaText'); if(f)f.innerHTML=(state.lang==='id'?'Discovery V1.5.5: Tren 25% • Celah Kompetisi 20% • Komersial 20% • Kecocokan Jenis Aset 20% • Relevansi Stock 10% • Metadata 5%<br><br><b>Source Trend Trace:</b> CSV Google Trends → Trend Asli → Niche Stock → Jenis Aset → Format Terbaik.':'V1.5.5 discovery: Trend 25% • Competition Gap 20% • Commercial 20% • Asset Type Suitability 20% • Stock Relevance 10% • Metadata 5%<br><br><b>Source Trend Trace:</b> Google Trends CSV → Original Trend → Stock Niche → Asset Type → Best Format.'); }catch(_){}};
 try{ if(typeof applyLanguage==='function')applyLanguage(); }catch(_){ }
 
 const style=document.createElement('style');
@@ -790,12 +790,12 @@ try{
 
 <script>
 /* ==========================================================
-   STOCK SEO TREND RESEARCH V1.6.0
+   STOCK SEO TREND RESEARCH V1.7.0
    PATCH ONLY: Auto Ranking Rekomendasi Niche Trending
    Formula: Peluang 40% + Komersial 30% + Kecocokan Jenis Aset 30%
    ========================================================== */
 (function(){
-  const VERSION='STOCK SEO TREND RESEARCH V1.6.1.25';
+  const VERSION='STOCK SEO TREND RESEARCH V1.7.0';
   function n155(v, fallback=0){
     const m=Number(String(v??'').replace(/[^0-9.\-]/g,''));
     return Number.isFinite(m)?m:fallback;
@@ -1032,12 +1032,12 @@ try{
 
 <script>
 /* ==========================================================
-   STOCK SEO TREND RESEARCH V1.6.0
+   STOCK SEO TREND RESEARCH V1.7.0
    PATCH ONLY: Expanded Asset Types + Target Format + Dynamic Subtype
    Focus: TREND -> COMMERCIAL INTENT -> STOCK NICHE -> ASSET MATCHING -> SEO -> PROMPT
    ========================================================== */
 (function(){
-  const VERSION='STOCK SEO TREND RESEARCH V1.6.1.25';
+  const VERSION='STOCK SEO TREND RESEARCH V1.7.0';
   const FORMAT_OPTIONS=['Auto','Semua Format','AI','EPS','Green Screen','Chroma Key','JPEG / JPG','MOV','MP4','PNG','SVG','WEBP'];
   const CANON_FORMATS=['SVG','EPS','AI','PNG','JPEG','WEBP','MP4','MOV','GREEN SCREEN','CHROMA KEY','GREEN SCREEN / CHROMA KEY'];
   const ASSET_OPTIONS=[
@@ -1383,12 +1383,12 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
 
 <script>
 /* ==========================================================
-   STOCK SEO TREND RESEARCH V1.6.0
+   STOCK SEO TREND RESEARCH V1.7.0
    PATCH ONLY: Full Indonesian UI Cleanup
    Catatan: UI/penjelasan aplikasi dibuat Indonesia, tetapi title/keyword/prompt produksi stock tetap English.
    ========================================================== */
 (function(){
-  const VERSION158='STOCK SEO TREND RESEARCH V1.6.0';
+  const VERSION158='STOCK SEO TREND RESEARCH V1.7.0';
   const assetId={
     'All':'Semua','Vector Illustration':'Ilustrasi Vektor','SVG Vector':'Vektor SVG','Raster Illustration':'Ilustrasi Raster','Photo':'Foto','PNG / Transparent PNG':'PNG Transparan','Video / Stock Footage':'Video / Footage Stock','Motion Graphics / Animation':'Motion Graphics / Animasi','3D Render / Isolated 3D':'Render 3D / 3D Terisolasi','Template / Design Template':'Template / Desain','Vector Set / Collection':'Set Vektor / Koleksi','Icon / Icon Set':'Ikon / Set Ikon','Sticker / Clipart':'Stiker / Clipart','Infographic / UI Elements':'Infografis / Elemen UI','Pattern':'Pola','Background':'Latar Belakang','Character / Character Set':'Karakter / Set Karakter','Isolated Object / Object Pack':'Objek Terisolasi / Paket Objek','Mockup / Scene Creator':'Mockup / Pembuat Scene','Texture / Material':'Tekstur / Material','Diagram / Chart':'Diagram / Bagan','Map / Geographic Elements':'Peta / Elemen Geografis','Frame / Border / Decorative Elements':'Bingkai / Border / Elemen Dekoratif','Product Illustration':'Ilustrasi Produk','People / Lifestyle':'Orang / Gaya Hidup','Wallpaper':'Wallpaper',
     'Vector':'Ilustrasi Vektor','Illustration':'Ilustrasi Raster','PNG':'PNG Transparan','PNG / Isolated':'PNG Transparan','Pattern / Background':'Pola','3D Render':'Render 3D / 3D Terisolasi'
@@ -1631,10 +1631,10 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
 
 
 <script>
-/* STOCK SEO TREND RESEARCH V1.6.0 — Auto Hide Copy Notification
+/* STOCK SEO TREND RESEARCH V1.7.0 — Auto Hide Copy Notification
    PATCH ONLY: Replace blocking browser alert copy messages with non-blocking toast notifications. */
 (function(){
-  const VERSION159 = 'STOCK SEO TREND RESEARCH V1.6.0';
+  const VERSION159 = 'STOCK SEO TREND RESEARCH V1.7.0';
   function lang(){ try { return (window.state && state.lang) || document.documentElement.lang || 'id'; } catch(_) { return 'id'; } }
   function ensureToastLayer(){
     if(!document.getElementById('v159ToastStyle')){
@@ -1708,14 +1708,14 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
 
 <script>
 /* ==========================================================
-   STOCK SEO TREND RESEARCH V1.6.0
+   STOCK SEO TREND RESEARCH V1.7.0
    PATCH ONLY: Global Copy Prompt / Copy Status Indicator
    - Adds per-button/per-item copied indicators for every Salin Prompt button
    - Also supports Salin Top 10, Salin Judul, and Salin Keyword without alert popups
    - Does not change prompt content, ranking, CSV, API, or generators
    ========================================================== */
 (function(){
-  const VERSION160 = 'STOCK SEO TREND RESEARCH V1.6.0';
+  const VERSION160 = 'STOCK SEO TREND RESEARCH V1.7.0';
   const STORE_KEY = 'stockSeoTrendResearch_v160_copyStatus';
   const RESET_CONTROL_IDS = [
     'discoverBtn','analyzeBtn','seriesBtn','imageAnalyzeBtn',
@@ -1935,7 +1935,7 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
       }
       toast(toastSuccess(kind),'success',1600);
     }catch(err){
-      console.warn('V1.6.0 copy failed',err);
+      console.warn('V1.7.0 copy failed',err);
       toast(textId()?'❌ Prompt gagal disalin. Coba salin manual.':'❌ Copy failed. Please copy manually.','error',2400);
     }
   };
@@ -2011,12 +2011,12 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
 
 <script>
 /* ==========================================================
-   STOCK SEO TREND RESEARCH V1.6.1
-   PATCH ONLY from V1.6.0
+   STOCK SEO TREND RESEARCH V1.7.0
+   PATCH ONLY from V1.7.0
    Master SVG Prompt Template for IDE STOCK -> Salin Prompt
    ========================================================== */
 (function(){
-  const VERSION161='STOCK SEO TREND RESEARCH V1.6.1';
+  const VERSION161='STOCK SEO TREND RESEARCH V1.7.0';
   const $161=id=>document.getElementById(id);
   const esc161=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot',"'":'&#39;'}[m]));
 
@@ -2191,7 +2191,7 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
    Basis: V1.6.1
    ========================================================= */
 (function(){
-  const VERSION = 'STOCK SEO TREND RESEARCH V1.6.1.2';
+  const VERSION = 'STOCK SEO TREND RESEARCH V1.7.0';
   const STORAGE_KEY = 'stockSeoWebShortcutsV1612';
   const MAX_FAVORITES = 5;
 
@@ -2637,7 +2637,7 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
    DETECT → CLASSIFY → AUTO-CORRECT → VALIDATE → FINAL OUTPUT
    ========================================================= */
 (function(){
-  const VERSION='STOCK SEO TREND RESEARCH V1.6.1.11';
+  const VERSION='STOCK SEO TREND RESEARCH V1.7.0';
   const $ip=id=>document.getElementById(id);
   const isID=()=>{try{return !window.state||state.lang==='id'}catch(_){return true}};
   const tr=(id,en)=>isID()?id:en;
@@ -3557,7 +3557,7 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
 ========================================================== */
 (function(){
   'use strict';
-  const VERSION='STOCK SEO TREND RESEARCH V1.6.1.26';
+  const VERSION='STOCK SEO TREND RESEARCH V1.7.0';
   const HISTORY_KEY='STOCK_SEO_RECOMMENDATION_HISTORY_V162';
   const SESSION_KEY='STOCK_SEO_RECOMMENDATION_SESSION_V162';
   const $=id=>document.getElementById(id);
