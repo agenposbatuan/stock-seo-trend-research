@@ -4877,9 +4877,68 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
   window.ensureSeriesVideoDurationField = ensureSeriesVideoDurationField;
 
   // ==========================================
-  // V1.7.0 UNIVERSAL COMMERCIAL STOCK PROMPT ENGINE
-  // DYNAMIC 15-SECTION COMMERCIAL PRODUCTION TEMPLATE
   // ==========================================
+  // V1.7.0 INTELLIGENT DYNAMIC STOCK PROMPT GENERATOR
+  // MASTER INSTRUCTION — ONE STOCK IDEA = ONE CONTEXTUALLY ENGINEERED PROMPT
+  // ==========================================
+
+  function detectDomain(text) {
+    const t = String(text || '').toLowerCase();
+    if (/doctor|medicine|medical|patient|hospital|clinic|nurse|surgery|dental|health|therapy|pharmacy|diagnosis/.test(t)) return 'healthcare';
+    if (/finance|banking|investment|trading|money|crypto|fintech|payment|economy|wallet|revenue|chart|loan|accounting|currency/.test(t)) return 'finance';
+    if (/ai|artificial intelligence|neural|robot|cyber|coding|software|cloud|network|data|blockchain|devops|server|algorithm|tech/.test(t)) return 'technology';
+    if (/shopping|cart|store|retail|product|delivery|purchase|discount|sale|market|order|checkout|ecommerce|e-commerce/.test(t)) return 'ecommerce';
+    if (/social media|like|comment|share|save|reaction|reply|repost|follow|notification|direct message|mention|bookmark|engagement|influencer|post|feed/.test(t)) return 'social_media';
+    if (/coffee|restaurant|culinary|cooking|chef|baking|cafe|meal|drink|barista|food|beverage|dish|kitchen/.test(t)) return 'food_beverage';
+    if (/education|school|learning|student|teacher|study|book|graduation|science|training|course|university/.test(t)) return 'education';
+    if (/nature|eco|green energy|solar|sustainability|ecology|forest|agriculture|recycling|plant|leaf|organic|botanical/.test(t)) return 'environment';
+    if (/corporate|meeting|teamwork|strategy|management|entrepreneur|office|leadership|startup|business|handshake/.test(t)) return 'business';
+    return 'general';
+  }
+
+  function resolveAssetCategory(rawAsset = '', rawFormat = '', ideaText = '') {
+    const combined = (rawAsset + ' ' + rawFormat + ' ' + ideaText).toLowerCase();
+    if (/footage|video|motion|cinematic|film/.test(combined) || /mov|mp4/.test(rawFormat.toLowerCase())) {
+      return 'footage';
+    }
+    if (/photo|photography|photograph|portrait|camera/.test(combined)) {
+      return 'photo';
+    }
+    if (/3d|render|clay|isometric 3d/.test(combined)) {
+      return '3d';
+    }
+    if (/pattern|seamless|repeating|wallpaper/.test(combined)) {
+      return 'pattern';
+    }
+    if (/background|backdrop|abstract bg/.test(combined)) {
+      return 'background';
+    }
+    if (/infographic|dashboard|chart|ui elements|kpi|analytics widget|diagram/.test(combined)) {
+      return 'infographic';
+    }
+    if (/icon|icons|symbol|symbols|pictogram/.test(combined)) {
+      return 'icon_set';
+    }
+    if (/sticker|clipart|isolated object|cutout/.test(combined)) {
+      return 'isolated';
+    }
+    return 'vector_illustration';
+  }
+
+  function getCollectionNoun(category, conceptA) {
+    switch (category) {
+      case 'icon_set': return 'collection of ' + conceptA + ' icons';
+      case 'vector_illustration': return 'vector illustration of ' + conceptA;
+      case 'photo': return 'commercial photograph of ' + conceptA;
+      case 'footage': return 'commercial stock video footage of ' + conceptA;
+      case '3d': return '3D illustration of ' + conceptA;
+      case 'pattern': return 'seamless pattern of ' + conceptA;
+      case 'infographic': return 'infographic dataset of ' + conceptA;
+      case 'background': return 'stock background of ' + conceptA;
+      case 'isolated': return 'isolated cutout asset of ' + conceptA;
+      default: return 'stock visual concept of ' + conceptA;
+    }
+  }
 
   function buildDynamicV170Prompt(item, assetProfile, formatInfo, rawAsset) {
     const rawConcept = item?.niche || item?.idea || item?.title || item?.keyword || 'commercial stock visual concept';
@@ -4887,13 +4946,19 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
     const itemTitle = cleanText(item?.idea || item?.title || item?.niche || conceptA, 250).replace(/[.]+$/, '');
     const commercialContext = cleanText(item?.description || item?.why || item?.intent || ('Commercial visual concept for ' + conceptA + ' with high commercial usability for digital and print media.'), 350).replace(/[.]+$/, '');
 
-    const isFootage = assetProfile === 'Commercial Stock Footage' || (rawAsset && (rawAsset.toLowerCase().includes('video') || rawAsset.toLowerCase().includes('footage') || rawAsset.toLowerCase().includes('motion')));
-    const isPhoto = assetProfile === 'Commercial Stock Photography' || (rawAsset && rawAsset.toLowerCase().includes('photo'));
-    const isRaster = assetProfile === 'Commercial Stock Raster Artwork' || (rawAsset && (rawAsset.toLowerCase().includes('raster') || rawAsset.toLowerCase().includes('3d')));
-    const isVector = !isFootage && !isPhoto && !isRaster;
+    const rawFormat = formatInfo?.key || item?.targetFormat || item?.format || 'Auto';
+    const category = resolveAssetCategory(rawAsset || assetProfile, rawFormat, itemTitle + ' ' + conceptA);
+    const domain = detectDomain(itemTitle + ' ' + conceptA + ' ' + commercialContext);
 
-    const fullText = (itemTitle + ' ' + conceptA + ' ' + (rawAsset || '')).toLowerCase();
-    const isIconOrSet = fullText.includes('icon') || fullText.includes('set') || fullText.includes('pack') || fullText.includes('collection') || fullText.includes('symbols') || (item?.subjenis || '').toLowerCase().includes('icon');
+    const isFootage = category === 'footage';
+    const isPhoto = category === 'photo';
+    const is3D = category === '3d';
+    const isPattern = category === 'pattern';
+    const isBackground = category === 'background';
+    const isInfographic = category === 'infographic';
+    const isIsolated = category === 'isolated';
+    const isIconOrSet = category === 'icon_set';
+    const isVector = isIconOrSet || category === 'vector_illustration' || isPattern || isInfographic;
 
     // Video Output & Duration Resolution
     const isVideo = isFootage || isVideoOutputFormat(rawAsset, formatInfo?.key);
@@ -4911,22 +4976,33 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
       }
     }
 
-    // 1. Header / Opening Sentence
+    // 1. ASSET DEFINITION (Opening line)
     let opening = '';
-    if (isIconOrSet && isVector) {
+    if (isIconOrSet) {
       opening = 'Create a premium commercial vector icon collection titled "' + itemTitle + '", designed for professional graphic designers, UI/UX designers, web developers, mobile application interfaces, and digital content creators.';
-    } else if (isVector) {
+    } else if (category === 'vector_illustration') {
       opening = 'Create a premium commercial vector illustration titled "' + itemTitle + '", designed for professional graphic designers, UI/UX designers, web developers, mobile application interfaces, and digital content creators.';
+    } else if (isInfographic) {
+      opening = 'Create a premium commercial infographic UI and data visualization kit titled "' + itemTitle + '", designed for product managers, business analysts, UI/UX designers, executive dashboard developers, and digital marketing professionals.';
+    } else if (isPattern) {
+      opening = 'Create a premium commercial seamless repeating pattern titled "' + itemTitle + '", designed for textile designers, packaging developers, surface pattern specialists, graphic designers, and brand identity creators.';
+    } else if (isBackground) {
+      opening = 'Create a premium commercial stock background visual titled "' + itemTitle + '", designed for marketing creative directors, digital advertising specialists, presentation designers, and web visual artists.';
+    } else if (isIsolated) {
+      opening = 'Create a premium commercial isolated stock cutout asset titled "' + itemTitle + '", designed for advertising designers, digital content creators, e-commerce marketers, and graphic artists.';
     } else if (isPhoto) {
       opening = 'Create a premium commercial photographic visual concept titled "' + itemTitle + '", designed for advertising agencies, creative directors, digital marketing campaigns, editorial publications, and commercial brands.';
     } else if (isFootage) {
       opening = 'Create a premium commercial stock video footage concept titled "' + itemTitle + '", designed for motion designers, video editors, creative directors, commercial filmmakers, and digital advertising production.';
+    } else if (is3D) {
+      opening = 'Create a premium commercial 3D illustration and volumetric asset titled "' + itemTitle + '", designed for 3D art directors, digital product designers, creative technologists, and contemporary brand campaigns.';
     } else {
       opening = 'Create a premium commercial digital raster artwork titled "' + itemTitle + '", designed for creative directors, digital illustrators, concept artists, game developers, and commercial content creators.';
     }
 
     // 2. CORE CONCEPT AND SEMANTIC ACCURACY
     let coreConceptDesc = '';
+    const fullText = (itemTitle + ' ' + conceptA + ' ' + commercialContext).toLowerCase();
     if (fullText.includes('social media engagement') || fullText.includes('social media icon')) {
       coreConceptDesc = 'Create a cohesive collection of social media engagement icons that clearly communicates common digital interaction activities. The collection must include recognizable visual representations of Like, Comment, Share, Save, Reaction, Reply, Repost, Follow, Notification, Direct Message, Mention, and Bookmark.\n\nEach icon must communicate its intended function immediately through universally recognizable visual symbolism. Preserve the exact meaning of every individual interaction and avoid unrelated decorative elements.';
     } else {
@@ -4936,8 +5012,8 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
       } else {
         elementsList = conceptA + ' core elements, practical commercial scenarios, contextual details, and primary subject actions';
       }
-      const collectionNoun = isIconOrSet ? 'collection of ' + conceptA + ' icons' : (isVector ? 'vector illustration of ' + conceptA : (isPhoto ? 'commercial photograph of ' + conceptA : (isFootage ? 'commercial stock video footage of ' + conceptA : 'digital artwork of ' + conceptA)));
-      const elementNoun = isIconOrSet ? 'icon' : (isFootage ? 'frame and motion phase' : 'visual element');
+      const collectionNoun = getCollectionNoun(category, conceptA);
+      const elementNoun = isIconOrSet ? 'icon' : (isFootage ? 'frame and motion phase' : (isPattern ? 'pattern motif' : 'visual element'));
       const interactionNoun = isIconOrSet ? 'individual interaction' : 'subject action and relationship';
       coreConceptDesc = 'Create a cohesive ' + collectionNoun + ' that clearly communicates ' + commercialContext + '. The visual must include recognizable visual representations of ' + elementsList + '.\n\nEach ' + elementNoun + ' must communicate its intended function immediately through universally recognizable visual symbolism. Preserve the exact meaning of every ' + interactionNoun + ' and avoid unrelated decorative elements.';
     }
@@ -4945,39 +5021,92 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
     // 3. DESIGN AND VISUAL LANGUAGE
     let designLangHeader = '**ICON DESIGN AND VISUAL LANGUAGE**';
     let designLangBody = '';
-    if (isIconOrSet || isVector) {
-      designLangHeader = isIconOrSet ? '**ICON DESIGN AND VISUAL LANGUAGE**' : '**VECTOR DESIGN AND VISUAL LANGUAGE**';
-      designLangBody = 'Use a refined contemporary minimalist vector design language with clean geometric construction, smooth rounded corners, consistent stroke thickness, balanced proportions, and carefully optimized negative space.\n\nMaintain a unified visual identity across the entire collection. Every ' + (isIconOrSet ? 'icon' : 'element') + ' must share the same design logic, visual weight, corner treatment, stroke characteristics, and level of detail.\n\nUse a professional flat vector aesthetic with carefully controlled color accents and excellent visual clarity at both small and large display sizes.';
+    if (isIconOrSet) {
+      designLangHeader = '**ICON DESIGN AND VISUAL LANGUAGE**';
+      designLangBody = 'Use a refined contemporary minimalist vector design language with clean geometric construction, smooth rounded corners, consistent stroke thickness, balanced proportions, and carefully optimized negative space.\n\nMaintain a unified visual identity across the entire collection. Every icon must share the same design logic, visual weight, corner treatment, stroke characteristics, and level of detail.\n\nUse a professional flat vector aesthetic with carefully controlled color accents and excellent visual clarity at both small and large display sizes.';
+    } else if (category === 'vector_illustration') {
+      designLangHeader = '**VECTOR DESIGN AND VISUAL LANGUAGE**';
+      designLangBody = 'Use a refined contemporary vector illustration visual language with clean silhouettes, balanced visual weight, harmonious color palette, and carefully optimized negative space.\n\nMaintain a unified visual identity across the entire composition. Every visual element must share the same artistic logic, depth layering, outline treatment, and professional level of detail.\n\nUse a professional commercial stock aesthetic with carefully controlled color accents, crisp geometric shapes, and excellent visual clarity at both small and large display sizes.';
+    } else if (isInfographic) {
+      designLangHeader = '**INFOGRAPHIC DESIGN AND INFORMATION ARCHITECTURE**';
+      designLangBody = 'Use a clean contemporary data visualization aesthetic with high typographic legibility, balanced chart hierarchies, precise numeric indicator alignments, and structured modular card containers.\n\nMaintain a unified visual identity across all diagrams and metric widgets. Every data card must share consistent border radiuses, uniform padding, coherent color-coded status accents, and clear visual contrast.\n\nEnsure immediate visual clarity for complex metrics, executive insights, and quantitative workflows with zero decorative ambiguity.';
+    } else if (isPattern) {
+      designLangHeader = '**PATTERN DESIGN AND SURFACE AESTHETIC**';
+      designLangBody = 'Use a harmonious surface design visual language with rhythmic motif distribution, consistent optical density, balanced positive and negative space, and cohesive color storytelling.\n\nMaintain a unified visual weight across primary and secondary motifs. Every tile component must interlock seamlessly with adjacent repeats without clustering, visible grid lines, or directional bias.\n\nEnsure an elegant commercial wallpaper and textile aesthetic suitable for packaging, web backdrops, and physical merchandise.';
+    } else if (isBackground) {
+      designLangHeader = '**BACKGROUND ATMOSPHERE AND VISUAL LANGUAGE**';
+      designLangBody = 'Use an expansive, atmospheric visual design language with smooth tonal gradients, subtle textural depth, balanced lighting transitions, and generous negative space.\n\nMaintain a restrained background aesthetic that provides strong visual context while ensuring text, headline typography, and foreground product placements remain effortlessly legible.\n\nAvoid high-frequency visual clutter or harsh focal points that distract from primary foreground branding.';
+    } else if (isIsolated) {
+      designLangHeader = '**ISOLATED ASSET DESIGN AND SILHOUETTE LANGUAGE**';
+      designLangBody = 'Use a pristine commercial cutout visual language with sharp silhouette boundaries, authentic object proportions, realistic surface textures, and zero edge fringing.\n\nMaintain balanced commercial lighting that accentuates product contours, natural highlights, and believable surface reflections.\n\nEnsure absolute transparency across the canvas with crisp alpha separation suitable for immediate drag-and-drop compositing.';
     } else if (isPhoto) {
       designLangHeader = '**PHOTOGRAPHIC DESIGN AND VISUAL LANGUAGE**';
       designLangBody = 'Use a refined contemporary commercial photographic visual language with authentic physical presence, natural skin tones, balanced exposure, realistic textures, and carefully optimized negative space.\n\nMaintain a unified visual identity across the entire composition. Every subject and environmental element must share the same photographic logic, lighting direction, tonal depth, and believable level of detail.\n\nUse a professional commercial stock aesthetic with carefully controlled color palette, balanced contrast, and excellent visual clarity at both small and large display sizes.';
     } else if (isFootage) {
       designLangHeader = '**MOTION AND CINEMATIC VISUAL LANGUAGE**';
       designLangBody = 'Use a refined contemporary commercial stock cinematography visual language with stable perspective, natural camera movement, balanced exposure, realistic physical motion, and carefully optimized negative space.\n\nMaintain a unified visual identity across the entire clip. Every subject and visual element must share the same production logic, motion weight, lighting continuity, and level of detail.\n\nUse a professional commercial footage aesthetic with coherent animation timing, consistent motion pacing, and excellent visual clarity at both small and large display sizes.';
+    } else if (is3D) {
+      designLangHeader = '**3D VOLUMETRIC DESIGN AND MATERIAL LANGUAGE**';
+      designLangBody = 'Use a tactile, contemporary 3D visual language with smooth volumetric geometry, refined surface shaders (clay, frosted glass, brushed metal, and matte polymers), soft ambient occlusion, and balanced studio rim lighting.\n\nMaintain a unified material palette and light interaction across all 3D geometries. Every volumetric element must cast physically plausible soft contact shadows and exhibit realistic specular highlights.\n\nEnsure a modern high-end tech and creative aesthetic suitable for premium landing pages, interactive apps, and editorial publications.';
     } else {
       designLangHeader = '**DIGITAL ARTWORK DESIGN AND VISUAL LANGUAGE**';
       designLangBody = 'Use a refined contemporary digital artwork design language with clean rendering, balanced proportions, rich material texture, and carefully optimized negative space.\n\nMaintain a unified visual identity across the entire artwork. Every element must share the same aesthetic logic, visual weight, textural depth, and level of detail.\n\nUse a professional commercial raster aesthetic with carefully controlled color accents, balanced contrast, and excellent visual clarity at both small and large display sizes.';
     }
 
     // 4. COMPOSITION AND GRID ARRANGEMENT / FRAMING
-    let compHeader = isIconOrSet ? '**COMPOSITION AND GRID ARRANGEMENT**' : '**COMPOSITION AND FRAMING**';
+    let compHeader = isIconOrSet ? '**COMPOSITION AND GRID ARRANGEMENT**' : (isIsolated ? '**COMPOSITION AND ISOLATED FRAMING**' : (isPhoto ? '**COMPOSITION AND FRAMING**' : (isPattern ? '**COMPOSITION AND SEAMLESS TILE CONTINUITY**' : (isInfographic ? '**COMPOSITION AND MODULAR DASHBOARD HIERARCHY**' : (is3D ? '**COMPOSITION, PERSPECTIVE, AND 3D SPATIAL STAGING**' : (isFootage ? '**COMPOSITION, FRAMING, AND MOTION CONTINUITY**' : '**COMPOSITION AND FRAMING**'))))));
     let compBody = '';
     if (isIconOrSet) {
-      compBody = 'Arrange exactly 12 individual icons in a perfectly aligned 4-column by 3-row grid.\n\nEnsure consistent spacing, equal visual scale, balanced distribution, precise alignment, and sufficient separation between every icon.\n\nEach icon must remain visually independent, fully visible, and centered within its own imaginary grid cell.\n\nMaintain a clean, organized composition with generous negative space and consistent margins.';
-    } else if (isVector) {
-      compBody = 'Arrange the primary vector subject in a perfectly balanced commercial composition.\n\nEnsure consistent spacing, equal visual scale, balanced distribution, precise alignment, and sufficient separation around the subject.\n\nEach visual element must remain visually independent, fully visible, and centered within the composition.\n\nMaintain a clean, organized composition with generous negative space and consistent margins.';
-    } else {
+      if (fullText.includes('social media engagement') || fullText.includes('social media icon')) {
+        compBody = 'Arrange exactly 12 individual icons in a perfectly aligned 4-column by 3-row grid.\n\nEnsure consistent spacing, equal visual scale, balanced distribution, precise alignment, and sufficient separation between every icon.\n\nEach icon must remain visually independent, fully visible, and centered within its own imaginary grid cell.\n\nMaintain a clean, organized composition with generous negative space and consistent margins.';
+      } else {
+        compBody = 'Arrange the collection of icons in a perfectly aligned, uniform grid layout.\n\nEnsure consistent spacing, equal visual scale, balanced distribution, precise optical alignment, and sufficient separation between every icon.\n\nEach icon must remain visually independent, fully visible, and centered within its own grid cell with generous negative space.\n\nMaintain a clean, organized composition with comfortable margins for effortless individual asset separation.';
+      }
+    } else if (isPattern) {
+      compBody = 'Arrange the pattern motifs in a continuous, mathematically seamless repeating layout (straight or half-drop repeat).\n\nEnsure uniform motif distribution across the canvas with balanced optical weight, avoiding unintended focal clustering, empty voids, or visible horizontal/vertical seam boundaries.\n\nEvery boundary element must wrap smoothly to the opposing edge for infinite repeat capability across large surfaces.\n\nMaintain consistent spacing, fluid rotational variations, and cohesive organic rhythm throughout the pattern tile.';
+    } else if (isBackground) {
+      compBody = 'Arrange background elements in a balanced spatial composition prioritizing generous negative copy space in the center or designated lateral thirds.\n\nEnsure a natural atmospheric gradient and depth progression from subtle background layers to ambient lighting accents.\n\nEnsure visual weight remains anchored along the borders or corners, leaving primary reading areas clear and unobstructed.\n\nMaintain balanced margins and calm tonal distribution engineered specifically for commercial typography and hero asset overlays.';
+    } else if (isInfographic) {
+      compBody = 'Arrange infographic elements in an intuitive, structured modular layout with a prominent executive overview and balanced secondary metric sections.\n\nEnsure clear visual hierarchy from left-to-right and top-to-bottom, utilizing structured grid channels, uniform gutter spacing, and proportional widget scaling.\n\nEach data visualization card must remain distinct, easily interpretable, and self-contained with intentional negative space.\n\nMaintain an uncluttered, modern dashboard architecture suitable for high-density business reporting.';
+    } else if (isIsolated) {
+      compBody = 'Position the primary subject in a clean, centered isolated composition with a generous safety margin on all sides.\n\nEnsure the subject is completely uncropped, fully visible, and optically centered within the canvas frame.\n\nMaintain clear subject separation with balanced negative space around the entire perimeter.\n\nEnsure zero background intrusion or clipping, optimized for immediate commercial cutout extraction.';
+    } else if (isPhoto) {
       compBody = 'Arrange the primary commercial subject in a perfectly balanced, stable composition appropriate for premium stock licensing.\n\nEnsure consistent framing, natural visual scale, balanced distribution, precise alignment, and clear subject separation from the background.\n\nEach focal element must remain visually distinct, fully visible, and deliberately positioned.\n\nMaintain a clean, organized composition with generous negative space, uncompromised margins, and optimal space for commercial copy.';
+    } else if (isFootage) {
+      compBody = 'Frame the primary moving subject using a stable commercial stock-footage composition with balanced subject tracking and intentional negative space.\n\nEnsure stable perspective, consistent framing, smooth temporal continuity, and controlled camera behavior throughout the ' + videoDuration + '-second sequence.\n\nStructure the motion across three coherent phases: initial introduction, core subject action/performance, and smooth resolution or seamless loop conclusion.\n\nMaintain clear subject visibility, realistic physical proportions, and balanced negative space suitable for broadcast graphics and commercial text overlays.';
+    } else if (is3D) {
+      compBody = 'Stage 3D elements in a dynamic 3/4 isometric or perspective composition with clear visual depth and dimensional separation.\n\nEnsure balanced spatial distribution between primary hero objects and complementary floating volumetric elements.\n\nEach 3D object must maintain realistic physical proportions, clean silhouette visibility, and grounded spatial balance with soft contact shadowing.\n\nMaintain generous negative space around the composition for effortless commercial integration.';
+    } else {
+      compBody = 'Arrange the primary vector subject in a perfectly balanced commercial composition.\n\nEnsure consistent spacing, equal visual scale, balanced distribution, precise alignment, and sufficient separation around the subject.\n\nEach visual element must remain visually independent, fully visible, and centered within the composition.\n\nMaintain a clean, organized composition with generous negative space and consistent margins.';
     }
 
     // 5. COMMERCIAL APPLICATION AND USABILITY
-    const commBody = 'Design the collection for commercial use in social media platforms, mobile applications, website interfaces, dashboards, messaging systems, digital marketing materials, presentation graphics, and user interface design systems.\n\nPrioritize visual consistency, immediate recognition, scalability, versatility, and practical usability.';
+    let commBody = '';
+    if (fullText.includes('social media engagement') || fullText.includes('social media icon')) {
+      commBody = 'Design the collection for commercial use in social media platforms, mobile applications, website interfaces, dashboards, messaging systems, digital marketing materials, presentation graphics, and user interface design systems.\n\nPrioritize visual consistency, immediate recognition, scalability, versatility, and practical usability.';
+    } else if (domain === 'healthcare') {
+      commBody = 'Design the asset for commercial use across healthcare provider portals, telemedicine mobile applications, medical educational publications, clinical workflow software, hospital branding materials, and health insurance marketing.\n\nPrioritize visual clarity, authentic professional empathy, patient trust, technical precision, and practical commercial versatility.';
+    } else if (domain === 'finance') {
+      commBody = 'Design the asset for commercial use across fintech mobile applications, investment banking dashboards, financial advisory reports, corporate pitch decks, wealth management platforms, and digital banking marketing collaterals.\n\nPrioritize authoritative professionalism, numeric readability, institutional trust, scalability, and practical commercial usability.';
+    } else if (domain === 'technology') {
+      commBody = 'Design the asset for commercial use across SaaS landing pages, cloud architecture dashboards, cybersecurity platforms, enterprise technology portals, developer documentation, and digital innovation presentations.\n\nPrioritize technical accuracy, modern visual sophistication, scalability, versatility, and immediate conceptual clarity.';
+    } else if (domain === 'ecommerce') {
+      commBody = 'Design the asset for commercial use across e-commerce storefronts, mobile retail shopping applications, digital checkout flows, promotional campaign banners, omnichannel marketing materials, and digital product catalogs.\n\nPrioritize commercial engagement, clear call-to-action support, scalability, cross-platform adaptability, and seamless user experience.';
+    } else if (domain === 'food_beverage') {
+      commBody = 'Design the asset for commercial use across restaurant branding, food delivery applications, artisanal culinary packaging, cafe menu designs, lifestyle food blogs, and beverage advertising campaigns.\n\nPrioritize sensory appetite appeal, authentic artisanal craftsmanship, compositional warmth, and commercial marketing versatility.';
+    } else if (domain === 'education') {
+      commBody = 'Design the asset for commercial use across online e-learning platforms, educational courseware, academic publishing, school administrative portals, educational mobile apps, and student learning management systems.\n\nPrioritize pedagogical clarity, engaging visual storytelling, demographic inclusivity, and practical educational usability.';
+    } else if (domain === 'business') {
+      commBody = 'Design the asset for commercial use across corporate annual reports, B2B marketing collateral, executive pitch decks, enterprise intranet portals, business consultation brochures, and management training materials.\n\nPrioritize strategic professionalism, workplace authenticity, leadership clarity, and corporate versatility.';
+    } else {
+      commBody = 'Design the asset for commercial use in modern digital platforms, mobile applications, website interfaces, dashboards, digital marketing materials, presentation graphics, and user interface design systems.\n\nPrioritize visual consistency, immediate recognition, scalability, versatility, and practical usability.';
+    }
 
-    // 6. TECHNICAL REQUIREMENTS
+    // 6. TECHNICAL PRODUCTION REQUIREMENTS
     const fk = String(formatInfo?.key || 'Auto').toUpperCase();
     let techHeader = '**TECHNICAL VECTOR REQUIREMENTS**';
     let techBody = '';
-    if (isIconOrSet || isVector) {
+    if (isIconOrSet || category === 'vector_illustration' || isPattern || isInfographic) {
       techHeader = '**TECHNICAL VECTOR REQUIREMENTS**';
       let fmtNote = '';
       if (fk === 'SVG') {
@@ -5001,13 +5130,16 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
         bgNote = ' Optimized high-contrast key studio backdrop (Chroma Green #00FF00, Chroma Blue #0000FF, or contrasting Custom key color providing contrast against the subject). Consistent solid opaque backdrop not having automatic alpha transparency, engineered for clean edge extraction without color spill or contamination on the subject.';
       }
       techBody = 'Create clean, high-resolution commercial stock video footage (' + videoDuration + '-second duration) with smooth playback, stable perspective, and professional production quality.\n\nTarget video duration: ' + videoDuration + ' seconds. Maintain coherent animation timing and consistent motion pacing throughout the entire sequence. Ensure all essential visual actions and animation phases are completed naturally within the specified duration of ' + videoDuration + ' seconds. Preserve stable geometry, consistent perspective, and coherent temporal continuity with a seamless loop when appropriate.\n\nUse a clean commercial stock presentation with controlled camera movement, clean subject separation, and distraction-free background.' + bgNote + '\n\nNo sudden acceleration, no flickering, no morphing, no deformation, no jitter, no unnatural artifacts, no text labels, no watermarks, and no recognizable third-party platform logos.';
+    } else if (is3D) {
+      techHeader = '**TECHNICAL 3D ARTWORK REQUIREMENTS**';
+      techBody = 'Create clean, high-resolution 3D volumetric artwork with crisp geometric edges, realistic material shaders, physically plausible ambient occlusion, and professional production quality.\n\nUse a clean commercial 3D presentation with soft studio 3-point lighting, subtle contact shadows, and distraction-free transparent or studio cyclorama background.\n\nNo polygon pinching, no low-resolution texture stretching, no blown-out specular highlights, no muddy shadows, no unnatural distortions, no text labels, no watermarks, and no recognizable third-party logos.';
     } else {
       techHeader = '**TECHNICAL DIGITAL ARTWORK REQUIREMENTS**';
       techBody = 'Create clean, high-resolution digital artwork with crisp details, refined textures, smooth blending, and professional production quality.\n\nUse a clean isolated commercial presentation without unnecessary environmental clutter, mockups, or decorative distractions.\n\nNo blur, no compression artifacts, no distorted geometry, no inconsistent styles, no text labels, no watermarks, and no recognizable third-party platform logos.';
     }
 
     // 7. FINAL QUALITY STANDARD
-    const assetPackName = isIconOrSet ? 'vector icon pack' : (isVector ? 'vector asset' : (isPhoto ? 'commercial photograph' : (isFootage ? 'commercial footage clip' : 'raster artwork')));
+    const assetPackName = isIconOrSet ? 'vector icon pack' : (category === 'vector_illustration' ? 'vector illustration' : (isPhoto ? 'commercial photograph' : (isFootage ? 'commercial footage clip' : (is3D ? '3D volumetric asset' : (isPattern ? 'seamless pattern tile' : (isInfographic ? 'infographic kit' : 'commercial stock asset'))))));
     const finalQuality = 'The final result must look like a professionally art-directed commercial stock ' + assetPackName + ', suitable for licensing and distribution on Adobe Stock, Shutterstock, and other professional stock asset marketplaces.';
 
     const parts = [
@@ -5067,7 +5199,10 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
   v170PromptBuilder.__v170UniversalStandard = true;
   v170PromptBuilder.resolveCoreAssetProfile = resolveCoreAssetProfile;
   v170PromptBuilder.resolveFormatTarget = resolveFormatTarget;
+  v170PromptBuilder.detectDomain = detectDomain;
+  v170PromptBuilder.resolveAssetCategory = resolveAssetCategory;
   window.v161BuildIdeaStockPrompt = v170PromptBuilder;
+  window.v170PromptBuilder = v170PromptBuilder;
   window.v170PromptBuilder = v170PromptBuilder;
 
   // ==========================================
