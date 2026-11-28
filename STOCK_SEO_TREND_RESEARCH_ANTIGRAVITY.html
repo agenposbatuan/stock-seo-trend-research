@@ -4790,16 +4790,19 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
   function buildDynamicV170Prompt(item, assetProfile, formatInfo, rawAsset) {
     const rawConcept = item?.niche || item?.idea || item?.title || item?.keyword || 'commercial stock visual concept';
     const conceptA = cleanText(rawConcept, 250).replace(/[.]+$/, '');
-    const contextTitle = cleanText(item?.idea || item?.title || item?.niche || conceptA, 250).replace(/[.]+$/, '');
-    const commercialPurpose = cleanText(item?.description || item?.why || item?.intent || ('Ilustrasi komersial berkualitas tinggi untuk ' + conceptA + ' dengan kegunaan digital dan cetak.'), 350).replace(/[.]+$/, '');
+    const itemTitle = cleanText(item?.idea || item?.title || item?.niche || conceptA, 250).replace(/[.]+$/, '');
+    const commercialContext = cleanText(item?.description || item?.why || item?.intent || ('Commercial visual concept for ' + conceptA + ' with high commercial usability for digital and print media.'), 350).replace(/[.]+$/, '');
 
-    const isFootage = assetProfile === 'Commercial Stock Footage';
-    const isPhoto = assetProfile === 'Commercial Stock Photography';
-    const isVector = assetProfile === 'Commercial Stock Vector Illustration';
-    const isRaster = assetProfile === 'Commercial Stock Raster Artwork';
+    const isFootage = assetProfile === 'Commercial Stock Footage' || (rawAsset && (rawAsset.toLowerCase().includes('video') || rawAsset.toLowerCase().includes('footage') || rawAsset.toLowerCase().includes('motion')));
+    const isPhoto = assetProfile === 'Commercial Stock Photography' || (rawAsset && rawAsset.toLowerCase().includes('photo'));
+    const isRaster = assetProfile === 'Commercial Stock Raster Artwork' || (rawAsset && (rawAsset.toLowerCase().includes('raster') || rawAsset.toLowerCase().includes('3d')));
+    const isVector = !isFootage && !isPhoto && !isRaster;
+
+    const fullText = (itemTitle + ' ' + conceptA + ' ' + (rawAsset || '')).toLowerCase();
+    const isIconOrSet = fullText.includes('icon') || fullText.includes('set') || fullText.includes('pack') || fullText.includes('collection') || fullText.includes('symbols') || (item?.subjenis || '').toLowerCase().includes('icon');
 
     // Video Output & Duration Resolution
-    const isVideo = isFootage || isVideoOutputFormat(rawAsset, formatInfo.key);
+    const isVideo = isFootage || isVideoOutputFormat(rawAsset, formatInfo?.key);
     let videoDuration = null;
     if (isVideo) {
       let userChoice = item?.videoDurationChoice;
@@ -4808,163 +4811,128 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
         userChoice = $('seriesVideoDuration')?.value;
       }
       if (!userChoice) userChoice = 'Otomatis (AI)';
-      videoDuration = item?.videoDuration ? parseInt(item.videoDuration, 10) : resolveVideoDuration(item, userChoice, rawAsset, item?.subjenis, formatInfo.key);
+      videoDuration = item?.videoDuration ? parseInt(item.videoDuration, 10) : resolveVideoDuration(item, userChoice, rawAsset, item?.subjenis, formatInfo?.key);
       if (isNaN(videoDuration) || videoDuration < 10 || videoDuration > 15) {
-        videoDuration = Math.min(15, Math.max(10, resolveVideoDuration(item, 'Otomatis (AI)', rawAsset, item?.subjenis, formatInfo.key)));
+        videoDuration = Math.min(15, Math.max(10, resolveVideoDuration(item, 'Otomatis (AI)', rawAsset, item?.subjenis, formatInfo?.key)));
       }
     }
 
-    // 1. Profile Category Header
-    let profileHeader = 'Commercial Stock Footage';
-    if (isPhoto) profileHeader = 'Commercial Stock Photography';
-    else if (isVector) profileHeader = 'Commercial Stock Vector Illustration';
-    else if (isRaster) profileHeader = 'Commercial Stock Raster Artwork';
-
-    // 4. Asset Profile Name
-    let assetProfileName = 'Animated Icon';
-    if (item?.subjenis) assetProfileName = item.subjenis;
-    else if (item?.asset_profile) assetProfileName = item.asset_profile;
-    else if (rawAsset && (rawAsset.toLowerCase().includes('icon') || rawAsset.toLowerCase().includes('motion') || rawAsset.toLowerCase().includes('animat'))) assetProfileName = 'Animated Icon';
-    else if (isFootage) assetProfileName = 'Commercial Stock Footage';
-    else if (isPhoto) assetProfileName = 'Commercial Photography';
-    else if (isRaster) assetProfileName = 'Raster Artwork';
-    else assetProfileName = 'Vector Illustration';
-
-    // 5. Capture and production
-    let captureText = '';
-    if (isFootage) {
-      captureText = 'Capture and production: Professional commercial stock-footage production designed for a premium stock clip. Use stable perspective, consistent framing, natural proportions, clear subject visibility, and controlled camera behavior appropriate to the source concept. Do not add unnecessary cinematic movement.';
-    } else if (isPhoto) {
-      captureText = 'Capture and production: Professional commercial photographic production designed for a premium stock image. Use stable perspective, consistent framing, natural proportions, clear subject visibility, and controlled camera behavior appropriate to the source concept. Do not add unnecessary optical distortion.';
+    // 1. Header / Opening Sentence
+    let opening = '';
+    if (isIconOrSet && isVector) {
+      opening = 'Create a premium commercial vector icon collection titled "' + itemTitle + '", designed for professional graphic designers, UI/UX designers, web developers, mobile application interfaces, and digital content creators.';
     } else if (isVector) {
-      captureText = 'Capture and production: Professional commercial vector graphic production designed for a premium stock vector asset. Use stable perspective, clean geometric construction, balanced proportions, clear subject visibility, and precise path execution appropriate to the source concept.';
+      opening = 'Create a premium commercial vector illustration titled "' + itemTitle + '", designed for professional graphic designers, UI/UX designers, web developers, mobile application interfaces, and digital content creators.';
+    } else if (isPhoto) {
+      opening = 'Create a premium commercial photographic visual concept titled "' + itemTitle + '", designed for advertising agencies, creative directors, digital marketing campaigns, editorial publications, and commercial brands.';
+    } else if (isFootage) {
+      opening = 'Create a premium commercial stock video footage concept titled "' + itemTitle + '", designed for motion designers, video editors, creative directors, commercial filmmakers, and digital advertising production.';
     } else {
-      captureText = 'Capture and production: Professional commercial digital artwork production designed for a premium stock raster asset. Use stable perspective, refined rendering, balanced proportions, clear subject visibility, and authentic material texture appropriate to the source concept.';
+      opening = 'Create a premium commercial digital raster artwork titled "' + itemTitle + '", designed for creative directors, digital illustrators, concept artists, game developers, and commercial content creators.';
     }
 
-    // 6. Framing and composition
-    let framingText = '';
-    if (isFootage) {
-      framingText = 'Framing and composition: Use a professional stock-footage composition appropriate for the source concept, with stable subject visibility, natural perspective, coherent temporal continuity, and source-defined placement. When placement is not explicitly specified, use balanced intentional negative space only when it remains natural and useful.';
+    // 2. CORE CONCEPT AND SEMANTIC ACCURACY
+    let coreConceptDesc = '';
+    if (fullText.includes('social media engagement') || fullText.includes('social media icon')) {
+      coreConceptDesc = 'Create a cohesive collection of social media engagement icons that clearly communicates common digital interaction activities. The collection must include recognizable visual representations of Like, Comment, Share, Save, Reaction, Reply, Repost, Follow, Notification, Direct Message, Mention, and Bookmark.\n\nEach icon must communicate its intended function immediately through universally recognizable visual symbolism. Preserve the exact meaning of every individual interaction and avoid unrelated decorative elements.';
     } else {
-      framingText = 'Framing and composition: Use a professional commercial stock composition appropriate for the source concept, with stable subject visibility, natural perspective, coherent visual balance, and source-defined placement. When placement is not explicitly specified, use balanced intentional negative space only when it remains natural and useful.';
+      let elementsList = '';
+      if (Array.isArray(item?.keywords) && item.keywords.length >= 3) {
+        elementsList = item.keywords.slice(0, 10).map(k => cleanText(k, 30)).join(', ');
+      } else {
+        elementsList = conceptA + ' core elements, practical commercial scenarios, contextual details, and primary subject actions';
+      }
+      const collectionNoun = isIconOrSet ? 'collection of ' + conceptA + ' icons' : (isVector ? 'vector illustration of ' + conceptA : (isPhoto ? 'commercial photograph of ' + conceptA : (isFootage ? 'commercial stock video footage of ' + conceptA : 'digital artwork of ' + conceptA)));
+      const elementNoun = isIconOrSet ? 'icon' : (isFootage ? 'frame and motion phase' : 'visual element');
+      const interactionNoun = isIconOrSet ? 'individual interaction' : 'subject action and relationship';
+      coreConceptDesc = 'Create a cohesive ' + collectionNoun + ' that clearly communicates ' + commercialContext + '. The visual must include recognizable visual representations of ' + elementsList + '.\n\nEach ' + elementNoun + ' must communicate its intended function immediately through universally recognizable visual symbolism. Preserve the exact meaning of every ' + interactionNoun + ' and avoid unrelated decorative elements.';
     }
 
-    // 7. Background
+    // 3. DESIGN AND VISUAL LANGUAGE
+    let designLangHeader = '**ICON DESIGN AND VISUAL LANGUAGE**';
+    let designLangBody = '';
+    if (isIconOrSet || isVector) {
+      designLangHeader = isIconOrSet ? '**ICON DESIGN AND VISUAL LANGUAGE**' : '**VECTOR DESIGN AND VISUAL LANGUAGE**';
+      designLangBody = 'Use a refined contemporary minimalist vector design language with clean geometric construction, smooth rounded corners, consistent stroke thickness, balanced proportions, and carefully optimized negative space.\n\nMaintain a unified visual identity across the entire collection. Every ' + (isIconOrSet ? 'icon' : 'element') + ' must share the same design logic, visual weight, corner treatment, stroke characteristics, and level of detail.\n\nUse a professional flat vector aesthetic with carefully controlled color accents and excellent visual clarity at both small and large display sizes.';
+    } else if (isPhoto) {
+      designLangHeader = '**PHOTOGRAPHIC DESIGN AND VISUAL LANGUAGE**';
+      designLangBody = 'Use a refined contemporary commercial photographic visual language with authentic physical presence, natural skin tones, balanced exposure, realistic textures, and carefully optimized negative space.\n\nMaintain a unified visual identity across the entire composition. Every subject and environmental element must share the same photographic logic, lighting direction, tonal depth, and believable level of detail.\n\nUse a professional commercial stock aesthetic with carefully controlled color palette, balanced contrast, and excellent visual clarity at both small and large display sizes.';
+    } else if (isFootage) {
+      designLangHeader = '**MOTION AND CINEMATIC VISUAL LANGUAGE**';
+      designLangBody = 'Use a refined contemporary commercial stock cinematography visual language with stable perspective, natural camera movement, balanced exposure, realistic physical motion, and carefully optimized negative space.\n\nMaintain a unified visual identity across the entire clip. Every subject and visual element must share the same production logic, motion weight, lighting continuity, and level of detail.\n\nUse a professional commercial footage aesthetic with coherent animation timing, consistent motion pacing, and excellent visual clarity at both small and large display sizes.';
+    } else {
+      designLangHeader = '**DIGITAL ARTWORK DESIGN AND VISUAL LANGUAGE**';
+      designLangBody = 'Use a refined contemporary digital artwork design language with clean rendering, balanced proportions, rich material texture, and carefully optimized negative space.\n\nMaintain a unified visual identity across the entire artwork. Every element must share the same aesthetic logic, visual weight, textural depth, and level of detail.\n\nUse a professional commercial raster aesthetic with carefully controlled color accents, balanced contrast, and excellent visual clarity at both small and large display sizes.';
+    }
+
+    // 4. COMPOSITION AND GRID ARRANGEMENT / FRAMING
+    let compHeader = isIconOrSet ? '**COMPOSITION AND GRID ARRANGEMENT**' : '**COMPOSITION AND FRAMING**';
+    let compBody = '';
+    if (isIconOrSet) {
+      compBody = 'Arrange exactly 12 individual icons in a perfectly aligned 4-column by 3-row grid.\n\nEnsure consistent spacing, equal visual scale, balanced distribution, precise alignment, and sufficient separation between every icon.\n\nEach icon must remain visually independent, fully visible, and centered within its own imaginary grid cell.\n\nMaintain a clean, organized composition with generous negative space and consistent margins.';
+    } else if (isVector) {
+      compBody = 'Arrange the primary vector subject in a perfectly balanced commercial composition.\n\nEnsure consistent spacing, equal visual scale, balanced distribution, precise alignment, and sufficient separation around the subject.\n\nEach visual element must remain visually independent, fully visible, and centered within the composition.\n\nMaintain a clean, organized composition with generous negative space and consistent margins.';
+    } else {
+      compBody = 'Arrange the primary commercial subject in a perfectly balanced, stable composition appropriate for premium stock licensing.\n\nEnsure consistent framing, natural visual scale, balanced distribution, precise alignment, and clear subject separation from the background.\n\nEach focal element must remain visually distinct, fully visible, and deliberately positioned.\n\nMaintain a clean, organized composition with generous negative space, uncompromised margins, and optimal space for commercial copy.';
+    }
+
+    // 5. COMMERCIAL APPLICATION AND USABILITY
+    const commBody = 'Design the collection for commercial use in social media platforms, mobile applications, website interfaces, dashboards, messaging systems, digital marketing materials, presentation graphics, and user interface design systems.\n\nPrioritize visual consistency, immediate recognition, scalability, versatility, and practical usability.';
+
+    // 6. TECHNICAL REQUIREMENTS
     const fk = String(formatInfo?.key || 'Auto').toUpperCase();
-    let bgText = '';
-    if (fk === 'GREEN SCREEN' || (fk.includes('GREEN') && fk.includes('SCREEN'))) {
-      bgText = 'Background: Solid Green Screen (#00FF00) studio background. Uniform, evenly illuminated background with zero gradients, textures, shadows, or environmental distractions. Sharp subject separation and strict avoidance of green hues on the subject for clean conventional post-production green screen keying.';
-    } else if (fk === 'CHROMA KEY' || (fk.includes('CHROMA') && fk.includes('KEY'))) {
-      bgText = 'Background: Optimized high-contrast key studio backdrop (Chroma Green #00FF00, Chroma Blue #0000FF, or contrasting Custom key color providing contrast against the subject). Consistent solid backdrop without alpha transparency, engineered for clean edge extraction without color spill or contamination on the subject.';
-    } else if (fk === 'SVG' || fk.includes('PNG')) {
-      bgText = 'Background: Transparent canvas (alpha channel enabled). Keep it visually controlled, clean, and free from background artifacts, solid shapes, or simulated checkerboard patterns unless the source explicitly requires an environment.';
-    } else if (isFootage) {
-      bgText = 'Background: Transparent, solid, or abstract motion background. Keep it visually controlled and free from unnecessary distractions unless the source explicitly requires an environment.';
-    } else {
-      bgText = 'Background: Clean seamless solid white or neutral commercial stock background. Keep it visually controlled and free from unnecessary distractions unless the source explicitly requires an environment.';
-    }
-
-    // 8. Wardrobe
-    const fullSourceText = (conceptA + ' ' + contextTitle + ' ' + commercialPurpose).toLowerCase();
-    const hasPeople = /barista|doctor|patient|person|people|chef|athlete|nurse|worker|man|woman|child|business|team|presenter|user|customer|shopper|driver|engineer|technician|specialist/i.test(fullSourceText);
-    let wardrobeText = '';
-    if (hasPeople) {
-      wardrobeText = 'Wardrobe: Professional, contemporary, or casual attire appropriate to the role and commercial context. Clean, unbranded, and timeless styling without visible corporate logos or trademarked fashion patterns.';
-    } else {
-      wardrobeText = 'Wardrobe: Not applicable unless people are explicitly part of the concept. Never invent people solely to add clothing detail.';
-    }
-
-    // 9. Lighting
-    let lightingText = '';
-    if (isFootage) {
-      lightingText = 'Lighting: Premium commercial production lighting appropriate for professional stock footage. Use soft, controlled illumination, balanced exposure, natural skin tones, realistic highlights and shadows, believable reflections, clean subject separation, and consistent exposure. Avoid excessive neon, artificial glow, dramatic lighting, or unnecessary stylization unless explicitly required by the source.';
-    } else {
-      lightingText = 'Lighting: Premium commercial production lighting appropriate for professional stock visuals. Use soft, controlled illumination, balanced exposure, natural skin tones, realistic highlights and shadows, believable reflections, clean subject separation, and consistent exposure. Avoid excessive neon, artificial glow, dramatic lighting, or unnecessary stylization unless explicitly required by the source.';
-    }
-
-    // 10. Visual quality
-    let visualQualityText = '';
-    let avoidText = '';
-    if (isFootage) {
-      visualQualityText = 'Visual quality: Premium commercial stock footage, photorealistic, sophisticated, polished, realistic materials, natural anatomy and physical interactions, stable geometry, consistent perspective, realistic lighting, coherent temporal continuity, clear visual hierarchy, professional production quality, and high commercial usability.';
-      avoidText = 'Avoid deformation, duplicated objects, malformed anatomy, floating objects, flickering, morphing, jitter, inconsistent reflections, or unnatural motion.';
-    } else if (isVector) {
-      visualQualityText = 'Visual quality: Premium commercial stock vector illustration, clean modern vector styling, sophisticated, polished, realistic materials, natural anatomy and physical interactions, stable geometry, consistent perspective, realistic lighting, clear visual hierarchy, professional production quality, and high commercial usability.';
-      avoidText = 'Avoid deformation, duplicated objects, malformed anatomy, floating objects, blur, distortion, jitter, inconsistent reflections, or unnatural artifacts.';
+    let techHeader = '**TECHNICAL VECTOR REQUIREMENTS**';
+    let techBody = '';
+    if (isIconOrSet || isVector) {
+      techHeader = '**TECHNICAL VECTOR REQUIREMENTS**';
+      let fmtNote = '';
+      if (fk === 'SVG') {
+        fmtNote = ' Scalable Vector Graphics (SVG) with clean XML structure, scalable viewBox coordinates, and pure alpha canvas transparency suitable for responsive UI/UX and web production.';
+      } else if (fk === 'EPS') {
+        fmtNote = ' High-resolution EPS-10 vector graphic with editable curves and CMYK/RGB compatibility suitable for professional print and digital licensing.';
+      } else if (fk.includes('PNG')) {
+        fmtNote = ' 300 DPI high-resolution PNG Transparan with true alpha channel transparency suitable for professional commercial licensing.';
+      }
+      techBody = 'Create clean, precise, scalable vector-style artwork with crisp edges, smooth contours, mathematically consistent geometry, and professional production quality.' + fmtNote + '\n\nUse a clean isolated presentation without unnecessary environmental elements, mockups, devices, interface screenshots, or decorative backgrounds.\n\nNo photorealism, no 3D rendering, no complex gradients, no unnecessary shadows, no distorted shapes, no inconsistent icon styles, no overlapping icons, no duplicated symbols, no text labels, no watermarks, and no recognizable third-party platform logos.';
     } else if (isPhoto) {
-      visualQualityText = 'Visual quality: Premium commercial stock photography, photorealistic, sophisticated, polished, realistic materials, natural anatomy and physical interactions, stable geometry, consistent perspective, realistic lighting, natural depth of field, clear visual hierarchy, professional production quality, and high commercial usability.';
-      avoidText = 'Avoid deformation, duplicated objects, malformed anatomy, floating objects, blur, distortion, jitter, inconsistent reflections, or unnatural artifacts.';
-    } else {
-      visualQualityText = 'Visual quality: Premium commercial stock raster artwork, high-resolution rendering, sophisticated, polished, realistic materials, natural anatomy and physical interactions, stable geometry, consistent perspective, realistic lighting, clear visual hierarchy, professional production quality, and high commercial usability.';
-      avoidText = 'Avoid deformation, duplicated objects, malformed anatomy, floating objects, blur, distortion, jitter, inconsistent reflections, or unnatural artifacts.';
-    }
-
-    // 13. Motion / Technical execution
-    let motionOrTechnical = '';
-    if (isVideo && videoDuration) {
-      motionOrTechnical = `Motion: Natural, physically believable subject, camera, and environmental motion where applicable. Target video duration: ${videoDuration} seconds. Maintain coherent animation timing and consistent motion pacing throughout the entire sequence. Ensure all essential visual actions and animation phases are completed naturally within the specified duration of ${videoDuration} seconds. Preserve stable geometry, consistent perspective, and coherent temporal continuity with a seamless loop when appropriate. Avoid sudden acceleration, flickering, morphing, deformation, jitter, or unnatural motion.`;
+      techHeader = '**TECHNICAL PHOTOGRAPHIC REQUIREMENTS**';
+      let fmtNote = fk.includes('JPEG') || fk.includes('JPG') ? ' High-resolution uncompressed JPEG / JPG in 24-bit sRGB color space suitable for professional commercial stock licensing.' : '';
+      techBody = 'Create clean, high-resolution commercial stock photography with natural optical clarity, realistic depth of field, balanced exposure, and professional production quality.' + fmtNote + '\n\nUse a clean commercial stock presentation with balanced illumination, clean subject separation, and distraction-free background.\n\nNo deformation, no AI artifacts, no duplicated limbs, no distorted anatomy, no motion blur, no unnatural skin texture, no text labels, no watermarks, and no recognizable corporate logos or trademarks.';
     } else if (isFootage) {
-      motionOrTechnical = 'Motion: Natural, physically believable subject, camera, and environmental motion where applicable. Preserve stable geometry, consistent perspective, and coherent temporal continuity. Avoid sudden acceleration, flickering, morphing, deformation, jitter, or unnatural motion.';
+      techHeader = '**TECHNICAL FOOTAGE REQUIREMENTS**';
+      let bgNote = '';
+      if (fk === 'GREEN SCREEN' || (fk.includes('GREEN') && fk.includes('SCREEN'))) {
+        bgNote = ' Solid Green Screen (#00FF00) studio background. Uniform, evenly illuminated background with zero gradients, textures, shadows, or environmental distractions. Sharp subject separation and strict avoidance of green hues on the subject for clean conventional post-production green screen keying.';
+      } else if (fk === 'CHROMA KEY' || (fk.includes('CHROMA') && fk.includes('KEY'))) {
+        bgNote = ' Optimized high-contrast key studio backdrop (Chroma Green #00FF00, Chroma Blue #0000FF, or contrasting Custom key color providing contrast against the subject). Consistent solid opaque backdrop not having automatic alpha transparency, engineered for clean edge extraction without color spill or contamination on the subject.';
+      }
+      techBody = 'Create clean, high-resolution commercial stock video footage (' + videoDuration + '-second duration) with smooth playback, stable perspective, and professional production quality.\n\nTarget video duration: ' + videoDuration + ' seconds. Maintain coherent animation timing and consistent motion pacing throughout the entire sequence. Ensure all essential visual actions and animation phases are completed naturally within the specified duration of ' + videoDuration + ' seconds. Preserve stable geometry, consistent perspective, and coherent temporal continuity with a seamless loop when appropriate.\n\nUse a clean commercial stock presentation with controlled camera movement, clean subject separation, and distraction-free background.' + bgNote + '\n\nNo sudden acceleration, no flickering, no morphing, no deformation, no jitter, no unnatural artifacts, no text labels, no watermarks, and no recognizable third-party platform logos.';
     } else {
-      motionOrTechnical = 'Technical execution: Stable geometry, precise execution, consistent perspective, clean rendering, and coherent visual hierarchy. Avoid sudden distortion, flickering, deformation, or unnatural artifacts.';
+      techHeader = '**TECHNICAL DIGITAL ARTWORK REQUIREMENTS**';
+      techBody = 'Create clean, high-resolution digital artwork with crisp details, refined textures, smooth blending, and professional production quality.\n\nUse a clean isolated commercial presentation without unnecessary environmental clutter, mockups, or decorative distractions.\n\nNo blur, no compression artifacts, no distorted geometry, no inconsistent styles, no text labels, no watermarks, and no recognizable third-party platform logos.';
     }
 
-    // 14. Target format
-    let targetFormatText = '';
-    const durStr = (isVideo && videoDuration) ? ` (${videoDuration}-second duration)` : '';
-    if (fk === 'MP4') {
-      targetFormatText = `Target format: High-resolution MP4 commercial stock footage${durStr} suitable for professional post-production, advertising, licensing, and production use.`;
-    } else if (fk === 'MOV') {
-      targetFormatText = `Target format: High-resolution QuickTime MOV (Apple ProRes 422 HQ${durStr}) commercial stock footage suitable for professional post-production, advertising, licensing, and production use.`;
-    } else if (fk === 'GREEN SCREEN' || (fk.includes('GREEN') && fk.includes('SCREEN'))) {
-      targetFormatText = `Target format: High-resolution Green Screen (#00FF00) commercial stock footage${durStr} suitable for professional conventional keying, post-production, advertising, licensing, and production use.`;
-    } else if (fk === 'CHROMA KEY' || (fk.includes('CHROMA') && fk.includes('KEY'))) {
-      targetFormatText = `Target format: High-resolution Chroma Key commercial stock footage${durStr} optimized for clean keying extraction without automatic alpha transparency, post-production, advertising, licensing, and production use.`;
-    } else if (fk === 'SVG') {
-      targetFormatText = 'Target format: Scalable Vector Graphics (SVG) with clean XML structure, scalable viewBox coordinates, and pure alpha canvas transparency suitable for responsive UI/UX and web production.';
-    } else if (fk === 'EPS') {
-      targetFormatText = 'Target format: High-resolution EPS-10 vector graphic with editable curves and CMYK/RGB compatibility suitable for professional print and digital licensing.';
-    } else if (fk === 'AI') {
-      targetFormatText = 'Target format: Layered Adobe Illustrator (AI) native vector graphic with organized layers and live paths suitable for commercial licensing.';
-    } else if (fk.includes('PNG')) {
-      targetFormatText = 'Target format: 300 DPI high-resolution PNG Transparan with true alpha channel transparency suitable for professional commercial licensing.';
-    } else if (fk.includes('JPEG') || fk.includes('JPG')) {
-      targetFormatText = 'Target format: High-resolution uncompressed JPEG / JPG in 24-bit sRGB color space suitable for professional commercial stock licensing and marketing use.';
-    } else if (fk === 'WEBP') {
-      targetFormatText = 'Target format: Modern high-efficiency WEBP format suitable for high-performance web applications and digital licensing.';
-    } else {
-      // Auto or Semua Format
-      if (isVideo) targetFormatText = `Target format: High-resolution MP4 commercial stock footage${durStr} suitable for professional post-production, advertising, licensing, and production use.`;
-      else if (isPhoto) targetFormatText = 'Target format: High-resolution uncompressed JPEG / JPG in 24-bit sRGB color space suitable for professional commercial stock licensing and advertising use.';
-      else if (isVector) targetFormatText = 'Target format: Scalable Vector Graphics (SVG / EPS) suitable for professional digital and print commercial licensing.';
-      else targetFormatText = 'Target format: High-resolution PNG Transparan / JPEG raster artwork suitable for commercial digital licensing.';
-    }
+    // 7. FINAL QUALITY STANDARD
+    const assetPackName = isIconOrSet ? 'vector icon pack' : (isVector ? 'vector asset' : (isPhoto ? 'commercial photograph' : (isFootage ? 'commercial footage clip' : 'raster artwork')));
+    const finalQuality = 'The final result must look like a professionally art-directed commercial stock ' + assetPackName + ', suitable for licensing and distribution on Adobe Stock, Shutterstock, and other professional stock asset marketplaces.';
 
-    if (formatInfo?.conflictNote) {
-      targetFormatText += '\n\n' + formatInfo.conflictNote;
-    }
-
-    // Construct the 15-part dynamic prompt
     const parts = [
-      profileHeader + ' Create a premium commercial stock visual concept featuring a ' + conceptA + '.\n',
-      'Source meaning: Preserve the exact semantic meaning of the source concept. The source concept is ' + conceptA + '. Source context: ' + contextTitle + '. ' + commercialPurpose + '. The final asset must communicate the exact commercial concept represented by the source: ' + conceptA + '.\n',
-      'Commercial purpose/context: ' + commercialPurpose + '\n\nPreserve the specific niche, subject, profession/role, activity, object, relationship, industry/domain, intended use, and explicit composition rather than reducing the concept to a generic subject or generic lifestyle scene. Do not alter, generalize, replace, dilute, or reinterpret the source meaning.\n',
-      'Asset profile: ' + assetProfileName + '.\n',
-      captureText + '\n',
-      framingText + '\n',
-      bgText + '\n',
-      wardrobeText + '\n',
-      lightingText + '\n',
-      visualQualityText + '\n\n' + avoidText + '\n',
-      'Commercial context and intended use: The final asset must communicate the exact commercial concept represented by the source: ' + conceptA + '. Commercial purpose/context: ' + commercialPurpose + '\n\nPreserve the specific niche, subject, profession/role, activity, object, relationship, industry/domain, intended use, and explicit composition rather than reducing the concept to a generic subject or generic lifestyle scene.\n',
-      'Commercial IP and brand-safety requirements: Create a completely original visual. Do not reproduce, imitate, or closely resemble any specific existing commercial visual identity, logo, brand, copyrighted character, distinctive product design, proprietary packaging, recognizable corporate symbol, branded interface, or other protected visual identity.\n\nDevices, products, interfaces, clothing, accessories, props, and environments must remain generic, fictional where appropriate, brand-free, logo-free, and visually independent from existing commercial identities.\n\nDo not include logos, trademarks, brand names, watermarks, readable brand references, copyrighted characters, recognizable corporate identities, branded UI elements, or unnecessary text.\n',
-      motionOrTechnical + '\n',
-      targetFormatText + '\n',
-      'Commercial stock IP safety: Keep the visual completely original, brand-free, trademark-free, logo-free, and independent from protected visual identities. Do not reproduce or closely imitate any existing company logo, product identity, brand mark, copyrighted character, or trademark.'
+      opening,
+      '**CORE CONCEPT AND SEMANTIC ACCURACY**',
+      coreConceptDesc,
+      designLangHeader,
+      designLangBody,
+      compHeader,
+      compBody,
+      '**COMMERCIAL APPLICATION AND USABILITY**',
+      commBody,
+      techHeader,
+      techBody,
+      '**FINAL QUALITY STANDARD**',
+      finalQuality
     ];
 
-    return parts.join('\n').trim();
+    return parts.join('\n\n').trim();
   }
 
   function buildUniversalVectorPrompt(item, assetProfile, formatInfo){
@@ -4989,8 +4957,8 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
   const prevBuildPrompt = window.v161BuildIdeaStockPrompt;
   const v170PromptBuilder = function(item, assetOverride){
     const ctx = (document.querySelector('.view.active')?.id || '').includes('series') ? 'series' : 'discover';
-    const rawAsset = assetOverride || $(ctx === 'series' ? 'seriesAssetType' : 'discoverAsset')?.value || 'Vector Illustration';
-    const rawFormat = (window.v157SelectedTargetFormat ? window.v157SelectedTargetFormat(ctx) : null) || $(ctx === 'series' ? 'seriesTargetFormat' : 'discoverTargetFormat')?.value || 'Auto';
+    const rawAsset = assetOverride || item?.asset || $(ctx === 'series' ? 'seriesAssetType' : 'discoverAsset')?.value || 'Vector Illustration';
+    const rawFormat = item?.targetFormat || item?.format || (window.v157SelectedTargetFormat ? window.v157SelectedTargetFormat(ctx) : null) || $(ctx === 'series' ? 'seriesTargetFormat' : 'discoverTargetFormat')?.value || 'Auto';
 
     // 1. Resolve Core Asset Profile (Vector, Photo, Raster, Footage)
     const assetProfile = resolveCoreAssetProfile(rawAsset, rawFormat);
@@ -5017,7 +4985,7 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
     try { if (typeof v === 'string' && v.startsWith('"')) v = JSON.parse(v); } catch(_) {}
     if (typeof v === 'string') {
       // If it is a V1.7.0 prompt, preserve the full prompt intact without stripping IP safety sections
-      if (v.includes('Source meaning:') || v.includes('Asset profile:')) {
+      if (v.includes('Source meaning:') || v.includes('Asset profile:') || v.includes('**CORE CONCEPT AND SEMANTIC ACCURACY**') || v.includes('**FINAL QUALITY STANDARD**')) {
         try {
           await navigator.clipboard.writeText(v);
           alert(isID() ? 'Prompt berhasil disalin ke clipboard.' : 'Prompt copied to clipboard.');

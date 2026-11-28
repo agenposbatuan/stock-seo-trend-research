@@ -69,8 +69,9 @@ async function runDurationTests() {
     await evalJs(`new Promise(resolve => {
       const start = Date.now();
       const check = () => {
-        if (window.v170PromptBuilder && document.getElementById('seriesTargetFormat') && document.getElementById('seriesVideoDuration')) {
-          setTimeout(() => resolve(true), 200);
+        document.querySelector('.tab[data-view="view-series"]')?.click();
+        if (window.v170PromptBuilder && document.getElementById('seriesTargetFormat') && document.getElementById('seriesVideoDuration') && document.querySelector('#view-series .filterGrid')) {
+          setTimeout(() => resolve(true), 300);
         } else if (Date.now() - start > 15000) {
           resolve(false);
         } else {
