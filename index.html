@@ -1955,7 +1955,7 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
     'niche','seriesTopic',
     'discoverMarket','discoverAsset','discoverSubtype','discoverTargetFormat','discoverCompetition','discoverTrendType','discoverRange','discoverMode','discoverCount',
     'market','assetType','assetSubtype','assetTargetFormat','adobeCount',
-    'seriesMarket','seriesAssetType','seriesSubtype','seriesTargetFormat','seriesCount'
+    'seriesMarket','seriesAssetType','seriesSubtype','seriesTargetFormat','seriesVideoDuration','seriesCount'
   ];
 
   function lang(){ try { return (window.state && state.lang) || document.documentElement.lang || 'id'; } catch(_) { return 'id'; } }
@@ -4632,6 +4632,157 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
   }
 
   // ==========================================
+  // V1.7.0 AI-DYNAMIC VIDEO DURATION SELECTOR
+  // ==========================================
+  const VIDEO_DURATION_OPTIONS = [
+    'Otomatis (AI)',
+    '10 Detik',
+    '11 Detik',
+    '12 Detik',
+    '13 Detik',
+    '14 Detik',
+    '15 Detik'
+  ];
+
+  function isVideoOutputFormat(assetType, targetFormat){
+    const tf = String(targetFormat || 'Auto').trim().toUpperCase();
+    const a = String(assetType || '').trim().toLowerCase();
+    const isVideoAsset = a.includes('video') || a.includes('footage') || a.includes('motion') || a.includes('animation') || a.includes('timelapse') || a.includes('time-lapse') || a.includes('aerial') || a.includes('drone') || a.includes('loop');
+
+    // Explicit non-video container formats: always non-video
+    if (tf === 'EPS' || tf.includes('JPEG') || tf.includes('JPG') || tf.includes('PNG') || tf === 'SVG' || tf === 'WEBP') {
+      return false;
+    }
+
+    // Explicit video container formats: always video
+    if (tf === 'MP4' || tf === 'MOV') {
+      return true;
+    }
+
+    // Green Screen & Chroma Key: only video if asset type is video/motion
+    if (tf.includes('GREEN SCREEN') || tf.includes('CHROMA KEY')) {
+      return isVideoAsset;
+    }
+
+    // Dynamic formats (Auto, Semua Format, AI): follow asset type
+    return isVideoAsset;
+  }
+
+  function simpleStringHash(str){
+    let h = 0;
+    const s = String(str || '');
+    for (let i = 0; i < s.length; i++) {
+      h = ((h << 5) - h + s.charCodeAt(i)) | 0;
+    }
+    return Math.abs(h);
+  }
+
+  function resolveVideoDuration(item, userChoice, assetType, subtype, targetFormat){
+    const choice = String(userChoice || $('seriesVideoDuration')?.value || 'Otomatis (AI)').trim();
+    const manualMatch = choice.match(/\b(1[0-5])\b/);
+    if (manualMatch) {
+      return parseInt(manualMatch[1], 10);
+    }
+
+    // AI-Dynamic Duration Analysis (strictly 10 to 15 seconds)
+    const text = (
+      String(item?.niche || '') + ' ' +
+      String(item?.idea || '') + ' ' +
+      String(item?.title || '') + ' ' +
+      String(item?.keyword || '') + ' ' +
+      String(item?.description || '') + ' ' +
+      String(item?.why || '') + ' ' +
+      String(item?.intent || '') + ' ' +
+      String(subtype || '') + ' ' +
+      String(assetType || '')
+    ).toLowerCase();
+
+    // 1. Simple icons / minimal UI elements / quick actions
+    if (/simple icon|isolated icon|minimal icon|basic button|toggle|single badge|checkmark|click action|pulse|loading spinner|animated icon/i.test(text)) {
+      return (/pack|set|multi/i.test(text)) ? 11 : 10;
+    }
+
+    // 2. Floating elements / subtle background / UI interactions
+    if (/floating elements|particles|orbiting|subtle ambient|ui interaction|app onboarding|screen swipe|card flip|notification banner|menu transition/i.test(text)) {
+      const hash = simpleStringHash(text);
+      return 10 + (hash % 3); // 10, 11, or 12 seconds
+    }
+
+    // 3. Complex 3D animation / photorealistic simulation / cinematic aerial
+    if (/complex 3d|3d render|photorealistic simulation|fluid dynamics|cinematic drone|landscape aerial|multi-stage|multi-phase|storyboard|workflow pipeline|character walking|explainer scene|timelapse/i.test(text)) {
+      const hash = simpleStringHash(text);
+      return 13 + (hash % 3); // 13, 14, or 15 seconds
+    }
+
+    // 4. Complex motion graphics / kinetic typography / data visualization
+    if (/motion graphic|kinetic typography|infographic chart|hud interface|data visualization|abstract loop|broadcast design/i.test(text)) {
+      const hash = simpleStringHash(text);
+      return 12 + (hash % 4); // 12, 13, 14, or 15 seconds
+    }
+
+    // 5. General dynamic distribution between 10 and 15 seconds
+    const hash = simpleStringHash(text);
+    return 10 + (hash % 6); // 10, 11, 12, 13, 14, or 15
+  }
+
+  function ensureSeriesVideoDurationField(){
+    if ($('seriesVideoDurationWrap')) return;
+    if (typeof ensureV157Fields === 'function') {
+      try { ensureV157Fields(); } catch(_) {}
+    }
+    const targetWrap = $('seriesTargetFormatWrap') || $('seriesTargetFormat')?.closest('div');
+    if (!targetWrap || !targetWrap.parentNode) return;
+
+    const labelId = 'Durasi Video';
+    const labelEn = 'Video Duration';
+    const optsHtml = VIDEO_DURATION_OPTIONS.map((o, idx) => `<option value="${esc(o)}"${idx===0?' selected':''}>${esc(o)}</option>`).join('');
+    const selectHtml = `<select class="select" id="seriesVideoDuration">${optsHtml}</select>`;
+    const html = `<div class="v157Field" id="seriesVideoDurationWrap" style="display:none"><label class="label v157Label" data-label-id="${labelId}" data-label-en="${labelEn}">${isID() ? labelId : labelEn}</label>${selectHtml}</div>`;
+    targetWrap.insertAdjacentHTML('afterend', html);
+
+    const el = $('seriesVideoDuration');
+    if (el) {
+      el.addEventListener('change', () => {
+        try {
+          if ((document.querySelector('.view.active')?.id || '').includes('series') && Array.isArray(state.series) && state.series.length) {
+            const asset = selectedAsset('series');
+            const topic = $('seriesTopic')?.value.trim() || '';
+            const trend = trendValueFor(topic) || 65;
+            $('seriesOutput').innerHTML = `${formatRecommendationBlock(topic, asset, state.lastSeriesSummary ? { summary: state.lastSeriesSummary } : {})}${renderIdeasTable(state.series, trend, 55, asset)}`;
+          }
+        } catch(_) {}
+      });
+    }
+  }
+
+  function updateSeriesVideoDurationVisibility(){
+    ensureSeriesVideoDurationField();
+    const wrap = $('seriesVideoDurationWrap');
+    if (!wrap) return;
+    const asset = $('seriesAssetType')?.value || '';
+    const fmt = (window.v157SelectedTargetFormat ? window.v157SelectedTargetFormat('series') : null) || $('seriesTargetFormat')?.value || 'Auto';
+    const shouldShow = isVideoOutputFormat(asset, fmt);
+    wrap.style.display = shouldShow ? '' : 'none';
+  }
+
+  function bindSeriesDurationControls(){
+    ensureSeriesVideoDurationField();
+    ['seriesAssetType', 'seriesTargetFormat', 'seriesSubtype'].forEach(id => {
+      const el = $(id);
+      if (el && !el.dataset.v170DurationBound) {
+        el.dataset.v170DurationBound = '1';
+        el.addEventListener('change', updateSeriesVideoDurationVisibility);
+      }
+    });
+    updateSeriesVideoDurationVisibility();
+  }
+
+  window.isVideoOutputFormat = isVideoOutputFormat;
+  window.resolveVideoDuration = resolveVideoDuration;
+  window.updateSeriesVideoDurationVisibility = updateSeriesVideoDurationVisibility;
+  window.ensureSeriesVideoDurationField = ensureSeriesVideoDurationField;
+
+  // ==========================================
   // V1.7.0 UNIVERSAL COMMERCIAL STOCK PROMPT ENGINE
   // DYNAMIC 15-SECTION COMMERCIAL PRODUCTION TEMPLATE
   // ==========================================
@@ -4646,6 +4797,22 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
     const isPhoto = assetProfile === 'Commercial Stock Photography';
     const isVector = assetProfile === 'Commercial Stock Vector Illustration';
     const isRaster = assetProfile === 'Commercial Stock Raster Artwork';
+
+    // Video Output & Duration Resolution
+    const isVideo = isFootage || isVideoOutputFormat(rawAsset, formatInfo.key);
+    let videoDuration = null;
+    if (isVideo) {
+      let userChoice = item?.videoDurationChoice;
+      if (!userChoice && item?.videoDuration) userChoice = String(item.videoDuration);
+      if (!userChoice && (document.querySelector('.view.active')?.id || '').includes('series')) {
+        userChoice = $('seriesVideoDuration')?.value;
+      }
+      if (!userChoice) userChoice = 'Otomatis (AI)';
+      videoDuration = item?.videoDuration ? parseInt(item.videoDuration, 10) : resolveVideoDuration(item, userChoice, rawAsset, item?.subjenis, formatInfo.key);
+      if (isNaN(videoDuration) || videoDuration < 10 || videoDuration > 15) {
+        videoDuration = Math.min(15, Math.max(10, resolveVideoDuration(item, 'Otomatis (AI)', rawAsset, item?.subjenis, formatInfo.key)));
+      }
+    }
 
     // 1. Profile Category Header
     let profileHeader = 'Commercial Stock Footage';
@@ -4735,7 +4902,9 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
 
     // 13. Motion / Technical execution
     let motionOrTechnical = '';
-    if (isFootage) {
+    if (isVideo && videoDuration) {
+      motionOrTechnical = `Motion: Natural, physically believable subject, camera, and environmental motion where applicable. Target video duration: ${videoDuration} seconds. Maintain coherent animation timing and consistent motion pacing throughout the entire sequence. Ensure all essential visual actions and animation phases are completed naturally within the specified duration of ${videoDuration} seconds. Preserve stable geometry, consistent perspective, and coherent temporal continuity with a seamless loop when appropriate. Avoid sudden acceleration, flickering, morphing, deformation, jitter, or unnatural motion.`;
+    } else if (isFootage) {
       motionOrTechnical = 'Motion: Natural, physically believable subject, camera, and environmental motion where applicable. Preserve stable geometry, consistent perspective, and coherent temporal continuity. Avoid sudden acceleration, flickering, morphing, deformation, jitter, or unnatural motion.';
     } else {
       motionOrTechnical = 'Technical execution: Stable geometry, precise execution, consistent perspective, clean rendering, and coherent visual hierarchy. Avoid sudden distortion, flickering, deformation, or unnatural artifacts.';
@@ -4743,14 +4912,15 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
 
     // 14. Target format
     let targetFormatText = '';
+    const durStr = (isVideo && videoDuration) ? ` (${videoDuration}-second duration)` : '';
     if (fk === 'MP4') {
-      targetFormatText = 'Target format: High-resolution MP4 commercial stock footage suitable for professional post-production, advertising, licensing, and production use.';
+      targetFormatText = `Target format: High-resolution MP4 commercial stock footage${durStr} suitable for professional post-production, advertising, licensing, and production use.`;
     } else if (fk === 'MOV') {
-      targetFormatText = 'Target format: High-resolution QuickTime MOV (Apple ProRes 422 HQ) commercial stock footage suitable for professional post-production, advertising, licensing, and production use.';
+      targetFormatText = `Target format: High-resolution QuickTime MOV (Apple ProRes 422 HQ${durStr}) commercial stock footage suitable for professional post-production, advertising, licensing, and production use.`;
     } else if (fk === 'GREEN SCREEN' || (fk.includes('GREEN') && fk.includes('SCREEN'))) {
-      targetFormatText = 'Target format: High-resolution Green Screen (#00FF00) commercial stock footage suitable for professional conventional keying, post-production, advertising, licensing, and production use.';
+      targetFormatText = `Target format: High-resolution Green Screen (#00FF00) commercial stock footage${durStr} suitable for professional conventional keying, post-production, advertising, licensing, and production use.`;
     } else if (fk === 'CHROMA KEY' || (fk.includes('CHROMA') && fk.includes('KEY'))) {
-      targetFormatText = 'Target format: High-resolution Chroma Key commercial stock footage optimized for clean keying extraction without automatic alpha transparency, post-production, advertising, licensing, and production use.';
+      targetFormatText = `Target format: High-resolution Chroma Key commercial stock footage${durStr} optimized for clean keying extraction without automatic alpha transparency, post-production, advertising, licensing, and production use.`;
     } else if (fk === 'SVG') {
       targetFormatText = 'Target format: Scalable Vector Graphics (SVG) with clean XML structure, scalable viewBox coordinates, and pure alpha canvas transparency suitable for responsive UI/UX and web production.';
     } else if (fk === 'EPS') {
@@ -4765,7 +4935,7 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
       targetFormatText = 'Target format: Modern high-efficiency WEBP format suitable for high-performance web applications and digital licensing.';
     } else {
       // Auto or Semua Format
-      if (isFootage) targetFormatText = 'Target format: High-resolution MP4 commercial stock footage suitable for professional post-production, advertising, licensing, and production use.';
+      if (isVideo) targetFormatText = `Target format: High-resolution MP4 commercial stock footage${durStr} suitable for professional post-production, advertising, licensing, and production use.`;
       else if (isPhoto) targetFormatText = 'Target format: High-resolution uncompressed JPEG / JPG in 24-bit sRGB color space suitable for professional commercial stock licensing and advertising use.';
       else if (isVector) targetFormatText = 'Target format: Scalable Vector Graphics (SVG / EPS) suitable for professional digital and print commercial licensing.';
       else targetFormatText = 'Target format: High-resolution PNG Transparan / JPEG raster artwork suitable for commercial digital licensing.';
@@ -4882,13 +5052,19 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
 
   // Setup V1.7.0 hooks
   setVersion170();
+  bindSeriesDurationControls();
   const prevApplyLang = window.applyLanguage;
   window.applyLanguage = function(){
     try { if (typeof prevApplyLang === 'function') prevApplyLang.apply(this, arguments); } catch(_) {}
     setVersion170();
+    bindSeriesDurationControls();
   };
 
-  [100, 300, 700, 1200, 2000].forEach(ms => setTimeout(setVersion170, ms));
+  document.querySelectorAll('.tabs .tab[data-view]').forEach(tab => {
+    tab.addEventListener('click', () => setTimeout(bindSeriesDurationControls, 40));
+  });
+
+  [50, 150, 300, 700, 1200, 2000].forEach(ms => setTimeout(() => { setVersion170(); bindSeriesDurationControls(); }, ms));
 })();
 </script>
 
