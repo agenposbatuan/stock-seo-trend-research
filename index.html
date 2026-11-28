@@ -4632,367 +4632,186 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
   }
 
   // ==========================================
-  // BUILDERS FOR EACH OF THE 4 ASSET PROFILES
+  // V1.7.0 UNIVERSAL COMMERCIAL STOCK PROMPT ENGINE
+  // DYNAMIC 15-SECTION COMMERCIAL PRODUCTION TEMPLATE
   // ==========================================
 
-  function buildUniversalVectorPrompt(item, assetProfile, formatInfo){
-    const sourceConcept = cleanText(item?.niche || item?.idea || item?.title || item?.keyword || 'Two-Factor Authentication (2FA)', 300);
-    const sourceContext = cleanText(item?.description || item?.why || item?.sourceTrendQuery || item?.source_query || ('Smartphone-based secondary authentication using OTP verification and digital account security.'), 400);
-    const d = derive15SemanticDetails(sourceConcept, sourceContext);
-    const fmt = getFormatSpecificSections(formatInfo.key, assetProfile, formatInfo);
+  function buildDynamicV170Prompt(item, assetProfile, formatInfo, rawAsset) {
+    const rawConcept = item?.niche || item?.idea || item?.title || item?.keyword || 'commercial stock visual concept';
+    const conceptA = cleanText(rawConcept, 250).replace(/[.]+$/, '');
+    const contextTitle = cleanText(item?.idea || item?.title || item?.niche || conceptA, 250).replace(/[.]+$/, '');
+    const commercialPurpose = cleanText(item?.description || item?.why || item?.intent || ('Ilustrasi komersial berkualitas tinggi untuk ' + conceptA + ' dengan kegunaan digital dan cetak.'), 350).replace(/[.]+$/, '');
 
-    const blocks = [
-      '# PREMIUM COMMERCIAL STOCK VECTOR ILLUSTRATION',
-      '## ' + d.upperConcept + ' — ' + d.subtitle,
-      '### STRICT SOURCE MEANING PRESERVATION — PROFESSIONAL MICROSTOCK VECTOR DESIGN',
-      '',
-      '### 1. PRIMARY OBJECTIVE',
-      '',
-      d.primaryObjective,
-      '',
-      '### 2. STRICT SOURCE CONCEPT LOCK',
-      '',
-      'Preserve these essential visual elements:',
-      '',
-      d.conceptLockItems.map(it => '- ' + it).join('\n'),
-      '',
-      d.conceptLockFooter,
-      '',
-      '### 3. PRIMARY SUBJECT — ' + d.primarySubjectName,
-      '',
-      d.primarySubjectDesc,
-      '',
-      '### 4. ' + d.interfaceTitle,
-      '',
-      d.interfaceDesc,
-      '',
-      '### 5. FLOATING SUPPORTING VECTOR ELEMENTS',
-      '',
-      d.floatingElements,
-      '',
-      '### 6. VISUAL HIERARCHY',
-      '',
-      d.visualHierarchy,
-      '',
-      '### 7. COMPOSITION AND SPATIAL RELATIONSHIP',
-      '',
-      d.composition,
-      '',
-      '### 8. STYLE AND VECTOR TECHNIQUE',
-      '',
-      '- Premium commercial vector aesthetic with clean modern flat design.',
-      '- Crisp, continuous geometric contours with zero jagged aliasing.',
-      '- Subtle soft vector gradients for visual depth and dimensional separation.',
-      '- Perfect geometric alignment with consistent grid and border radii.',
-      '- Zero unexpanded strokes or stray anchor points.',
-      '',
-      '### 9. COLOR PALETTE',
-      '',
-      d.colorPalette,
-      '',
-      '### 10. BACKGROUND AND NEGATIVE SPACE',
-      '',
-      fmt.bgRequirements,
-      '',
-      '### 11. COMMERCIAL STOCK OPTIMIZATION',
-      '',
-      'Target high-volume commercial microstock search categories:',
-      '',
-      d.optimizationItems.map(it => '- ' + it).join('\n'),
-      '',
-      '### 12. VECTOR QUALITY CONTROL',
-      '',
-      'Strict quality checklist before production export:',
-      '',
-      d.qcItems.map(it => '- ' + it).join('\n'),
-      '',
-      '### 13. FINAL OUTPUT REQUIREMENTS',
-      '',
-      fmt.outputRequirements,
-      '',
-      '### 14. FINAL SEMANTIC VALIDATION',
-      '',
-      'Verification questions before final release:',
-      '',
-      d.validationItems.map((q, idx) => (idx + 1) + '. ' + q).join('\n'),
-      '',
-      'Reject interpretations that weaken the central concept meaning.',
-      '',
-      '### 15. FINAL PRODUCTION DIRECTIVE',
-      '',
-      'Produce a premium, original **' + d.directiveSummary + '** formatted specifically for ' + formatInfo.displayName + '.',
-      '',
-      'Maintain a centered, balanced conceptual composition with generous negative space.',
-      'Prioritize semantic accuracy, clean flat vector construction, professional aesthetics, strong visual hierarchy, and commercial microstock usability.',
-      'The final illustration must communicate the concept immediately and intuitively.'
+    const isFootage = assetProfile === 'Commercial Stock Footage';
+    const isPhoto = assetProfile === 'Commercial Stock Photography';
+    const isVector = assetProfile === 'Commercial Stock Vector Illustration';
+    const isRaster = assetProfile === 'Commercial Stock Raster Artwork';
+
+    // 1. Profile Category Header
+    let profileHeader = 'Commercial Stock Footage';
+    if (isPhoto) profileHeader = 'Commercial Stock Photography';
+    else if (isVector) profileHeader = 'Commercial Stock Vector Illustration';
+    else if (isRaster) profileHeader = 'Commercial Stock Raster Artwork';
+
+    // 4. Asset Profile Name
+    let assetProfileName = 'Animated Icon';
+    if (item?.subjenis) assetProfileName = item.subjenis;
+    else if (item?.asset_profile) assetProfileName = item.asset_profile;
+    else if (rawAsset && (rawAsset.toLowerCase().includes('icon') || rawAsset.toLowerCase().includes('motion') || rawAsset.toLowerCase().includes('animat'))) assetProfileName = 'Animated Icon';
+    else if (isFootage) assetProfileName = 'Commercial Stock Footage';
+    else if (isPhoto) assetProfileName = 'Commercial Photography';
+    else if (isRaster) assetProfileName = 'Raster Artwork';
+    else assetProfileName = 'Vector Illustration';
+
+    // 5. Capture and production
+    let captureText = '';
+    if (isFootage) {
+      captureText = 'Capture and production: Professional commercial stock-footage production designed for a premium stock clip. Use stable perspective, consistent framing, natural proportions, clear subject visibility, and controlled camera behavior appropriate to the source concept. Do not add unnecessary cinematic movement.';
+    } else if (isPhoto) {
+      captureText = 'Capture and production: Professional commercial photographic production designed for a premium stock image. Use stable perspective, consistent framing, natural proportions, clear subject visibility, and controlled camera behavior appropriate to the source concept. Do not add unnecessary optical distortion.';
+    } else if (isVector) {
+      captureText = 'Capture and production: Professional commercial vector graphic production designed for a premium stock vector asset. Use stable perspective, clean geometric construction, balanced proportions, clear subject visibility, and precise path execution appropriate to the source concept.';
+    } else {
+      captureText = 'Capture and production: Professional commercial digital artwork production designed for a premium stock raster asset. Use stable perspective, refined rendering, balanced proportions, clear subject visibility, and authentic material texture appropriate to the source concept.';
+    }
+
+    // 6. Framing and composition
+    let framingText = '';
+    if (isFootage) {
+      framingText = 'Framing and composition: Use a professional stock-footage composition appropriate for the source concept, with stable subject visibility, natural perspective, coherent temporal continuity, and source-defined placement. When placement is not explicitly specified, use balanced intentional negative space only when it remains natural and useful.';
+    } else {
+      framingText = 'Framing and composition: Use a professional commercial stock composition appropriate for the source concept, with stable subject visibility, natural perspective, coherent visual balance, and source-defined placement. When placement is not explicitly specified, use balanced intentional negative space only when it remains natural and useful.';
+    }
+
+    // 7. Background
+    const fk = String(formatInfo?.key || 'Auto').toUpperCase();
+    let bgText = '';
+    if (fk === 'GREEN SCREEN' || (fk.includes('GREEN') && fk.includes('SCREEN'))) {
+      bgText = 'Background: Solid Green Screen (#00FF00) studio background. Uniform, evenly illuminated background with zero gradients, textures, shadows, or environmental distractions. Sharp subject separation and strict avoidance of green hues on the subject for clean conventional post-production green screen keying.';
+    } else if (fk === 'CHROMA KEY' || (fk.includes('CHROMA') && fk.includes('KEY'))) {
+      bgText = 'Background: Optimized high-contrast key studio backdrop (Chroma Green #00FF00, Chroma Blue #0000FF, or contrasting Custom key color providing contrast against the subject). Consistent solid backdrop without alpha transparency, engineered for clean edge extraction without color spill or contamination on the subject.';
+    } else if (fk === 'SVG' || fk.includes('PNG')) {
+      bgText = 'Background: Transparent canvas (alpha channel enabled). Keep it visually controlled, clean, and free from background artifacts, solid shapes, or simulated checkerboard patterns unless the source explicitly requires an environment.';
+    } else if (isFootage) {
+      bgText = 'Background: Transparent, solid, or abstract motion background. Keep it visually controlled and free from unnecessary distractions unless the source explicitly requires an environment.';
+    } else {
+      bgText = 'Background: Clean seamless solid white or neutral commercial stock background. Keep it visually controlled and free from unnecessary distractions unless the source explicitly requires an environment.';
+    }
+
+    // 8. Wardrobe
+    const fullSourceText = (conceptA + ' ' + contextTitle + ' ' + commercialPurpose).toLowerCase();
+    const hasPeople = /barista|doctor|patient|person|people|chef|athlete|nurse|worker|man|woman|child|business|team|presenter|user|customer|shopper|driver|engineer|technician|specialist/i.test(fullSourceText);
+    let wardrobeText = '';
+    if (hasPeople) {
+      wardrobeText = 'Wardrobe: Professional, contemporary, or casual attire appropriate to the role and commercial context. Clean, unbranded, and timeless styling without visible corporate logos or trademarked fashion patterns.';
+    } else {
+      wardrobeText = 'Wardrobe: Not applicable unless people are explicitly part of the concept. Never invent people solely to add clothing detail.';
+    }
+
+    // 9. Lighting
+    let lightingText = '';
+    if (isFootage) {
+      lightingText = 'Lighting: Premium commercial production lighting appropriate for professional stock footage. Use soft, controlled illumination, balanced exposure, natural skin tones, realistic highlights and shadows, believable reflections, clean subject separation, and consistent exposure. Avoid excessive neon, artificial glow, dramatic lighting, or unnecessary stylization unless explicitly required by the source.';
+    } else {
+      lightingText = 'Lighting: Premium commercial production lighting appropriate for professional stock visuals. Use soft, controlled illumination, balanced exposure, natural skin tones, realistic highlights and shadows, believable reflections, clean subject separation, and consistent exposure. Avoid excessive neon, artificial glow, dramatic lighting, or unnecessary stylization unless explicitly required by the source.';
+    }
+
+    // 10. Visual quality
+    let visualQualityText = '';
+    let avoidText = '';
+    if (isFootage) {
+      visualQualityText = 'Visual quality: Premium commercial stock footage, photorealistic, sophisticated, polished, realistic materials, natural anatomy and physical interactions, stable geometry, consistent perspective, realistic lighting, coherent temporal continuity, clear visual hierarchy, professional production quality, and high commercial usability.';
+      avoidText = 'Avoid deformation, duplicated objects, malformed anatomy, floating objects, flickering, morphing, jitter, inconsistent reflections, or unnatural motion.';
+    } else if (isVector) {
+      visualQualityText = 'Visual quality: Premium commercial stock vector illustration, clean modern vector styling, sophisticated, polished, realistic materials, natural anatomy and physical interactions, stable geometry, consistent perspective, realistic lighting, clear visual hierarchy, professional production quality, and high commercial usability.';
+      avoidText = 'Avoid deformation, duplicated objects, malformed anatomy, floating objects, blur, distortion, jitter, inconsistent reflections, or unnatural artifacts.';
+    } else if (isPhoto) {
+      visualQualityText = 'Visual quality: Premium commercial stock photography, photorealistic, sophisticated, polished, realistic materials, natural anatomy and physical interactions, stable geometry, consistent perspective, realistic lighting, natural depth of field, clear visual hierarchy, professional production quality, and high commercial usability.';
+      avoidText = 'Avoid deformation, duplicated objects, malformed anatomy, floating objects, blur, distortion, jitter, inconsistent reflections, or unnatural artifacts.';
+    } else {
+      visualQualityText = 'Visual quality: Premium commercial stock raster artwork, high-resolution rendering, sophisticated, polished, realistic materials, natural anatomy and physical interactions, stable geometry, consistent perspective, realistic lighting, clear visual hierarchy, professional production quality, and high commercial usability.';
+      avoidText = 'Avoid deformation, duplicated objects, malformed anatomy, floating objects, blur, distortion, jitter, inconsistent reflections, or unnatural artifacts.';
+    }
+
+    // 13. Motion / Technical execution
+    let motionOrTechnical = '';
+    if (isFootage) {
+      motionOrTechnical = 'Motion: Natural, physically believable subject, camera, and environmental motion where applicable. Preserve stable geometry, consistent perspective, and coherent temporal continuity. Avoid sudden acceleration, flickering, morphing, deformation, jitter, or unnatural motion.';
+    } else {
+      motionOrTechnical = 'Technical execution: Stable geometry, precise execution, consistent perspective, clean rendering, and coherent visual hierarchy. Avoid sudden distortion, flickering, deformation, or unnatural artifacts.';
+    }
+
+    // 14. Target format
+    let targetFormatText = '';
+    if (fk === 'MP4') {
+      targetFormatText = 'Target format: High-resolution MP4 commercial stock footage suitable for professional post-production, advertising, licensing, and production use.';
+    } else if (fk === 'MOV') {
+      targetFormatText = 'Target format: High-resolution QuickTime MOV (Apple ProRes 422 HQ) commercial stock footage suitable for professional post-production, advertising, licensing, and production use.';
+    } else if (fk === 'GREEN SCREEN' || (fk.includes('GREEN') && fk.includes('SCREEN'))) {
+      targetFormatText = 'Target format: High-resolution Green Screen (#00FF00) commercial stock footage suitable for professional conventional keying, post-production, advertising, licensing, and production use.';
+    } else if (fk === 'CHROMA KEY' || (fk.includes('CHROMA') && fk.includes('KEY'))) {
+      targetFormatText = 'Target format: High-resolution Chroma Key commercial stock footage optimized for clean keying extraction without automatic alpha transparency, post-production, advertising, licensing, and production use.';
+    } else if (fk === 'SVG') {
+      targetFormatText = 'Target format: Scalable Vector Graphics (SVG) with clean XML structure, scalable viewBox coordinates, and pure alpha canvas transparency suitable for responsive UI/UX and web production.';
+    } else if (fk === 'EPS') {
+      targetFormatText = 'Target format: High-resolution EPS-10 vector graphic with editable curves and CMYK/RGB compatibility suitable for professional print and digital licensing.';
+    } else if (fk === 'AI') {
+      targetFormatText = 'Target format: Layered Adobe Illustrator (AI) native vector graphic with organized layers and live paths suitable for commercial licensing.';
+    } else if (fk.includes('PNG')) {
+      targetFormatText = 'Target format: 300 DPI high-resolution PNG Transparan with true alpha channel transparency suitable for professional commercial licensing.';
+    } else if (fk.includes('JPEG') || fk.includes('JPG')) {
+      targetFormatText = 'Target format: High-resolution uncompressed JPEG / JPG in 24-bit sRGB color space suitable for professional commercial stock licensing and marketing use.';
+    } else if (fk === 'WEBP') {
+      targetFormatText = 'Target format: Modern high-efficiency WEBP format suitable for high-performance web applications and digital licensing.';
+    } else {
+      // Auto or Semua Format
+      if (isFootage) targetFormatText = 'Target format: High-resolution MP4 commercial stock footage suitable for professional post-production, advertising, licensing, and production use.';
+      else if (isPhoto) targetFormatText = 'Target format: High-resolution uncompressed JPEG / JPG in 24-bit sRGB color space suitable for professional commercial stock licensing and advertising use.';
+      else if (isVector) targetFormatText = 'Target format: Scalable Vector Graphics (SVG / EPS) suitable for professional digital and print commercial licensing.';
+      else targetFormatText = 'Target format: High-resolution PNG Transparan / JPEG raster artwork suitable for commercial digital licensing.';
+    }
+
+    if (formatInfo?.conflictNote) {
+      targetFormatText += '\n\n' + formatInfo.conflictNote;
+    }
+
+    // Construct the 15-part dynamic prompt
+    const parts = [
+      profileHeader + ' Create a premium commercial stock visual concept featuring a ' + conceptA + '.\n',
+      'Source meaning: Preserve the exact semantic meaning of the source concept. The source concept is ' + conceptA + '. Source context: ' + contextTitle + '. ' + commercialPurpose + '. The final asset must communicate the exact commercial concept represented by the source: ' + conceptA + '.\n',
+      'Commercial purpose/context: ' + commercialPurpose + '\n\nPreserve the specific niche, subject, profession/role, activity, object, relationship, industry/domain, intended use, and explicit composition rather than reducing the concept to a generic subject or generic lifestyle scene. Do not alter, generalize, replace, dilute, or reinterpret the source meaning.\n',
+      'Asset profile: ' + assetProfileName + '.\n',
+      captureText + '\n',
+      framingText + '\n',
+      bgText + '\n',
+      wardrobeText + '\n',
+      lightingText + '\n',
+      visualQualityText + '\n\n' + avoidText + '\n',
+      'Commercial context and intended use: The final asset must communicate the exact commercial concept represented by the source: ' + conceptA + '. Commercial purpose/context: ' + commercialPurpose + '\n\nPreserve the specific niche, subject, profession/role, activity, object, relationship, industry/domain, intended use, and explicit composition rather than reducing the concept to a generic subject or generic lifestyle scene.\n',
+      'Commercial IP and brand-safety requirements: Create a completely original visual. Do not reproduce, imitate, or closely resemble any specific existing commercial visual identity, logo, brand, copyrighted character, distinctive product design, proprietary packaging, recognizable corporate symbol, branded interface, or other protected visual identity.\n\nDevices, products, interfaces, clothing, accessories, props, and environments must remain generic, fictional where appropriate, brand-free, logo-free, and visually independent from existing commercial identities.\n\nDo not include logos, trademarks, brand names, watermarks, readable brand references, copyrighted characters, recognizable corporate identities, branded UI elements, or unnecessary text.\n',
+      motionOrTechnical + '\n',
+      targetFormatText + '\n',
+      'Commercial stock IP safety: Keep the visual completely original, brand-free, trademark-free, logo-free, and independent from protected visual identities. Do not reproduce or closely imitate any existing company logo, product identity, brand mark, copyrighted character, or trademark.'
     ];
 
-    return blocks.filter(Boolean).join('\n').trim();
+    return parts.join('\n').trim();
+  }
+
+  function buildUniversalVectorPrompt(item, assetProfile, formatInfo){
+    return buildDynamicV170Prompt(item, assetProfile, formatInfo, 'Vector Illustration');
   }
 
   function buildUniversalPhotoPrompt(item, assetProfile, formatInfo){
-    const sourceConcept = cleanText(item?.niche || item?.idea || item?.title || item?.keyword || 'Commercial Stock Photography Concept', 300);
-    const sourceContext = cleanText(item?.description || item?.why || item?.sourceTrendQuery || item?.source_query || ('Professional commercial stock photograph reflecting real-world scenario.'), 400);
-    const d = derive15SemanticDetails(sourceConcept, sourceContext);
-    const fmt = getFormatSpecificSections(formatInfo.key, assetProfile, formatInfo);
-
-    const blocks = [
-      '# PREMIUM COMMERCIAL STOCK PHOTOGRAPHY',
-      '## ' + d.upperConcept + ' — ' + d.subtitle,
-      '### STRICT SOURCE MEANING PRESERVATION — AUTHENTIC COMMERCIAL PRODUCTION',
-      '',
-      '### 1. PRIMARY OBJECTIVE',
-      '',
-      d.primaryObjective,
-      '',
-      '### 2. STRICT SOURCE CONCEPT LOCK',
-      '',
-      'Preserve these essential visual elements:',
-      '',
-      d.conceptLockItems.map(it => '- ' + it).join('\n'),
-      '',
-      d.conceptLockFooter,
-      '',
-      '### 3. PRIMARY SUBJECT — ' + d.primarySubjectName,
-      '',
-      d.primarySubjectDesc,
-      '',
-      '### 4. DOMAIN ENVIRONMENT AND CONTEXT DETAILS',
-      '',
-      d.interfaceDesc,
-      '',
-      '### 5. SUPPORTING PHOTOGRAPHIC PROPS AND VISUAL CUES',
-      '',
-      d.floatingElements,
-      '',
-      '### 6. VISUAL HIERARCHY',
-      '',
-      d.visualHierarchy,
-      '',
-      '### 7. COMPOSITION AND SPATIAL RELATIONSHIP',
-      '',
-      d.composition,
-      '',
-      '### 8. STYLE AND PHOTOGRAPHIC TECHNIQUE',
-      '',
-      '- Shot on professional medium format camera with premium prime lens.',
-      '- Shallow depth of field (f/2.8 to f/4.0) with organic bokeh separation.',
-      '- Authentic natural light balanced with soft commercial key and fill.',
-      '- True-to-life skin textures, natural fabric weaves, and genuine material qualities.',
-      '- No artificial plastic skin smoothing, anatomical distortion, or synthetic artifacts.',
-      '',
-      '### 9. COLOR PALETTE',
-      '',
-      d.colorPalette,
-      '',
-      '### 10. BACKGROUND AND NEGATIVE SPACE',
-      '',
-      fmt.bgRequirements,
-      '',
-      '### 11. COMMERCIAL STOCK OPTIMIZATION',
-      '',
-      'Target high-volume commercial stock licensing applications:',
-      '',
-      d.optimizationItems.map(it => '- ' + it).join('\n'),
-      '',
-      '### 12. PHOTOGRAPHIC QUALITY CONTROL',
-      '',
-      '- Tack-sharp focus on the primary subject focal plane.',
-      '- Balanced exposure preserving delicate highlights and shadow detail.',
-      '- Authentic candid emotion and believable human ergonomics.',
-      '- Completely unbranded, generic, property and model release compliant.',
-      '',
-      '### 13. FINAL OUTPUT REQUIREMENTS',
-      '',
-      fmt.outputRequirements,
-      '',
-      '### 14. FINAL SEMANTIC VALIDATION',
-      '',
-      'Before finalizing, verify that the photograph clearly and immediately represents ' + sourceConcept + '.',
-      '',
-      d.validationItems.map((q, idx) => (idx + 1) + '. ' + q).join('\n'),
-      '',
-      '### 15. FINAL PRODUCTION DIRECTIVE',
-      '',
-      'Execute a commercial photographic shoot for **' + d.upperConcept + '** formatted for ' + formatInfo.displayName + '.',
-      'Prioritize authentic realism, commercial versatility, copy-space utility, and pristine microstock aesthetics.'
-    ];
-
-    return blocks.filter(Boolean).join('\n').trim();
+    return buildDynamicV170Prompt(item, assetProfile, formatInfo, 'Photo');
   }
 
   function buildUniversalRasterPrompt(item, assetProfile, formatInfo){
-    const sourceConcept = cleanText(item?.niche || item?.idea || item?.title || item?.keyword || 'Commercial Stock Raster Artwork', 300);
-    const sourceContext = cleanText(item?.description || item?.why || item?.sourceTrendQuery || item?.source_query || ('High-resolution digital raster illustration.'), 400);
-    const d = derive15SemanticDetails(sourceConcept, sourceContext);
-    const fmt = getFormatSpecificSections(formatInfo.key, assetProfile, formatInfo);
-
-    const blocks = [
-      '# PREMIUM COMMERCIAL STOCK RASTER ARTWORK',
-      '## ' + d.upperConcept + ' — ' + d.subtitle,
-      '### STRICT SOURCE MEANING PRESERVATION — HIGH-RESOLUTION DIGITAL PRODUCTION',
-      '',
-      '### 1. PRIMARY OBJECTIVE',
-      '',
-      d.primaryObjective,
-      '',
-      '### 2. STRICT SOURCE CONCEPT LOCK',
-      '',
-      'Preserve these essential visual elements:',
-      '',
-      d.conceptLockItems.map(it => '- ' + it).join('\n'),
-      '',
-      d.conceptLockFooter,
-      '',
-      '### 3. PRIMARY SUBJECT — ' + d.primarySubjectName,
-      '',
-      d.primarySubjectDesc,
-      '',
-      '### 4. ARTISTIC DETAIL AND DIGITAL RENDERING',
-      '',
-      d.interfaceDesc,
-      '',
-      '### 5. SUPPORTING VISUAL ELEMENTS AND TEXTURE',
-      '',
-      d.floatingElements,
-      '',
-      '### 6. VISUAL HIERARCHY',
-      '',
-      d.visualHierarchy,
-      '',
-      '### 7. COMPOSITION AND SPATIAL RELATIONSHIP',
-      '',
-      d.composition,
-      '',
-      '### 8. STYLE AND DIGITAL PAINTING TECHNIQUE',
-      '',
-      '- High-resolution digital artwork with rich textural rendering.',
-      '- Controlled brushwork and smooth light gradients.',
-      '- Clean edge isolation for versatile editorial cutout application.',
-      '- 300 DPI high-definition detail rendering.',
-      '',
-      '### 9. COLOR PALETTE',
-      '',
-      d.colorPalette,
-      '',
-      '### 10. BACKGROUND AND NEGATIVE SPACE',
-      '',
-      fmt.bgRequirements,
-      '',
-      '### 11. COMMERCIAL STOCK OPTIMIZATION',
-      '',
-      d.optimizationItems.map(it => '- ' + it).join('\n'),
-      '',
-      '### 12. RASTER QUALITY CONTROL',
-      '',
-      '- 4000x4000px minimum canvas at 300 DPI.',
-      '- Pristine edge anti-aliasing with zero jagged halos.',
-      '- Accurate anatomical and object proportions.',
-      '',
-      '### 13. FINAL OUTPUT REQUIREMENTS',
-      '',
-      fmt.outputRequirements,
-      '',
-      '### 14. FINAL SEMANTIC VALIDATION',
-      '',
-      d.validationItems.map((q, idx) => (idx + 1) + '. ' + q).join('\n'),
-      '',
-      '### 15. FINAL PRODUCTION DIRECTIVE',
-      '',
-      'Render a high-resolution commercial raster artwork for **' + d.upperConcept + '** formatted for ' + formatInfo.displayName + '.'
-    ];
-
-    return blocks.filter(Boolean).join('\n').trim();
+    return buildDynamicV170Prompt(item, assetProfile, formatInfo, 'Raster Illustration');
   }
 
   function buildUniversalFootagePrompt(item, assetProfile, formatInfo){
-    const sourceConcept = cleanText(item?.niche || item?.idea || item?.title || item?.keyword || 'Commercial Stock Video Concept', 300);
-    const sourceContext = cleanText(item?.description || item?.why || item?.sourceTrendQuery || item?.source_query || ('High-end commercial stock footage clip.'), 400);
-    const d = derive15SemanticDetails(sourceConcept, sourceContext);
-    const fmt = getFormatSpecificSections(formatInfo.key, assetProfile, formatInfo);
-
-    const blocks = [
-      '# UNIVERSAL MASTER PROMPT — PREMIUM COMMERCIAL STOCK FOOTAGE',
-      '## ' + d.upperConcept + ' — ' + d.subtitle,
-      '### STRICT SOURCE MEANING PRESERVATION — PROFESSIONAL CINEMATOGRAPHY',
-      '',
-      '### 1. PRIMARY OBJECTIVE',
-      '',
-      d.primaryObjective,
-      '',
-      '### 2. STRICT SOURCE CONCEPT LOCK',
-      '',
-      'Preserve these essential visual elements:',
-      '',
-      d.conceptLockItems.map(it => '- ' + it).join('\n'),
-      '',
-      d.conceptLockFooter,
-      '',
-      '### 3. PRIMARY SUBJECT — ' + d.primarySubjectName,
-      '',
-      d.primarySubjectDesc,
-      '',
-      '### 4. MOTION, ACTION, AND TEMPORAL BEHAVIOR',
-      '',
-      d.interfaceDesc,
-      '',
-      '### 5. CINEMATOGRAPHY AND CAMERA WORK',
-      '',
-      '- Shot on professional cinema camera in 4K UHD progressive scan.',
-      '- Smooth, fluid camera motion (subtle push-in, parallax track, or slow pan).',
-      '- Controlled cinematic lighting ratio with natural fill and edge rim light.',
-      '',
-      '### 6. VISUAL HIERARCHY',
-      '',
-      d.visualHierarchy,
-      '',
-      '### 7. COMPOSITION AND SPATIAL RELATIONSHIP',
-      '',
-      d.composition,
-      '',
-      '### 8. STYLE AND PRODUCTION TECHNIQUE',
-      '',
-      '- High-end broadcast commercial stock footage quality.',
-      '- Realistic motion cadence (24/30 fps or smooth 60 fps for slow motion).',
-      '- Natural organic motion blur with 180-degree shutter angle.',
-      '',
-      '### 9. COLOR PALETTE',
-      '',
-      d.colorPalette,
-      '',
-      '### 10. BACKGROUND AND NEGATIVE SPACE',
-      '',
-      fmt.bgRequirements,
-      '',
-      '### 11. COMMERCIAL STOCK OPTIMIZATION',
-      '',
-      d.optimizationItems.map(it => '- ' + it).join('\n'),
-      '',
-      '### 12. MOTION QUALITY CONTROL',
-      '',
-      '- Rock-solid stabilization without jitter or rolling shutter skew.',
-      '- Pristine focus tracking on key action subject throughout clip.',
-      '- Completely brand-free and unbranded.',
-      '',
-      '### 13. FINAL OUTPUT REQUIREMENTS',
-      '',
-      fmt.outputRequirements,
-      '',
-      '### 14. FINAL SEMANTIC VALIDATION',
-      '',
-      'Verify frame-to-frame continuity and immediate concept recognition.',
-      '',
-      d.validationItems.map((q, idx) => (idx + 1) + '. ' + q).join('\n'),
-      '',
-      '### 15. FINAL PRODUCTION DIRECTIVE',
-      '',
-      'Produce a premium commercial stock video footage clip for **' + d.upperConcept + '** delivered in ' + formatInfo.displayName + '.'
-    ];
-
-    return blocks.filter(Boolean).join('\n').trim();
+    return buildDynamicV170Prompt(item, assetProfile, formatInfo, item?.asset || 'Commercial Stock Footage');
   }
-
-  
 
   // ==========================================
   // DISPATCHER: UNIVERSAL COMMERCIAL STOCK PROMPT BUILDER
@@ -5006,20 +4825,11 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
     // 1. Resolve Core Asset Profile (Vector, Photo, Raster, Footage)
     const assetProfile = resolveCoreAssetProfile(rawAsset, rawFormat);
 
-    // 2. Resolve Format Target (10 options + compatibility matrix)
+    // 2. Resolve Format Target (12 options + compatibility matrix)
     const formatInfo = resolveFormatTarget(rawFormat, assetProfile);
 
-    // 3. Dispatch to Production Module
-    if (assetProfile === 'Commercial Stock Footage') {
-      return buildUniversalFootagePrompt({ ...item, asset: rawAsset }, assetProfile, formatInfo);
-    }
-    if (assetProfile === 'Commercial Stock Photography') {
-      return buildUniversalPhotoPrompt(item, assetProfile, formatInfo);
-    }
-    if (assetProfile === 'Commercial Stock Raster Artwork') {
-      return buildUniversalRasterPrompt(item, assetProfile, formatInfo);
-    }
-    return buildUniversalVectorPrompt(item, assetProfile, formatInfo);
+    // 3. Dispatch to Dynamic Universal Prompt Builder
+    return buildDynamicV170Prompt(item, assetProfile, formatInfo, rawAsset);
   };
 
   v170PromptBuilder.__v170UniversalStandard = true;
@@ -5036,7 +4846,15 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
     let v = value;
     try { if (typeof v === 'string' && v.startsWith('"')) v = JSON.parse(v); } catch(_) {}
     if (typeof v === 'string') {
-      // Strip Brand & IP Safety blocks cleanly while preserving final directive
+      // If it is a V1.7.0 prompt, preserve the full prompt intact without stripping IP safety sections
+      if (v.includes('Source meaning:') || v.includes('Asset profile:')) {
+        try {
+          await navigator.clipboard.writeText(v);
+          alert(isID() ? 'Prompt berhasil disalin ke clipboard.' : 'Prompt copied to clipboard.');
+          return;
+        } catch (_) {}
+      }
+      // Strip Brand & IP Safety blocks cleanly for older legacy prompts
       v = v.replace(/(?:^|\n)\s*###\s*(?:10|11)\.\s*COMMERCIAL\s+IP\s+AND\s+BRAND\s+SAFETY[\s\S]*?(?=\n\s*###\s*(?:11|12|13|14|15|FINAL)|\n\s*\*\*FINAL\s+DIRECTIVE|\n\s*FINAL\s+DIRECTIVE|$)/gi, '');
       v = v.replace(/(?:^|\n)\s*(?:Commercial\s+Stock\s+IP\s+Safety|Commercial\s+stock\s+IP\s+safety|Brand\s*&\s*IP\s+Safety)\s*:\s*[\s\S]*?(?=\n\s*(?:###|Clean\s+Output|Target\s+Format|[A-Z][A-Za-z &\/.-]{2,60}:)\s*:|$)/gi, '');
       v = v.replace(/\n[ \t]+\n/g, '\n\n').replace(/\n{3,}/g, '\n\n').trim();

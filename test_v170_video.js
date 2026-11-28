@@ -66,7 +66,7 @@ async function testV170() {
   })`);
   console.log('Version Check:', versionCheck);
 
-  console.log('\n--- Testing V1.7.0 Universal Master Video Footage Prompt ---');
+  console.log('\n--- Testing V1.7.0 Universal Dynamic Video Footage Prompt ---');
   const videoPromptTest = await evalJs(`(() => {
     const buildPrompt = window.v161BuildIdeaStockPrompt;
     const sample = {
@@ -79,11 +79,15 @@ async function testV170() {
     const vectorPrompt = buildPrompt(sample, 'Vector Illustration');
     
     return {
-      hasMasterHeader: videoPrompt.includes('UNIVERSAL MASTER PROMPT — PREMIUM COMMERCIAL STOCK FOOTAGE'),
-      hasSemanticPreservation: videoPrompt.includes('STRICT SEMANTIC PRESERVATION ENGINE'),
-      hasCinematography: videoPrompt.includes('CINEMATOGRAPHY AND CAMERA CONTROL'),
-      hasTechnicalSpecs: videoPrompt.includes('TECHNICAL VIDEO SPECIFICATIONS'),
-      hasPreserveRule: videoPrompt.includes('PRESERVE THE SOURCE. ENHANCE THE EXECUTION. NEVER CHANGE THE CONCEPT.'),
+      hasMasterHeader: videoPrompt.includes('Commercial Stock Footage Create a premium commercial stock visual concept'),
+      hasSourceMeaning: videoPrompt.includes('Source meaning: Preserve the exact semantic meaning of the source concept'),
+      hasCapture: videoPrompt.includes('Capture and production: Professional commercial stock-footage production'),
+      hasVisualQuality: videoPrompt.includes('Visual quality: Premium commercial stock footage'),
+      hasCommercialContext: videoPrompt.includes('Commercial context and intended use:'),
+      hasIpSafety: videoPrompt.includes('Commercial IP and brand-safety requirements:'),
+      hasMotion: videoPrompt.includes('Motion: Natural, physically believable subject, camera, and environmental motion'),
+      hasTargetFormat: videoPrompt.includes('Target format: High-resolution MP4 commercial stock footage'),
+      hasStockIpSafety: videoPrompt.includes('Commercial stock IP safety: Keep the visual completely original'),
       videoPromptLength: videoPrompt.length,
       isDistinctFromPhoto: videoPrompt !== photoPrompt,
       isDistinctFromVector: videoPrompt !== vectorPrompt,
@@ -92,8 +96,8 @@ async function testV170() {
   })()`);
   console.log('Video Prompt Results:', videoPromptTest);
 
-  console.log('\n--- Testing Copy Sanitization for V1.7.0 Video Prompt ---');
-  const copySanitization = await evalJs(`(() => {
+  console.log('\n--- Testing Copy Full Integrity for V1.7.0 Prompt ---');
+  const copyIntegrity = await evalJs(`(async () => {
     const sample = {
       niche: 'sustainable solar panel drone inspection',
       description: 'Aerial tracking of solar farm maintenance in bright sunlight'
@@ -102,19 +106,21 @@ async function testV170() {
     
     // Simulate copyText
     let copiedOutput = '';
-    const origClipboard = navigator.clipboard;
-    navigator.clipboard = {
-      writeText: async (t) => { copiedOutput = t; }
-    };
-    window.copyText(rawVideoPrompt);
+    window.alert = () => {};
+    const origWrite = navigator.clipboard.writeText;
+    navigator.clipboard.writeText = async (t) => { copiedOutput = t; };
+    await window.copyText(rawVideoPrompt);
+    navigator.clipboard.writeText = origWrite;
     
     return {
-      rawHasIpSection: rawVideoPrompt.includes('### 11. COMMERCIAL IP AND BRAND SAFETY'),
-      copiedHasIpSection: copiedOutput.includes('### 11. COMMERCIAL IP AND BRAND SAFETY'),
-      copiedHasExecution: copiedOutput.includes('FINAL EXECUTION DIRECTIVE')
+      rawHasIpSection: rawVideoPrompt.includes('Commercial IP and brand-safety requirements:'),
+      copiedHasIpSection: copiedOutput.includes('Commercial IP and brand-safety requirements:'),
+      copiedHasStockIp: copiedOutput.includes('Commercial stock IP safety:'),
+      copiedLength: copiedOutput.length,
+      exactMatch: copiedOutput === rawVideoPrompt
     };
   })()`);
-  console.log('Copy Sanitization Results:', copySanitization);
+  console.log('Copy Integrity Results:', copyIntegrity);
 
   ws.close();
   chrome.kill('SIGKILL');

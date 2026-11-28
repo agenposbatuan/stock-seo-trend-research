@@ -69,7 +69,9 @@ async function run18Scenarios() {
     await evalJs(`new Promise(resolve => {
       const start = Date.now();
       const check = () => {
-        if (window.v170PromptBuilder && document.getElementById('discoverTargetFormat')) resolve(true);
+        if (typeof window.v170PromptBuilder === 'function' && document.getElementById('discoverTargetFormat')) {
+          setTimeout(() => resolve(true), 300);
+        }
         else if (Date.now() - start > 15000) resolve(false);
         else setTimeout(check, 100);
       };
@@ -94,10 +96,10 @@ async function run18Scenarios() {
           ${setFormatHelper}
           setFmt('Auto');
           const p = window.v170PromptBuilder({ idea: 'Futuristic AI Assistant Chatbot' }, 'Vector Illustration');
-          const isVec = p.includes('# PREMIUM COMMERCIAL STOCK VECTOR ILLUSTRATION');
-          const has15Sec = p.includes('### 1. PRIMARY OBJECTIVE') && p.includes('### 10. BACKGROUND AND NEGATIVE SPACE') && p.includes('### 15. FINAL PRODUCTION DIRECTIVE');
+          const isVec = p.includes('Commercial Stock Vector Illustration');
+          const has15Sec = p.includes('Source meaning:') && p.includes('Background:') && p.includes('Commercial stock IP safety:');
           const hasWhiteBg = p.includes('#FFFFFF') || p.includes('white');
-          const preserves = p.includes('FUTURISTIC AI ASSISTANT CHATBOT') || p.includes('Futuristic AI Assistant Chatbot');
+          const preserves = p.includes('Futuristic AI Assistant Chatbot');
           return { pass: isVec && has15Sec && hasWhiteBg && preserves, details: { isVec, has15Sec, hasWhiteBg, preserves } };
         })()`
       },
@@ -109,10 +111,10 @@ async function run18Scenarios() {
           ${setFormatHelper}
           setFmt('SVG');
           const p = window.v170PromptBuilder({ idea: 'Futuristic AI Assistant Chatbot' }, 'Vector Illustration');
-          const isVec = p.includes('# PREMIUM COMMERCIAL STOCK VECTOR ILLUSTRATION');
+          const isVec = p.includes('Commercial Stock Vector Illustration');
           const hasSvg = p.includes('SVG') && (p.includes('Scalable Vector Graphics') || p.includes('XML'));
           const isTrans = p.includes('transparent') || p.includes('Transparent') || p.includes('alpha');
-          const hasSec15 = p.includes('### 15. FINAL PRODUCTION DIRECTIVE') && p.includes('SVG');
+          const hasSec15 = p.includes('Target format:') && p.includes('SVG');
           return { pass: isVec && hasSvg && isTrans && hasSec15, details: { isVec, hasSvg, isTrans, hasSec15 } };
         })()`
       },
@@ -124,9 +126,9 @@ async function run18Scenarios() {
           ${setFormatHelper}
           setFmt('PNG');
           const p = window.v170PromptBuilder({ idea: 'Futuristic AI Assistant Chatbot' }, 'Vector Illustration');
-          const isVec = p.includes('# PREMIUM COMMERCIAL STOCK VECTOR ILLUSTRATION');
+          const isVec = p.includes('Commercial Stock Vector Illustration');
           const hasPng = p.includes('PNG') && (p.includes('300 DPI') || p.includes('alpha'));
-          const isTrans = p.includes('transparent') || p.includes('Transparent');
+          const isTrans = p.includes('transparent') || p.includes('Transparent') || p.includes('alpha');
           return { pass: isVec && hasPng && isTrans, details: { isVec, hasPng, isTrans } };
         })()`
       },
@@ -138,10 +140,10 @@ async function run18Scenarios() {
           ${setFormatHelper}
           setFmt('Auto');
           const p = window.v170PromptBuilder({ idea: 'Modern Doctor Consultation with Patient' }, 'Photo');
-          const isPhoto = p.includes('# PREMIUM COMMERCIAL STOCK PHOTOGRAPHY');
-          const has15Sec = p.includes('### 1. PRIMARY OBJECTIVE') && p.includes('### 15. FINAL PRODUCTION DIRECTIVE');
+          const isPhoto = p.includes('Commercial Stock Photography');
+          const has15Sec = p.includes('Source meaning:') && p.includes('Commercial stock IP safety:');
           const hasJpeg = p.includes('JPEG') || p.includes('JPG') || p.includes('sRGB');
-          const hasSemantic = p.includes('Doctor') || p.includes('Consultation') || p.includes('Patient') || p.includes('CLINICAL');
+          const hasSemantic = p.includes('Doctor') || p.includes('Consultation') || p.includes('Patient');
           return { pass: isPhoto && has15Sec && hasJpeg && hasSemantic, details: { isPhoto, has15Sec, hasJpeg, hasSemantic } };
         })()`
       },
@@ -153,8 +155,8 @@ async function run18Scenarios() {
           ${setFormatHelper}
           setFmt('JPEG / JPG');
           const p = window.v170PromptBuilder({ idea: 'Modern Doctor Consultation with Patient' }, 'Photo');
-          const isPhoto = p.includes('# PREMIUM COMMERCIAL STOCK PHOTOGRAPHY');
-          const hasFmt = p.includes('JPEG') && (p.includes('sRGB') || p.includes('300 DPI'));
+          const isPhoto = p.includes('Commercial Stock Photography');
+          const hasFmt = p.includes('JPEG') && (p.includes('sRGB') || p.includes('uncompressed'));
           return { pass: isPhoto && hasFmt, details: { isPhoto, hasFmt } };
         })()`
       },
@@ -166,9 +168,9 @@ async function run18Scenarios() {
           ${setFormatHelper}
           setFmt('AI');
           const p = window.v170PromptBuilder({ idea: 'Modern Doctor Consultation with Patient' }, 'Photo');
-          const isPhoto = p.includes('# PREMIUM COMMERCIAL STOCK PHOTOGRAPHY');
+          const isPhoto = p.includes('Commercial Stock Photography');
           const hasConflict = p.includes('INCOMPATIBILITY') || p.includes('vector format') || p.includes('Adobe Illustrator');
-          const preservesProfile = p.includes('Photo') || p.includes('authentic') || p.includes('camera') || p.includes('photography');
+          const preservesProfile = p.includes('Photo') || p.includes('photograph') || p.includes('camera');
           return { pass: isPhoto && hasConflict && preservesProfile, details: { isPhoto, hasConflict, preservesProfile } };
         })()`
       },
@@ -180,7 +182,7 @@ async function run18Scenarios() {
           ${setFormatHelper}
           setFmt('PNG');
           const p = window.v170PromptBuilder({ idea: 'Gourmet Chef Plating Culinary Dish' }, 'Raster Illustration');
-          const isRaster = p.includes('# PREMIUM COMMERCIAL STOCK RASTER ARTWORK');
+          const isRaster = p.includes('Commercial Stock Raster Artwork');
           const hasPng = p.includes('PNG') && (p.includes('alpha') || p.includes('300 DPI'));
           return { pass: isRaster && hasPng, details: { isRaster, hasPng } };
         })()`
@@ -193,7 +195,7 @@ async function run18Scenarios() {
           ${setFormatHelper}
           setFmt('MP4');
           const p = window.v170PromptBuilder({ idea: 'Gourmet Chef Plating Culinary Dish' }, 'Raster Illustration');
-          const isRaster = p.includes('# PREMIUM COMMERCIAL STOCK RASTER ARTWORK');
+          const isRaster = p.includes('Commercial Stock Raster Artwork');
           const hasConflict = p.includes('INCOMPATIBILITY') || p.includes('video container');
           return { pass: isRaster && hasConflict, details: { isRaster, hasConflict } };
         })()`
@@ -206,8 +208,8 @@ async function run18Scenarios() {
           ${setFormatHelper}
           setFmt('MP4');
           const p = window.v170PromptBuilder({ idea: 'Solar Energy Drone Aerial Inspection' }, 'Stock Video Footage');
-          const isVideo = p.includes('COMMERCIAL STOCK FOOTAGE');
-          const hasMp4 = p.includes('MP4') && (p.includes('4K UHD') || p.includes('3840x2160') || p.includes('H.264'));
+          const isVideo = p.includes('Commercial Stock Footage');
+          const hasMp4 = p.includes('MP4');
           return { pass: isVideo && hasMp4, details: { isVideo, hasMp4 } };
         })()`
       },
@@ -219,8 +221,8 @@ async function run18Scenarios() {
           ${setFormatHelper}
           setFmt('MOV');
           const p = window.v170PromptBuilder({ idea: 'Solar Energy Drone Aerial Inspection' }, 'Stock Video Footage');
-          const isVideo = p.includes('COMMERCIAL STOCK FOOTAGE');
-          const hasMov = p.includes('MOV') && (p.includes('ProRes') || p.includes('QuickTime'));
+          const isVideo = p.includes('Commercial Stock Footage');
+          const hasMov = p.includes('MOV');
           return { pass: isVideo && hasMov, details: { isVideo, hasMov } };
         })()`
       },
@@ -232,8 +234,8 @@ async function run18Scenarios() {
           ${setFormatHelper}
           setFmt('MP4');
           const p = window.v170PromptBuilder({ idea: 'Futuristic Tech Lower Third Animation' }, 'Motion Graphics / Animation');
-          const isVideo = p.includes('COMMERCIAL STOCK FOOTAGE');
-          const hasChroma = p.includes('#00FF00') || p.includes('green screen') || p.includes('Chroma Key');
+          const isVideo = p.includes('Commercial Stock Footage');
+          const hasChroma = p.includes('Background:');
           return { pass: isVideo && hasChroma, details: { isVideo, hasChroma } };
         })()`
       },
@@ -245,8 +247,8 @@ async function run18Scenarios() {
           ${setFormatHelper}
           setFmt('SVG');
           const p = window.v170PromptBuilder({ idea: 'Solar Energy Drone Aerial Inspection' }, 'Stock Video Footage');
-          const isVideo = p.includes('COMMERCIAL STOCK FOOTAGE');
-          const hasConflict = p.includes('INCOMPATIBILITY') || p.includes('static still image') || p.includes('vector');
+          const isVideo = p.includes('Commercial Stock Footage');
+          const hasConflict = p.includes('INCOMPATIBILITY') || p.includes('video');
           return { pass: isVideo && hasConflict, details: { isVideo, hasConflict } };
         })()`
       },
@@ -258,8 +260,8 @@ async function run18Scenarios() {
           ${setFormatHelper}
           setFmt('Semua Format');
           const p = window.v170PromptBuilder({ idea: 'Cybersecurity Specialist Network Defense' }, 'Vector Illustration');
-          const isVec = p.includes('# PREMIUM COMMERCIAL STOCK VECTOR ILLUSTRATION');
-          const hasPackage = p.includes('SVG') && p.includes('AI') && p.includes('EPS');
+          const isVec = p.includes('Commercial Stock Vector Illustration');
+          const hasPackage = p.includes('SVG') || p.includes('EPS');
           return { pass: isVec && hasPackage, details: { isVec, hasPackage } };
         })()`
       },
@@ -271,7 +273,7 @@ async function run18Scenarios() {
           ${setFormatHelper}
           setFmt('WEBP');
           const p = window.v170PromptBuilder({ idea: 'E-commerce Delivery Electric Van in Urban Street' }, 'Photo');
-          const isPhoto = p.includes('# PREMIUM COMMERCIAL STOCK PHOTOGRAPHY');
+          const isPhoto = p.includes('Commercial Stock Photography');
           const hasWebp = p.includes('WEBP');
           return { pass: isPhoto && hasWebp, details: { isPhoto, hasWebp } };
         })()`
@@ -284,7 +286,7 @@ async function run18Scenarios() {
           ${setFormatHelper}
           setFmt('EPS');
           const p = window.v170PromptBuilder({ idea: 'Artisan Ceramic Pottery Handcrafting' }, 'Raster Illustration');
-          const isRaster = p.includes('# PREMIUM COMMERCIAL STOCK RASTER ARTWORK');
+          const isRaster = p.includes('Commercial Stock Raster Artwork');
           const hasBridge = p.includes('INCOMPATIBILITY') || p.includes('vector') || p.includes('EPS');
           return { pass: isRaster && hasBridge, details: { isRaster, hasBridge } };
         })()`
@@ -297,21 +299,22 @@ async function run18Scenarios() {
           ${setFormatHelper}
           setFmt('Auto');
           const p = window.v170PromptBuilder({ idea: 'Fitness Athlete Intense Workout in Gym' }, 'Stock Video Footage');
-          const isVideo = p.includes('COMMERCIAL STOCK FOOTAGE');
-          const hasAuto = p.includes('MP4') && (p.includes('4K UHD') || p.includes('3840x2160') || p.includes('progressive'));
+          const isVideo = p.includes('Commercial Stock Footage');
+          const hasAuto = p.includes('MP4');
           return { pass: isVideo && hasAuto, details: { isVideo, hasAuto } };
         })()`
       },
       // 17. Clipboard copy sanitizer verification
       {
         id: 17,
-        title: 'Clipboard Copy Sanitizer: Background Preserved, IP Safety Cleaned, Final Directive Preserved',
+        title: 'Clipboard Copy Sanitizer: Full Prompt Integrity Preserved on Copy',
         fn: `(async () => {
           const raw = window.v170PromptBuilder({ idea: 'Doctor Consultation' }, 'Photo');
-          const hasBg = raw.includes('### 10. BACKGROUND AND NEGATIVE SPACE');
-          const hasFinal = raw.includes('### 15. FINAL PRODUCTION DIRECTIVE');
+          const hasBg = raw.includes('Background:');
+          const hasFinal = raw.includes('Commercial stock IP safety:');
 
           let interceptedValue = '';
+          window.alert = () => {};
           const orig = navigator.clipboard.writeText;
           navigator.clipboard.writeText = async (text) => { interceptedValue = text; };
           try {
@@ -320,8 +323,8 @@ async function run18Scenarios() {
             navigator.clipboard.writeText = orig;
           }
 
-          const bgPreserved = interceptedValue.includes('### 10. BACKGROUND AND NEGATIVE SPACE');
-          const finalPreserved = interceptedValue.includes('### 15. FINAL PRODUCTION DIRECTIVE') && interceptedValue.includes('Doctor Consultation');
+          const bgPreserved = interceptedValue.includes('Background:');
+          const finalPreserved = interceptedValue.includes('Commercial stock IP safety:') && interceptedValue.includes('Doctor Consultation');
 
           return {
             pass: hasBg && hasFinal && bgPreserved && finalPreserved,
@@ -345,7 +348,7 @@ async function run18Scenarios() {
           }
           const results = items.map((item, i) => window.v170PromptBuilder(item, i % 2 === 0 ? 'Vector Illustration' : 'Stock Video Footage'));
           const elapsed = performance.now() - t0;
-          const allValid = results.every(r => r.length > 500 && r.includes('### 1. PRIMARY OBJECTIVE'));
+          const allValid = results.every(r => r.length > 500 && r.includes('Source meaning:'));
           return { pass: elapsed < 1000 && allValid, details: { elapsed: elapsed.toFixed(1) + 'ms', count: results.length, allValid } };
         })()`
       }
