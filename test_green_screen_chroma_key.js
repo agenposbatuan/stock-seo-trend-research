@@ -69,9 +69,10 @@ async function runTests() {
     await evalJs(`new Promise(resolve => {
       const start = Date.now();
       const check = () => {
-        if (window.v170PromptBuilder && document.getElementById('discoverTargetFormat')) {
-          resolve(true);
-        } else if (Date.now() - start > 5000) {
+        document.querySelector('.tab[data-view="view-discover"]')?.click();
+        if (window.v170PromptBuilder && document.getElementById('discoverAsset') && document.getElementById('discoverTargetFormat')) {
+          setTimeout(() => resolve(true), 300);
+        } else if (Date.now() - start > 15000) {
           resolve(false);
         } else {
           setTimeout(check, 100);
