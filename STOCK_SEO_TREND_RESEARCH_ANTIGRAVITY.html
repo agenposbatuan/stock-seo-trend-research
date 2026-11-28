@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>STOCK SEO TREND RESEARCH V1.6.0</title>
+<title>STOCK SEO TREND RESEARCH V1.7.0</title>
 <style>
 :root{--bg:#07111f;--panel:#0d1b2c;--panel2:#10243a;--line:#203a56;--text:#eaf2fb;--muted:#8ea6bf;--accent:#35c2ff;--accent2:#7c5cff;--good:#2dd4a8;--warn:#f7c948;--bad:#ff6b6b;--chip:#142a42;--shadow:0 18px 55px rgba(0,0,0,.28)}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#102842 0,#07111f 36%,#050b14 100%);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}.app{max-width:1500px;margin:auto;padding:22px}.top{display:flex;gap:18px;align-items:center;justify-content:space-between;margin-bottom:18px}.brand{display:flex;gap:14px;align-items:center}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:900;color:white;box-shadow:0 10px 30px rgba(53,194,255,.22)}.title h1{font-size:22px;margin:0;letter-spacing:.3px}.title p{margin:3px 0 0;color:var(--muted);font-size:13px}.status{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.pill{padding:7px 10px;border:1px solid var(--line);background:rgba(13,27,44,.72);border-radius:999px;font-size:12px;color:var(--muted)}.pill strong{color:var(--text)}
@@ -18,7 +18,7 @@
 <body>
 <div class="app">
   <div class="top">
-    <div class="brand"><div class="logo">SEO</div><div class="title"><h1>STOCK SEO TREND RESEARCH V1.6.0</h1><p id="brandTagline">Sinyal tren • celah kompetisi • peluang stock • metadata • prompt</p></div></div>
+    <div class="brand"><div class="logo">SEO</div><div class="title"><h1>STOCK SEO TREND RESEARCH V1.7.0</h1><p id="brandTagline">Sinyal tren • celah kompetisi • peluang stock • metadata • prompt</p></div></div>
     <div class="status"><span class="pill"><span data-i18n="mode">Mode</span>: <strong id="modeLabel">Adobe Stock Vector / SVG</strong></span><span class="pill"><span data-i18n="engine">Engine</span>: <strong id="engineLabel">Gemini 3.5 Flash-Lite</strong></span><div class="languageBox"><label for="appLanguage" data-i18n="language">Bahasa</label><select class="select" id="appLanguage"><option value="id">🇮🇩 Bahasa Indonesia</option><option value="en">🇬🇧 English</option></select></div></div>
   </div>
 
@@ -59,7 +59,7 @@
             <div class="sectionTitle"><div><h3 style="margin:0" data-i18n="discoverTitle">🔥 Penemuan Niche Trending</h3><div class="tagline" data-i18n="discoverTagline">Menjawab: “Stock apa yang sebaiknya saya buat sekarang?”</div></div><span class="badge est" id="discoverSignalBadge">ESTIMATED</span></div>
             <div class="notice" id="discoverNotice" style="margin-top:14px"><b>REAL SIGNAL:</b> impor CSV dari Google Trends → Trending Now. V1.5 memakai Smart Trend-to-Stock Fallback: tren spesifik/berita dapat diabstraksikan menjadi konsep stock generik yang aman. Tanpa CSV, hasil tetap diberi label AI/ESTIMATED.</div>
             <div class="filterGrid" style="margin-top:14px">
-              <div><label class="label" data-i18n="market">Pasar</label><select class="select" id="discoverMarket"><option value="global" data-i18n="optGlobal">Global</option><option value="ID" selected>Indonesia</option><option value="US" data-i18n="optUS">Amerika Serikat</option><option value="EU" data-i18n="optEurope">Eropa</option><option value="ASIA">Asia</option></select></div>
+              <div><label class="label" data-i18n="market">Pasar</label><select class="select" id="discoverMarket"><option value="global" data-i18n="optGlobal" selected>Global</option><option value="ID">Indonesia</option><option value="US" data-i18n="optUS">Amerika Serikat</option><option value="EU" data-i18n="optEurope">Eropa</option><option value="ASIA">Asia</option></select></div>
               <div><label class="label" data-i18n="assetType">Jenis Aset</label><select class="select" id="discoverAsset"><option value="Vector" data-i18n="optVector">Vector</option><option value="SVG Vector" data-i18n="optSvgVector">SVG Vector</option><option value="Illustration" data-i18n="optIllustration">Ilustrasi</option><option value="Photo" data-i18n="optPhoto">Foto</option><option value="PNG" data-i18n="optPng">PNG</option><option value="Vector Set / Collection" data-i18n="optVectorSet">Vector Set / Collection</option><option value="Icon / Icon Set" data-i18n="optIconSet">Icon / Icon Set</option><option value="Sticker / Clipart" data-i18n="optStickerClipart">Sticker / Clipart</option><option value="Infographic / UI Elements" data-i18n="optInfographicUI">Infographic / UI Elements</option><option value="Pattern / Background" data-i18n="optPatternBackground">Pattern / Background</option><option value="3D Render / Isolated 3D" data-i18n="optRender3D">3D Render / Isolated 3D</option><option value="All" data-i18n="optAll">Semua</option></select></div>
               <div><label class="label" data-i18n="competition">Kompetisi</label><select class="select" id="discoverCompetition"><option value="All" data-i18n="optAll">Semua</option><option value="Low" data-i18n="optLow">Rendah</option><option value="Medium" data-i18n="optMedium">Sedang</option><option value="High" data-i18n="optHigh">Tinggi</option></select></div>
               <div><label class="label" data-i18n="trendType">Jenis Tren</label><select class="select" id="discoverTrendType"><option value="Trending Now" data-i18n="optTrendingNow">Sedang Trending</option><option value="Rising" data-i18n="optRising">Naik</option><option value="Breakout">Breakout</option><option value="Seasonal" data-i18n="optSeasonal">Musiman</option><option value="Evergreen">Evergreen</option><option value="Upcoming" data-i18n="optUpcoming">Akan Datang</option></select></div>
@@ -160,20 +160,46 @@
           <div class="card section">
             <h3 style="margin-top:0">Gemini API</h3>
             <div class="two">
-              <div><label class="label" data-i18n="apiKeyLabel">Gemini API Key</label><input class="input" id="apiKey" type="password" placeholder="Tempel API key di sini" data-i18n-placeholder="apiPlaceholder" /><div class="mini danger" id="apiWarning">Untuk aplikasi publik/hosting, jangan simpan API key di frontend. V1.5 ini ditujukan untuk penggunaan lokal/pribadi.</div></div>
-              <div><label class="label" data-i18n="modelLabel">Model</label><select class="select" id="model"><option value="gemini-3.5-flash-lite" selected>gemini-3.5-flash-lite</option><option value="gemini-3.5-flash">gemini-3.5-flash</option><option value="gemini-3.8-flash">gemini-3.8-flash</option></select><div class="mini" id="modelHelp">Default dipilih untuk biaya/kecepatan. Anda bisa ganti model.</div></div>
+              <div>
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;gap:8px">
+                  <label class="label" style="margin:0" data-i18n="apiKeyLabel">Gemini API Key</label>
+                  <span id="apiKeyStorageBadge" class="badge est">BELUM TERSIMPAN</span>
+                </div>
+                <div style="position:relative;display:flex;align-items:center">
+                  <input class="input" id="apiKey" type="password" placeholder="Tempel API key di sini" data-i18n-placeholder="apiPlaceholder" style="padding-right:48px" autocomplete="off" />
+                  <button type="button" id="toggleApiKeyVisibility" class="sbtn" style="position:absolute;right:6px;padding:5px 8px;font-size:13px;background:#142b44;border:1px solid #2a4966;border-radius:6px;cursor:pointer;color:#d8e6f4" title="Tampilkan / Sembunyikan API Key" aria-label="Toggle API Key Visibility">👁️</button>
+                </div>
+                <div class="mini" id="apiStorageStatus" style="margin-top:6px;color:#9fb6cc">Status penyimpanan: Belum ada API Key tersimpan.</div>
+                <div class="mini danger" id="apiWarning" style="margin-top:7px">Peringatan: Penyimpanan Local Storage browser tidak terenkripsi dan dapat diakses oleh skrip pada origin ini. Untuk aplikasi yang dipublikasikan atau multi-user, prioritaskan backend proxy yang aman dengan penyimpanan rahasia di server.</div>
+              </div>
+              <div>
+                <label class="label" data-i18n="modelLabel">Model</label>
+                <select class="select" id="model">
+                  <option value="gemini-3.5-flash-lite" selected>gemini-3.5-flash-lite</option>
+                  <option value="gemini-3.5-flash">gemini-3.5-flash</option>
+                  <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+                </select>
+                <div class="mini" id="modelHelp">Default dipilih untuk biaya/kecepatan. Anda bisa ganti model.</div>
+              </div>
             </div>
-            <div class="toolbar"><button class="btn good" id="saveSettings" data-i18n="saveSession">Simpan untuk sesi ini</button><button class="btn secondary" id="testApi" data-i18n="testApi">Uji API</button><div class="loader" id="settingsLoader"><span class="dot"></span> <span data-i18n="testing">Menguji...</span></div></div>
+            <div class="toolbar" style="margin-top:14px">
+              <button class="btn good" id="saveSettings" data-i18n="saveSession">Simpan untuk sesi ini</button>
+              <button class="btn secondary" id="editApiKeyBtn" type="button">Ubah API Key</button>
+              <button class="btn secondary" id="deleteApiKeyBtn" type="button" style="border-color:#6d3940;color:#ff9e9e">Hapus API Key</button>
+              <button class="btn secondary" id="testApi" data-i18n="testApi">Uji Koneksi API</button>
+              <div class="loader" id="settingsLoader"><span class="dot"></span> <span data-i18n="testing">Menguji...</span></div>
+            </div>
             <div class="notice" id="apiStatus" style="margin-top:14px" data-i18n="apiUntested">API key belum diuji.</div>
           </div>
         </section>
       </div>
     </main>
   </div>
-  <div class="footer" id="footerText">STOCK SEO TREND RESEARCH V1.6.0 • Developed by eNDe Studio • skor adalah alat bantu keputusan, bukan prediksi penjualan</div>
+  <div class="footer" id="footerText">STOCK SEO TREND RESEARCH V1.7.0 • Developed by eNDe Studio • skor adalah alat bantu keputusan, bukan prediksi penjualan</div>
 </div>
 <script>
-const state={trend:null,trendingRows:[],trendingFileName:'',discover:[],selected:new Set(),saved:[],series:[],apiKey:'',model:'gemini-3.5-flash-lite',diagnostics:{input:0,eligible:0,excluded:0,created:0,passed:0,fallback:false},lang:(()=>{try{return localStorage.getItem('stockSeoLanguageV15')||localStorage.getItem('stockSeoLanguageV14')||localStorage.getItem('stockSeoLanguageV13')||localStorage.getItem('stockSeoLanguageV12')||'id'}catch{return 'id'}})()};
+const state={trend:null,trendingRows:[],trendingFileName:'',discover:[],selected:new Set(),saved:[],series:[],apiKey:(()=>{try{return localStorage.getItem('stockSeoGeminiApiKey')||''}catch{return ''}})(),model:'gemini-3.5-flash-lite',diagnostics:{input:0,eligible:0,excluded:0,created:0,passed:0,fallback:false},lang:(()=>{try{return localStorage.getItem('stockSeoLanguageV15')||localStorage.getItem('stockSeoLanguageV14')||localStorage.getItem('stockSeoLanguageV13')||localStorage.getItem('stockSeoLanguageV12')||'id'}catch{return 'id'}})()};
+window.state=state;
 const $=id=>document.getElementById(id);
 const I18N={
 id:{
@@ -224,21 +250,33 @@ function applyLanguage(){
  staticHtml('adobeCountHelp','Isi jumlah hasil pencarian untuk membuat Celah Kompetisi lebih berbasis data.','Enter the result count to make Competition Gap more data-based.');
  staticHtml('trendsNotice','<b>Kenapa CSV?</b> Google Trends API resmi masih terbatas. V1.5.3 membaca CSV hasil ekspor Google Trends tanpa scraping. Data yang berhasil dibaca diberi label REAL SIGNAL.<br><br><b>Untuk Temukan Niche Trending:</b> gunakan file ekspor dari Google Trends <i>Trending Now</i>. Untuk Analisis Niche, gunakan CSV Interest over time.','<b>Why CSV?</b> Official Google Trends API access is still limited. V1.5 reads exported Google Trends CSV files without scraping. Parsed data is labeled REAL SIGNAL.<br><br><b>For Discover Trending Niches:</b> use a Google Trends <i>Trending Now</i> export. For Analyze Niche, use an Interest over time CSV.');
  staticHtml('trendCsvHelp','Format umum: tanggal/periode pada kolom pertama, nilai interest pada kolom berikutnya.','Typical format: date/period in the first column and interest values in the next column.');
- staticHtml('apiWarning','Untuk aplikasi publik/hosting, jangan simpan API key di frontend. V1.5 ini ditujukan untuk penggunaan lokal/pribadi.','For public/hosted apps, do not store an API key in the frontend. V1.5 is intended for local/private use.');
+ staticHtml('apiWarning','Peringatan: Penyimpanan Local Storage browser tidak terenkripsi dan dapat diakses oleh skrip pada origin ini. Untuk aplikasi yang dipublikasikan atau multi-user, prioritaskan backend proxy yang aman dengan penyimpanan rahasia di server.','Warning: Browser Local Storage is unencrypted and accessible to scripts on this origin. For public or multi-user applications, prioritize a secure backend proxy with server-side secret storage.');
  staticHtml('modelHelp','Default dipilih untuk biaya/kecepatan. Anda bisa ganti model.','The default is chosen for cost/speed. You can change the model.');
- staticHtml('footerText','STOCK SEO TREND RESEARCH V1.6.0 • Developed by eNDe Studio • skor adalah alat bantu keputusan, bukan prediksi penjualan','STOCK SEO TREND RESEARCH V1.6.0 • Developed by eNDe Studio • scoring is decision support, not sales prediction');
+ staticHtml('footerText','STOCK SEO TREND RESEARCH V1.7.0 • Developed by eNDe Studio • skor adalah alat bantu keputusan, bukan prediksi penjualan','STOCK SEO TREND RESEARCH V1.7.0 • Developed by eNDe Studio • scoring is decision support, not sales prediction');
  staticHtml('seriesAssetHelp','Generator V1.5.3 membaca tema, jenis aset, target pasar, dan hasil analisis niche agar seri tetap relevan.','V1.5.2 generator reads topic, asset type, target market, and niche analysis so the series stays relevant.');
  renderSignalStatus();
  renderDiagnostics();
  if(!state.discover.length){const e=$('discoverEmpty');if(e)e.innerHTML=state.lang==='id'?'Impor CSV Trending Now lalu klik <b>Temukan Niche Trending</b>. Anda juga dapat menjalankan tanpa CSV, tetapi hasil akan diberi label AI/ESTIMATED.':'Import a Trending Now CSV, then click <b>Discover Trending Niches</b>. You can also run without CSV, but results will be labeled AI/ESTIMATED.'}
  if(state.discover.length)renderDiscovery(state.discover,state.lastDiscoverySummary||'');
  if(state.series.length){const topic=$('seriesTopic').value.trim();$('seriesOutput').innerHTML=`<div class="card resultCard"><h3>${state.lang==='id'?'Seri Stock':'Stock Series'}: ${esc(topic)}</h3></div>${renderIdeasTable(state.series,trendValueFor(topic)??65,55)}`}
- updateSvgModeHint();}
+ updateSvgModeHint();
+ try{if(typeof updateApiKeyUI==='function')updateApiKeyUI();}catch(_){}
+}
 function clamp(v,a=0,b=100){return Math.max(a,Math.min(b,v))}
 function esc(s=''){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
 function scoreClass(n){return n>=80?'good':n>=60?'mid':'low'}
 function setLoader(id,on){$(id).classList.toggle('show',on)}
-function currentKey(){return $('apiKey').value.trim()||state.apiKey}
+function currentKey(){
+  const el=$('apiKey');
+  const inputVal=(el?el.value:'').trim();
+  if(inputVal)return inputVal;
+  if(state.apiKey)return state.apiKey;
+  try{
+    const stored=localStorage.getItem('stockSeoGeminiApiKey')||'';
+    if(stored){state.apiKey=stored;return stored;}
+  }catch(_){}
+  return '';
+}
 function currentModel(){return $('model').value||state.model}
 function trendValueFor(keyword){if(!state.trend)return null;return state.trend.score}
 function compGap(count){if(count===null||count===''||isNaN(Number(count)))return null; let c=Math.max(0,Number(count)); if(c===0)return 100; return clamp(Math.round(100-(Math.log10(c+1)/6)*100));}
@@ -296,7 +334,7 @@ $('seriesAssetType')?.addEventListener('change',()=>{handleAssetTypeChange($('se
 $('adobeCount')?.addEventListener('input',()=>{refreshRankedIdeaViews();});
 
 // Gemini
-async function gemini(prompt,imagePart=null){const key=currentKey();if(!key)throw new Error(state.lang==='id'?'Masukkan Gemini API Key di menu API & Pengaturan.':'Enter a Gemini API Key in API & Settings.');const model=currentModel();const parts=[{text:prompt}];if(imagePart)parts.push(imagePart);const url=`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{role:'user',parts}],generationConfig:{temperature:.35,responseMimeType:'application/json'}})});const data=await r.json();if(!r.ok)throw new Error(data?.error?.message||('HTTP '+r.status));let text=data?.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('')||'';text=text.trim().replace(/^```json\s*/i,'').replace(/```$/,'').trim();try{return JSON.parse(text)}catch{throw new Error((state.lang==='id'?'Respons Gemini bukan JSON valid. ':'Gemini response is not valid JSON. ')+text.slice(0,160))}}
+async function gemini(prompt,imagePart=null){const key=currentKey();if(!key)throw new Error(state.lang==='id'?'Masukkan Gemini API Key di menu API & Pengaturan.':'Enter a Gemini API Key in API & Settings.');const model=currentModel();const parts=[{text:prompt}];if(imagePart)parts.push(imagePart);const url=`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{role:'user',parts}],generationConfig:{temperature:.35,responseMimeType:'application/json'}})});const data=await r.json();if(!r.ok){const rawMsg=data?.error?.message||('HTTP '+r.status);throw new Error(String(rawMsg).replace(/key=[^&\s]+/gi,'key=***'));}let text=data?.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('')||'';text=text.trim().replace(/^```json\s*/i,'').replace(/```$/,'').trim();try{return JSON.parse(text)}catch{throw new Error((state.lang==='id'?'Respons Gemini bukan JSON valid. ':'Gemini response is not valid JSON. ')+text.slice(0,160))}}
 function isSvgMode(){return selectedAsset('discover')==='SVG Vector'}
 // V1.5 Asset Profile Engine — PATCH ONLY extension from V1.4
 const ASSET_PROFILES={
@@ -449,9 +487,203 @@ $('imageFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)ret
 function fileAsBase64(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(file)})}
 $('imageAnalyzeBtn').onclick=async()=>{const f=$('imageFile').files[0];if(!f){alert(state.lang==='id'?'Pilih gambar terlebih dahulu.':'Select an image first.');return}setLoader('imageLoader',true);try{const b64=await fileAsBase64(f);const explanationLanguage=state.lang==='id'?'Bahasa Indonesia':'English';const prompt=`Analyze the supplied image strictly for Adobe Stock metadata. Describe only visible content. ${$('imageNotes').value}. Write category explanation and quality_notes in ${explanationLanguage}. Keep Adobe Stock title, keywords, and generation prompt in English. Return JSON object only: {"title":"natural English title max 70 chars","keywords":["15-35 highly relevant English keywords ordered by importance; first 10 strongest; no brands unless objectively required and legally appropriate; no artist names"],"category":"short stock category","commercial_score":0-100,"quality_notes":["short observations"],"prompt":"a faithful English stock-generation prompt describing the visible image, without adding objects"}.`;const d=await gemini(prompt,{inlineData:{mimeType:f.type,data:b64}});const kws=d.keywords||[];state.lastImage=d;$('imageOutput').innerHTML=`<div class="card resultCard"><h3>${esc(d.title||L('imageSeoResult'))}</h3><div class="three"><div><span class="badge ai">AI ANALYSIS</span><p><b>${L('commercial')}:</b> ${clamp(Number(d.commercial_score)||0)}/100</p></div><div><b>${L('category')}</b><p>${esc(d.category||'—')}</p></div><div><b>${L('keywordCount')}</b><p>${kws.length}</p></div></div><h4>${L('top10Keywords')}</h4><div class="kw top10">${kws.slice(0,10).map(k=>`<span>${esc(k)}</span>`).join('')}</div><h4>${L('remainingKeywords')}</h4><div class="kw">${kws.slice(10).map(k=>`<span>${esc(k)}</span>`).join('')}</div><h4>${L('qualityNotes')}</h4><div class="notice">${(d.quality_notes||[]).map(x=>'• '+esc(x)).join('<br>')||'—'}</div><h4>${L('generationPrompt')}</h4><textarea class="textarea" readonly>${esc(d.prompt||'')}</textarea><div class="toolbar"><button class="btn secondary" onclick='copyText(${JSON.stringify(JSON.stringify((d.title||'')))})'>${L('copyTitle')}</button><button class="btn secondary" onclick='copyText(${JSON.stringify(JSON.stringify(kws.join(", ")))})'>${L('copyKeywords')}</button><button class="btn secondary" onclick='copyText(${JSON.stringify(JSON.stringify((d.prompt||'')))})'>${L('copyPrompt')}</button></div></div>`}catch(e){$('imageOutput').innerHTML=`<div class="card empty">${esc(e.message)}</div>`}finally{setLoader('imageLoader',false)}};
 
-// Settings
-$('saveSettings').onclick=()=>{state.apiKey=$('apiKey').value.trim();state.model=$('model').value;$('engineLabel').textContent=$('model').selectedOptions[0].textContent;$('apiStatus').innerHTML=state.apiKey?'API key disimpan <b>hanya di memori sesi halaman ini</b>.':'API key dikosongkan.'};
-$('testApi').onclick=async()=>{setLoader('settingsLoader',true);try{const d=await gemini(`Return JSON only: {"ok":true,"message":"${state.lang==='id'?'Gemini API terhubung':'Gemini API connected'}"}.`);$('apiStatus').innerHTML='<span class="badge real">CONNECTED</span> '+esc(d.message||(state.lang==='id'?'Gemini API terhubung.':'Gemini API connected.'))}catch(e){$('apiStatus').innerHTML='<span class="badge" style="color:#ff9e9e;border:1px solid #6d3940">ERROR</span> '+esc(e.message)}finally{setLoader('settingsLoader',false)}};
+// Persistent Gemini API Key Storage & Settings Manager
+const API_KEY_STORAGE_KEY = 'stockSeoGeminiApiKey';
+
+function getStoredApiKey(){
+  try { return localStorage.getItem(API_KEY_STORAGE_KEY) || ''; } catch(_) { return ''; }
+}
+
+function setStoredApiKey(key){
+  try {
+    if(key) localStorage.setItem(API_KEY_STORAGE_KEY, key);
+    else localStorage.removeItem(API_KEY_STORAGE_KEY);
+    return true;
+  } catch(_) { return false; }
+}
+
+function updateApiKeyUI(customStatusMessage = null){
+  const key = currentKey();
+  const badge = $('apiKeyStorageBadge');
+  const storageStatus = $('apiStorageStatus');
+  const input = $('apiKey');
+  const isId = (state.lang || 'id') === 'id';
+
+  if(input && key && !input.value) {
+    input.value = key;
+  }
+
+  const stored = getStoredApiKey();
+  const isPersisted = !!stored && stored === key;
+
+  if(badge){
+    if(isPersisted){
+      badge.className = 'badge real';
+      badge.textContent = isId ? 'LOCAL STORAGE TERSIMPAN' : 'SAVED IN LOCAL STORAGE';
+    } else if(key){
+      badge.className = 'badge est';
+      badge.textContent = isId ? 'SESI SAJA' : 'SESSION ONLY';
+    } else {
+      badge.className = 'badge est';
+      badge.textContent = isId ? 'BELUM TERSIMPAN' : 'NOT SAVED';
+    }
+  }
+
+  if(storageStatus){
+    if(isPersisted){
+      storageStatus.innerHTML = isId
+        ? 'Status penyimpanan: <b>Tersimpan di Local Storage</b>. Otomatis dimuat setiap kali aplikasi dibuka.'
+        : 'Storage status: <b>Saved in Local Storage</b>. Automatically loaded on every app startup.';
+    } else if(key){
+      storageStatus.innerHTML = isId
+        ? 'Status penyimpanan: <b>Tersimpan di memori sesi saat ini</b> (belum disimpan ke Local Storage).'
+        : 'Storage status: <b>Saved in current session memory</b> (not yet saved to Local Storage).';
+    } else {
+      storageStatus.innerHTML = isId
+        ? 'Status penyimpanan: <b>Belum ada API Key tersimpan</b>.'
+        : 'Storage status: <b>No API Key saved</b>.';
+    }
+  }
+
+  if(customStatusMessage){
+    if($('apiStatus')) $('apiStatus').innerHTML = customStatusMessage;
+  } else if($('apiStatus')){
+    if(isPersisted){
+      $('apiStatus').innerHTML = isId
+        ? '<span class="badge real">READY</span> Gemini API Key aktif dan dimuat dari Local Storage. Klik <b>Uji Koneksi API</b> untuk memverifikasi kuota & koneksi.'
+        : '<span class="badge real">READY</span> Gemini API Key is active and loaded from Local Storage. Click <b>Test API</b> to verify quota & connection.';
+    } else if(key){
+      $('apiStatus').innerHTML = isId
+        ? '<span class="badge ai">SESSION KEY</span> Gemini API Key aktif untuk sesi ini. Klik <b>Simpan untuk sesi ini</b> untuk menyimpannya secara persisten ke Local Storage.'
+        : '<span class="badge ai">SESSION KEY</span> Gemini API Key is active for this session. Click <b>Save for this session</b> to store it persistently in Local Storage.';
+    } else {
+      $('apiStatus').innerHTML = isId
+        ? '<span class="badge est">LOCAL FALLBACK READY</span> Belum ada Gemini API Key. Aplikasi berjalan dalam mode fallback offline untuk Analisis Niche, Temukan Niche, dan Seri Stock. Masukkan Gemini API Key untuk analisis AI penuh.'
+        : '<span class="badge est">LOCAL FALLBACK READY</span> No Gemini API Key provided. Running in offline fallback mode for Analyze Niche, Discover Niches, and Stock Series. Enter a Gemini API Key for full AI output.';
+    }
+  }
+}
+
+// Show/Hide Toggle
+if($('toggleApiKeyVisibility')){
+  $('toggleApiKeyVisibility').onclick=()=>{
+    const input=$('apiKey');
+    if(!input) return;
+    const isPassword = input.type === 'password';
+    input.type = isPassword ? 'text' : 'password';
+    $('toggleApiKeyVisibility').textContent = isPassword ? '🙈' : '👁️';
+  };
+}
+
+// Save Settings / Save API Key
+$('saveSettings').onclick=()=>{
+  const rawKey = ($('apiKey')?.value || '').trim();
+  state.model = $('model')?.value || 'gemini-3.5-flash-lite';
+  if($('engineLabel') && $('model')) {
+    $('engineLabel').textContent = $('model').selectedOptions[0]?.textContent || state.model;
+  }
+  const isId = (state.lang || 'id') === 'id';
+
+  if(!rawKey){
+    updateApiKeyUI(
+      `<span class="badge" style="color:#ff9e9e;border:1px solid #6d3940">API KEY KOSONG</span> ${isId ? 'Masukkan Gemini API Key terlebih dahulu sebelum menyimpan.' : 'Please enter a Gemini API Key before saving.'}`
+    );
+    if(typeof toast === 'function') toast(isId ? '⚠️ Masukkan Gemini API Key terlebih dahulu' : '⚠️ Please enter a Gemini API Key', 'error', 2000);
+    return;
+  }
+
+  state.apiKey = rawKey;
+  setStoredApiKey(rawKey);
+
+  if($('apiKey')){
+    $('apiKey').type = 'password';
+    const tog = $('toggleApiKeyVisibility');
+    if(tog) tog.textContent = '👁️';
+  }
+
+  updateApiKeyUI(
+    `<span class="badge real">TERSIMPAN PERSISTEN</span> ${isId ? 'Gemini API Key berhasil disimpan secara persisten di Local Storage browser. Pada penggunaan berikutnya, API Key akan otomatis dimuat tanpa perlu input ulang.' : 'Gemini API Key successfully saved to browser Local Storage. It will be loaded automatically on next use without re-entering.'}`
+  );
+  if(typeof toast === 'function') toast(isId ? '✅ Gemini API Key berhasil disimpan persisten' : '✅ Gemini API Key saved persistently', 'success', 2200);
+};
+
+// Edit API Key
+if($('editApiKeyBtn')){
+  $('editApiKeyBtn').onclick=()=>{
+    const input = $('apiKey');
+    const isId = (state.lang || 'id') === 'id';
+    if(input){
+      input.type = 'text';
+      const tog = $('toggleApiKeyVisibility');
+      if(tog) tog.textContent = '🙈';
+      input.focus();
+      input.select();
+    }
+    updateApiKeyUI(
+      `<span class="badge ai">MODE UBAH</span> ${isId ? 'Silakan perbarui atau tempel Gemini API Key baru pada kolom di atas, lalu klik <b>Simpan untuk sesi ini</b>.' : 'Please enter or paste your new Gemini API Key in the field above, then click <b>Save for this session</b>.'}`
+    );
+  };
+}
+
+// Delete API Key
+if($('deleteApiKeyBtn')){
+  $('deleteApiKeyBtn').onclick=()=>{
+    const isId = (state.lang || 'id') === 'id';
+    const confirmed = window.confirm(
+      isId ? 'Hapus Gemini API Key dari penyimpanan lokal browser (Local Storage)?' : 'Delete Gemini API Key from browser Local Storage?'
+    );
+    if(!confirmed) return;
+
+    setStoredApiKey('');
+    state.apiKey = '';
+    if($('apiKey')){
+      $('apiKey').value = '';
+      $('apiKey').type = 'password';
+    }
+    const tog = $('toggleApiKeyVisibility');
+    if(tog) tog.textContent = '👁️';
+
+    updateApiKeyUI(
+      `<span class="badge" style="color:#ff9e9e;border:1px solid #6d3940">DIHAPUS</span> ${isId ? 'Gemini API Key telah dihapus dari Local Storage dan memori. Aplikasi kembali ke mode fallback lokal.' : 'Gemini API Key has been deleted from Local Storage and memory. Running in local fallback mode.'}`
+    );
+    if(typeof toast === 'function') toast(isId ? '🗑️ API Key berhasil dihapus' : '🗑️ API Key deleted', 'success', 2000);
+  };
+}
+
+// Test API Connection
+$('testApi').onclick=async()=>{
+  const isId = (state.lang || 'id') === 'id';
+  const key = currentKey();
+  if(!key){
+    updateApiKeyUI(
+      `<span class="badge" style="color:#ff9e9e;border:1px solid #6d3940">TIDAK ADA API KEY</span> ${isId ? 'Masukkan atau simpan Gemini API Key terlebih dahulu sebelum melakukan uji koneksi.' : 'Enter or save a Gemini API Key before testing the connection.'}`
+    );
+    return;
+  }
+
+  setLoader('settingsLoader',true);
+  try{
+    const d=await gemini(`Return JSON only: {"ok":true,"message":"${isId ? 'Gemini API terhubung & siap digunakan' : 'Gemini API connected & ready'}"}.`);
+    $('apiStatus').innerHTML='<span class="badge real">CONNECTED</span> '+esc(d?.message||(isId ? 'Gemini API terhubung & siap digunakan.' : 'Gemini API connected & ready.'));
+    if(typeof toast === 'function') toast(isId ? '✅ Gemini API terhubung!' : '✅ Gemini API connected!', 'success', 2000);
+  }catch(e){
+    const sanitizedErr = esc(String(e.message||'').replace(/key=[^&\s]+/gi, 'key=***'));
+    $('apiStatus').innerHTML='<span class="badge" style="color:#ff9e9e;border:1px solid #6d3940">TIDAK VALID / ERROR</span> '+(isId ? 'Koneksi Gemini API gagal atau API Key tidak valid: ' : 'Gemini API connection failed or invalid key: ')+sanitizedErr+`<br><small style="color:var(--muted)">${isId ? 'Pastikan API Key benar dan memiliki kuota yang cukup pada Google AI Studio.' : 'Please verify the API Key and quota in Google AI Studio.'}</small>`;
+    if(typeof toast === 'function') toast(isId ? '❌ Gagal terhubung ke Gemini API' : '❌ Failed to connect to Gemini API', 'error', 2500);
+  }finally{
+    setLoader('settingsLoader',false);
+  }
+};
+
+// Initialize stored key and UI on load
+try {
+  const initStoredKey = getStoredApiKey();
+  if(initStoredKey){
+    state.apiKey = initStoredKey;
+    if($('apiKey')) $('apiKey').value = initStoredKey;
+  }
+  updateApiKeyUI();
+} catch(_) {}
 
 
 /* ==================================================
@@ -498,9 +730,9 @@ try{if($('apiStatus')&&!currentKey())$('apiStatus').innerHTML='<span class="badg
 (function(){
 'use strict';
 try{
-  document.title='STOCK SEO TREND RESEARCH V1.6.0';
-  const h1=document.querySelector('.title h1'); if(h1)h1.textContent='STOCK SEO TREND RESEARCH V1.6.0';
-  const footer=document.getElementById('footerText'); if(footer)footer.textContent='STOCK SEO TREND RESEARCH V1.6.0 • Developed by eNDe Studio • skor adalah alat bantu keputusan, bukan prediksi penjualan';
+  document.title='STOCK SEO TREND RESEARCH V1.7.0';
+  const h1=document.querySelector('.title h1'); if(h1)h1.textContent='STOCK SEO TREND RESEARCH V1.7.0';
+  const footer=document.getElementById('footerText'); if(footer)footer.textContent='STOCK SEO TREND RESEARCH V1.7.0 • Developed by eNDe Studio • skor adalah alat bantu keputusan, bukan prediksi penjualan';
 }catch(_){ }
 
 const V154_FORMATS=['SVG','EPS','AI','PNG','JPEG'];
@@ -762,7 +994,7 @@ window.seriesCsv=function(items){
 if($('exportSeriesBtn')){$('exportSeriesBtn').onclick=()=>{if(!state.series.length)return;const topic=$('seriesTopic')?.value.trim()||'';const asset=selectedAsset('series');const ranked=rankIdeasForAsset(state.series,trendValueFor(topic)||65,55,asset).map(r=>r.item);download('adobe_stock_metadata_v154_source_trace.csv',seriesCsv(ranked));};}
 
 const oldApplyLanguage=window.applyLanguage;
-window.applyLanguage=function(){ if(oldApplyLanguage)oldApplyLanguage(); try{document.title='STOCK SEO TREND RESEARCH V1.6.0'; const h1=document.querySelector('.title h1'); if(h1)h1.textContent='STOCK SEO TREND RESEARCH V1.6.0'; const footer=$('footerText'); if(footer)footer.textContent='STOCK SEO TREND RESEARCH V1.6.0 • Developed by eNDe Studio • '+(state.lang==='id'?'skor adalah alat bantu keputusan, bukan prediksi penjualan':'scoring is decision support, not sales prediction'); const f=$('formulaText'); if(f)f.innerHTML=(state.lang==='id'?'Discovery V1.5.5: Tren 25% • Celah Kompetisi 20% • Komersial 20% • Kecocokan Jenis Aset 20% • Relevansi Stock 10% • Metadata 5%<br><br><b>Source Trend Trace:</b> CSV Google Trends → Trend Asli → Niche Stock → Jenis Aset → Format Terbaik.':'V1.5.5 discovery: Trend 25% • Competition Gap 20% • Commercial 20% • Asset Type Suitability 20% • Stock Relevance 10% • Metadata 5%<br><br><b>Source Trend Trace:</b> Google Trends CSV → Original Trend → Stock Niche → Asset Type → Best Format.'); }catch(_){}};
+window.applyLanguage=function(){ if(oldApplyLanguage)oldApplyLanguage(); try{document.title='STOCK SEO TREND RESEARCH V1.7.0'; const h1=document.querySelector('.title h1'); if(h1)h1.textContent='STOCK SEO TREND RESEARCH V1.7.0'; const footer=$('footerText'); if(footer)footer.textContent='STOCK SEO TREND RESEARCH V1.7.0 • Developed by eNDe Studio • '+(state.lang==='id'?'skor adalah alat bantu keputusan, bukan prediksi penjualan':'scoring is decision support, not sales prediction'); const f=$('formulaText'); if(f)f.innerHTML=(state.lang==='id'?'Discovery V1.5.5: Tren 25% • Celah Kompetisi 20% • Komersial 20% • Kecocokan Jenis Aset 20% • Relevansi Stock 10% • Metadata 5%<br><br><b>Source Trend Trace:</b> CSV Google Trends → Trend Asli → Niche Stock → Jenis Aset → Format Terbaik.':'V1.5.5 discovery: Trend 25% • Competition Gap 20% • Commercial 20% • Asset Type Suitability 20% • Stock Relevance 10% • Metadata 5%<br><br><b>Source Trend Trace:</b> Google Trends CSV → Original Trend → Stock Niche → Asset Type → Best Format.'); }catch(_){}};
 try{ if(typeof applyLanguage==='function')applyLanguage(); }catch(_){ }
 
 const style=document.createElement('style');
@@ -790,12 +1022,12 @@ try{
 
 <script>
 /* ==========================================================
-   STOCK SEO TREND RESEARCH V1.6.0
+   STOCK SEO TREND RESEARCH V1.7.0
    PATCH ONLY: Auto Ranking Rekomendasi Niche Trending
    Formula: Peluang 40% + Komersial 30% + Kecocokan Jenis Aset 30%
    ========================================================== */
 (function(){
-  const VERSION='STOCK SEO TREND RESEARCH V1.6.1.25';
+  const VERSION='STOCK SEO TREND RESEARCH V1.7.0';
   function n155(v, fallback=0){
     const m=Number(String(v??'').replace(/[^0-9.\-]/g,''));
     return Number.isFinite(m)?m:fallback;
@@ -1032,14 +1264,14 @@ try{
 
 <script>
 /* ==========================================================
-   STOCK SEO TREND RESEARCH V1.6.0
+   STOCK SEO TREND RESEARCH V1.7.0
    PATCH ONLY: Expanded Asset Types + Target Format + Dynamic Subtype
    Focus: TREND -> COMMERCIAL INTENT -> STOCK NICHE -> ASSET MATCHING -> SEO -> PROMPT
    ========================================================== */
 (function(){
-  const VERSION='STOCK SEO TREND RESEARCH V1.6.1.25';
-  const FORMAT_OPTIONS=['Auto','Semua Format','AI','EPS','Green Screen / Chroma Key','JPEG / JPG','MOV','MP4','PNG','SVG','WEBP'];
-  const CANON_FORMATS=['SVG','EPS','AI','PNG','JPEG','WEBP','MP4','MOV','GREEN SCREEN / CHROMA KEY'];
+  const VERSION='STOCK SEO TREND RESEARCH V1.7.0';
+  const FORMAT_OPTIONS=['Auto','Semua Format','AI','EPS','Green Screen','Chroma Key','JPEG / JPG','MOV','MP4','PNG','SVG','WEBP'];
+  const CANON_FORMATS=['SVG','EPS','AI','PNG','JPEG','WEBP','MP4','MOV','GREEN SCREEN','CHROMA KEY','GREEN SCREEN / CHROMA KEY'];
   const ASSET_OPTIONS=[
     ['All','Semua','All'],
     ['Frame / Border / Decorative Elements','Frame / Border / Decorative Elements','Frame / Border / Decorative Elements'],
@@ -1146,8 +1378,24 @@ try{
   window.assetLabel=function(value){const p=assetProfile(value);return state.lang==='id'?(p.labelId||'Kecocokan Aset'):(p.labelEn||'Asset Fit')}; try{assetLabel=window.assetLabel;}catch(_){ }
   function optionLabel(asset){const row=ASSET_OPTIONS.find(a=>a[0]===asset);return state.lang==='id'?(row?.[1]||asset):(row?.[2]||asset)}
   function populateAssetSelect(id){const el=$(id);if(!el)return;const old=normalizeAssetType(el.value);el.innerHTML=ASSET_OPTIONS.map(([v,idText,enText])=>`<option value="${esc(v)}">${esc(state.lang==='id'?idText:enText)}</option>`).join('');el.value=[...el.options].some(o=>o.value===old)?old:'Vector Illustration';}
-  function fmtCanon(v){let s=String(v||'Auto').trim();if(/all|semua/i.test(s))return 'All Formats';if(/^jpe?g/i.test(s))return 'JPEG';if(/green\s*screen|chroma\s*key/i.test(s))return 'GREEN SCREEN / CHROMA KEY';if(!s||/auto/i.test(s))return 'Auto';return s.toUpperCase().replace('JPG','JPEG')}
-  function fmtDisplay(f){return f==='All Formats'?(state.lang==='id'?'Semua Format':'All Formats'):(f==='JPEG'?'JPEG / JPG':(f==='GREEN SCREEN / CHROMA KEY'?'Green Screen / Chroma Key':f))}
+  function fmtCanon(v){
+    let s=String(v||'Auto').trim();
+    if(/all|semua/i.test(s))return 'All Formats';
+    if(/^jpe?g/i.test(s))return 'JPEG';
+    if(/green\s*screen\s*[\/\&]\s*chroma\s*key|chroma\s*key\s*[\/\&]\s*green\s*screen/i.test(s))return 'GREEN SCREEN / CHROMA KEY';
+    if(/green\s*screen/i.test(s))return 'GREEN SCREEN';
+    if(/chroma\s*key/i.test(s))return 'CHROMA KEY';
+    if(!s||/auto/i.test(s))return 'Auto';
+    return s.toUpperCase().replace('JPG','JPEG');
+  }
+  function fmtDisplay(f){
+    return f==='All Formats'?(state.lang==='id'?'Semua Format':'All Formats')
+      :(f==='JPEG'?'JPEG / JPG'
+      :(f==='GREEN SCREEN'?'Green Screen'
+      :(f==='CHROMA KEY'?'Chroma Key'
+      :(f==='GREEN SCREEN / CHROMA KEY'?'Green Screen / Chroma Key'
+      :f))));
+  }
   function selectHtml(id, options){return `<select class="select" id="${id}">${options.map(o=>`<option value="${esc(o)}">${esc(o)}</option>`).join('')}</select>`}
   function fieldBlock(id,labelId,labelEn,selectHtmlString){return `<div class="v157Field" id="${id}Wrap"><label class="label v157Label" data-label-id="${esc(labelId)}" data-label-en="${esc(labelEn)}">${esc(state.lang==='id'?labelId:labelEn)}</label>${selectHtmlString}</div>`}
   function insertAfterSelect(anchorId, wrapId, labelId, labelEn, selectString){const anchor=$(anchorId);if(!anchor||$(wrapId+'Wrap'))return;const parent=anchor.closest('div'); if(!parent||!parent.parentNode)return;parent.insertAdjacentHTML('afterend',fieldBlock(wrapId,labelId,labelEn,selectString));}
@@ -1161,7 +1409,21 @@ try{
     insertAfterSelect('seriesSubtype','seriesTargetFormat','Target Format','Target Format',selectHtml('seriesTargetFormat',FORMAT_OPTIONS));
     updateSubtypeOptions('discover');updateSubtypeOptions('research');updateSubtypeOptions('series');
   }
-  function updateTargetFormatOptions(context){const id=context==='discover'?'discoverTargetFormat':context==='series'?'seriesTargetFormat':'assetTargetFormat';const el=$(id);if(!el)return;const asset=selectedAsset157(context);const old=fmtCanon(el.value||'Auto');const opts=FORMAT_OPTIONS.filter(o=>o!=='Green Screen / Chroma Key'||asset==='Motion Graphics / Animation');el.innerHTML=opts.map(o=>`<option value="${esc(o)}">${esc(o)}</option>`).join('');const keep=opts.some(o=>fmtCanon(o)===old);el.value=keep?old:'Auto';}
+  function updateTargetFormatOptions(context){
+    const id=context==='discover'?'discoverTargetFormat':context==='series'?'seriesTargetFormat':'assetTargetFormat';
+    const el=$(id);if(!el)return;
+    const asset=selectedAsset157(context);
+    let old=fmtCanon(el.value||'Auto');
+    if(old==='GREEN SCREEN / CHROMA KEY')old='GREEN SCREEN';
+    const isVideoOrMotion=asset==='Motion Graphics / Animation'||asset==='Video / Stock Footage';
+    const opts=FORMAT_OPTIONS.filter(o=>{
+      if(o==='Green Screen'||o==='Chroma Key'||o==='Green Screen / Chroma Key')return isVideoOrMotion;
+      return true;
+    });
+    el.innerHTML=opts.map(o=>`<option value="${esc(o)}">${esc(o)}</option>`).join('');
+    const matchedOpt=opts.find(o=>fmtCanon(o)===old);
+    el.value=matchedOpt?matchedOpt:'Auto';
+  }
   function updateSubtypeOptions(context){const aid=context==='discover'?'discoverAsset':context==='series'?'seriesAssetType':'assetType';const sid=context==='discover'?'discoverSubtype':context==='series'?'seriesSubtype':'assetSubtype';const el=$(sid), asset=selectedAsset157(context);if(!el)return;const old=el.value||'Auto';const opts=SUBTYPES[asset]||['Auto'];el.innerHTML=opts.map(o=>`<option value="${esc(o)}">${esc(o)}</option>`).join('');el.value=opts.includes(old)?old:'Auto';updateTargetFormatOptions(context);}
   function selectedSubtype(context='research'){const id=context==='discover'?'discoverSubtype':context==='series'?'seriesSubtype':'assetSubtype';return $(id)?.value||'Auto'}
   const commercialLifestyleAutoRule157='AUTO PROFILE RULE — Commercial Lifestyle Portrait: select this profile only when ALL are clearly satisfied: (1) exactly one primary human subject, (2) medium-shot framing from approximately chest/torso upward or equivalent medium framing, not full-body and not extreme close-up, (3) natural believable pose and expression, (4) bright clean solid-color background, and (5) meaningful intentional negative space around the subject for commercial copy placement. If any one condition is not satisfied, do not force this profile; use the existing matching profile instead.';
@@ -1226,10 +1488,31 @@ try{
   function selectedFormatForAsset157(asset,context,topic='',aiData={}){const sel=selectedTargetFormat(context||'discover');let f=defaultFormatByAsset157(asset,topic,aiData);if(CANON_FORMATS.includes(sel)){if(f.primary!==sel)f={primary:sel,alternative:f.primary};}return f}
   function formatReason157(topic,asset,primary,manual=false){const p=assetProfile(asset);if(state.lang==='id')return manual?`Target Format dipilih manual sebagai ${fmtDisplay(primary)}. Kecocokan tetap dihitung dari hubungan niche “${topic}”, jenis aset ${p.name}, dan kebutuhan produksi Adobe Stock.`:`Format ${fmtDisplay(primary)} dipilih karena niche “${topic}” cocok dengan profil ${p.name}, karakter visualnya, dan kebutuhan produksi stock.`;return manual?`Target Format is manually set to ${fmtDisplay(primary)}. Suitability is still evaluated from the niche “${topic}”, ${p.name}, and Adobe Stock production needs.`:`${fmtDisplay(primary)} is selected because the niche “${topic}” fits the ${p.name} profile, its visual characteristics, and stock production needs.`}
   window.recommendedFormatData=function(topic,assetValue,aiData={}){const asset=normalizeAssetType(assetValue), ctx=aiData?.v157_context||'discover';const target=selectedTargetFormat(ctx);const f=selectedFormatForAsset157(asset,ctx,topic,aiData);const reason=aiData?.format_reason||aiData?.formatReason||formatReason157(topic,asset,f.primary,CANON_FORMATS.includes(target));return {primary:f.primary,alternative:f.alternative&&f.alternative!==f.primary?f.alternative:'',alternatives:f.alternative?[f.alternative]:[],reason};}; try{recommendedFormatData=window.recommendedFormatData;}catch(_){ }
-  function outputForFormat157(fmt,asset){if(fmt==='SVG')return 'Stock-ready SVG';if(fmt==='EPS')return 'Stock-ready EPS';if(fmt==='AI')return 'Editable AI template/vector';if(fmt==='PNG')return 'Stock-ready transparent PNG';if(fmt==='JPEG')return 'Stock-ready JPEG';if(fmt==='WEBP')return 'Stock-ready WEBP';if(fmt==='MP4')return 'Stock-ready MP4 footage';if(fmt==='MOV')return 'Stock-ready MOV footage';if(fmt==='GREEN SCREEN / CHROMA KEY')return 'Stock-ready green-screen/chroma-key motion footage';return 'Stock-ready asset'}
+  function outputForFormat157(fmt,asset){
+    if(fmt==='SVG')return 'Stock-ready SVG';
+    if(fmt==='EPS')return 'Stock-ready EPS';
+    if(fmt==='AI')return 'Editable AI template/vector';
+    if(fmt==='PNG')return 'Stock-ready transparent PNG';
+    if(fmt==='JPEG')return 'Stock-ready JPEG';
+    if(fmt==='WEBP')return 'Stock-ready WEBP';
+    if(fmt==='MP4')return 'Stock-ready MP4 footage';
+    if(fmt==='MOV')return 'Stock-ready MOV footage';
+    if(fmt==='GREEN SCREEN')return 'Stock-ready green screen motion footage';
+    if(fmt==='CHROMA KEY')return 'Stock-ready chroma key compositing footage';
+    if(fmt==='GREEN SCREEN / CHROMA KEY')return 'Stock-ready green-screen/chroma-key motion footage';
+    return 'Stock-ready asset';
+  }
   function finalPromptInstruction157(asset,subtype,format){const p=assetProfile(asset);const f=fmtDisplay(format);const n=p.name; if(n==='Photo' && subtype==='Commercial Lifestyle Portrait – Medium Shot, Single Subject, Natural Pose, Bright Solid-Color Background, Negative Space Composition')return `Commercial Lifestyle Stock Photo — SOURCE NICHE IS THE SEMANTIC SOURCE OF TRUTH: preserve the source niche's primary subject, profession or role, activity, commercial context, intended use, target audience/context, and every explicit composition instruction. PROFILE IS VISUAL/COMPOSITION ONLY: it must never replace, genericize, or erase the source niche. If the source says “small business owner”, keep “small business owner”; never convert it to a generic woman/man/person. If the source specifies an activity, preserve that activity. If no activity is specified, do not invent a new activity. Preserve explicit copy-space direction exactly. If source says copy space on the LEFT, position the subject on the RIGHT, keep the LEFT side clean and reserve the LEFT side for advertising copy. If source says copy space on the RIGHT, position the subject on the LEFT, keep the RIGHT side clean and reserve the RIGHT side for advertising copy. If no direction is specified, use generous intentional negative space on one side and choose the side according to balanced commercial composition. TRUE MEDIUM SHOT. SINGLE ADULT SUBJECT. WAIST-UP FRAMING. NATURAL RELAXED POSE. NATURAL FACIAL EXPRESSION. SUBJECT OCCUPIES APPROXIMATELY 45–60% OF THE FRAME. SUBJECT SLIGHTLY OFF-CENTER. CLEAR UPPER-BODY CONTEXT. If copy space is requested, approximately 30–40% of the frame must be genuinely clean, usable negative space for headline/advertising copy, with no hair, body, props, or unrelated objects intruding into that area. BRIGHT CLEAN SOLID-COLOR BACKGROUND: prefer white, cream, light blue, yellow, orange, pastel, or another bright solid color; simple, clean, uniform, low distraction. Do not add a park, complex office, street, landscape, or unnecessary props unless the source niche explicitly requires that environment. CLEAN SUBJECT SEPARATION. PROFESSIONAL COMMERCIAL STOCK PHOTOGRAPHY. SIMPLE CASUAL WARDROBE. BRIGHT EVEN STUDIO LIGHTING. NO GENERIC PORTRAIT. NO HEADSHOT. NO EXTREME CLOSE-UP. NO TIGHT CROP. NO FACE-FILLING-FRAME. NO FULL-BODY SHOT. NO CENTERED OVERSIZED SUBJECT. NO WRONG COPY-SPACE DIRECTION. NO LOSS OF SOURCE NICHE. NO MULTIPLE PRIMARY SUBJECTS. NO BUSY BACKGROUND. NO UNNECESSARY PROPS. NO UNRELATED ACTIVITY. Target format: ${f}.`; if(n==='Photo' && subtype==='Commercial Lifestyle — Multiple People, Solid Background')return `COMMERCIAL LIFESTYLE — MULTIPLE PEOPLE, SOLID BACKGROUND: SOURCE NICHE IS THE SEMANTIC SOURCE OF TRUTH — preserve the specific subject, profession/role, activity, relationship or interaction, relevant objects/props, industry/domain, commercial purpose, intended use, and every explicit composition instruction. PROFILE IS HOW TO PRESENT MULTIPLE PEOPLE, NOT WHAT TO SHOW. REQUIRE TWO OR MORE PEOPLE ONLY WHEN THE SOURCE CONTEXT CALLS FOR THEM; infer the smallest contextually appropriate number from the niche, title, description, keywords, activity, profession, relationship, and commercial context. Never use a fixed count, never add random extra people, and never turn a specific single-subject concept into a group merely because the topic is lifestyle or business. Preserve source semantics exactly and do not reduce a specific niche to a generic group portrait. NATURAL BELIEVABLE INTERACTION: use an interaction that comes from the source, such as discussing, collaborating, consulting, presenting, listening, working together, assisting, sharing, communicating, teaching, or another explicit source activity. Do not make people stand in a stiff lineup, do not give everyone the same pose, and do not make everyone face the camera unless the source requires it. VISUAL HIERARCHY: preserve source-defined roles and relationships; for example, a consultant advising a client may have a clear primary consultant and secondary client, while a family or team may have balanced visual hierarchy. RELEVANT OBJECTS/PROPS MUST BE RETAINED when specified, while keeping them minimal and non-branded. COMPOSITION: use medium shot or medium-wide shot when extra space is required by the group; keep all primary subjects readable; use natural spacing; clear faces and body positioning; balanced group composition; clear visual hierarchy; clean subject separation; no accidental overlap; no cropped heads; no cropped essential body parts; no cramped composition. COPY-SPACE: if the source explicitly says copy space on the LEFT, place the people/group on the RIGHT and keep the LEFT side clean and empty; if the source explicitly says copy space on the RIGHT, place the people/group on the LEFT and keep the RIGHT side clean and empty; never reverse the direction. If no direction is specified, use balanced commercial negative space only when it remains natural. BACKGROUND DEFAULT: BRIGHT CLEAN SOLID-COLOR STUDIO BACKGROUND — bright, clean, solid-color, seamless, smooth, visually uniform, simple, low distraction, studio-style, suitable for commercial stock photography. Preferred clean bright colors include white, light gray, cream, pastel yellow, pastel blue, light teal, soft green, soft orange, or another clean bright solid color. SOLID BACKGROUND TAKES PRIORITY OVER ENVIRONMENT by default. Do NOT create an office, store, boutique, classroom, cafe, restaurant, home interior, park, street, landscape, warehouse, shelves, windows, plants, furniture, studio decorations, or other environmental scene unless the SOURCE NICHE EXPLICITLY REQUIRES THAT ENVIRONMENT. When an environment is explicitly required by the source, include only the minimum relevant environment needed to preserve the source meaning and keep it clean and commercially controlled; otherwise keep the entire background solid-color and seamless. Do not fill negative space with furniture, decorations, environmental clutter, or extra people. CONTEXTUAL OUTFIT: adapt each person's wardrobe automatically to their profession, role, activity, relationship, industry, and theme. Examples: business team = professional business-casual; fashion professionals = polished contemporary clothing; healthcare = appropriate healthcare-professional attire; family = natural casual lifestyle clothing; fitness = appropriate activewear; education = context-appropriate educator/student clothing; travel = practical casual travel clothing. Wardrobe should vary naturally between people and should not be identical unless a coordinated uniform is genuinely required by the source. No costumes, no exaggerated styling, no unnecessarily formal clothing, no overly casual clothing that conflicts with the role. No logos, brand names, trademarks, branded patterns, branded uniforms, or readable brand text. DOMAIN CONTEXT: preserve specific industry cues such as cybersecurity, IT, healthcare, education, finance, fashion, business, or another stated domain using subtle, non-branded visual cues only. Avoid complex technical environments, branded interfaces, readable UI text, or unnecessary scene detail. COMMERCIAL LIFESTYLE SOLID-BACKGROUND PROFILE: multiple people, natural interaction, professional commercial stock composition, clean studio presentation, bright solid-color background, intentional negative space when useful, realistic anatomy, believable relationship and context. SEMANTIC PRIORITY ORDER: SOURCE NICHE SEMANTICS > EXPLICIT ACTIVITY/CONTEXT > MULTIPLE PEOPLE REQUIREMENT > EXPLICIT COPY-SPACE DIRECTION > SOLID-COLOR BACKGROUND > NATURAL INTERACTION > CONTEXTUAL OUTFIT > COMMERCIAL STOCK STYLING. NO RANDOM EXTRA PEOPLE. NO UNRELATED PEOPLE. NO DUPLICATE IDENTICAL POSES. NO STIFF GROUP LINEUP. NO IDENTICAL OUTFITS UNLESS CONTEXT REQUIRES. NO CROPPED HEADS. NO CROPPED ESSENTIAL BODY PARTS. NO GENERIC GROUP PORTRAIT WHEN THE NICHE IS SPECIFIC. NO LOSS OF PROFESSION. NO LOSS OF ACTIVITY. NO LOSS OF CONTEXT. NO LOSS OF RELATIONSHIP. NO LOSS OF RELEVANT OBJECTS. NO WRONG COPY-SPACE DIRECTION. NO BUSY BACKGROUND. NO UNNECESSARY ENVIRONMENT. NO BRAND LOGOS. NO TRADEMARKS. NO READABLE BRAND TEXT. NO BRANDED CLOTHING. Target format: ${f}.`; if(n==='Photo' && subtype==='Commercial Lifestyle — Multiple People')return `COMMERCIAL LIFESTYLE — MULTIPLE PEOPLE: SOURCE NICHE IS THE SEMANTIC SOURCE OF TRUTH — preserve the specific subject, profession/role, activity, relationship or interaction, relevant objects, commercial purpose, intended use, and explicit composition. PROFILE IS HOW TO COMPOSE, NOT WHAT TO SHOW. Use TWO OR MORE adult subjects only when the source context requires them; do not add random extra people. Infer the smallest contextually appropriate number from the niche, title, description, keywords, activity, profession, and commercial context rather than using a fixed count. Examples: a small business team may require 2–5 coworkers; a consultant meeting a client requires 2; a family picnic may require 3–5 family members; a teacher teaching students may require a teacher plus several students when the source clearly calls for a classroom interaction; a healthcare consultation may require 2–3 people; a fintech advisor without an explicit multi-person interaction remains a single-subject concept. Preserve the source-specific profession, role, activity, relationship, domain, and relevant props — never reduce the concept to a generic group portrait. NATURAL BELIEVABLE INTERACTION: discussing, collaborating, consulting, presenting, listening, working together, assisting, sharing, or communicating as supported by the source. Do not make every person face the camera or use identical poses. COMMERCIAL STOCK COMPOSITION: use a medium shot or medium-wide shot when additional space is needed; all primary subjects must remain clearly readable; natural spacing; balanced composition; clear visual hierarchy; clean subject separation; no accidental overlap; no cropped heads or essential body parts. If the source explicitly requests copy space, preserve its direction exactly: copy space on the RIGHT means subjects/group on the LEFT with clean empty space on the RIGHT; copy space on the LEFT means subjects/group on the RIGHT with clean empty space on the LEFT. Do not reverse the direction. If no copy-space direction is specified, use balanced negative space only when it remains natural. BACKGROUND: if the source does not require an environment, use a bright clean solid-color background; if the source explicitly requires an environment such as a family picnic in a park or a business meeting in an office, use only the relevant environment and keep it controlled and commercially clean. OUTFIT: adapt each person's wardrobe to profession, activity, and context. Business team = professional business-casual; healthcare = appropriate healthcare attire; fitness = appropriate activewear; family lifestyle = natural casual clothing; travel = practical casual travel clothing; education = context-appropriate educator/student clothing. Do not make every person wear identical clothing unless the context requires a coordinated uniform. NO logos, trademarks, branded uniforms, readable brand text, or branded patterns. VISUAL HIERARCHY: a consultant advising a client may be primary while the client is secondary; a family or team may have balanced hierarchy. Do not give every subject identical poses. NEGATIVE CONSTRAINTS: NO RANDOM EXTRA PEOPLE, NO UNRELATED PEOPLE, NO DUPLICATE IDENTICAL POSES, NO STIFF GROUP LINEUP, NO IDENTICAL OUTFITS UNLESS CONTEXT REQUIRES, NO CROPPED HEADS, NO CROPPED ESSENTIAL BODY PARTS, NO GENERIC GROUP PORTRAIT WHEN THE NICHE IS SPECIFIC, NO LOSS OF PROFESSION, NO LOSS OF ACTIVITY, NO LOSS OF CONTEXT, NO WRONG COPY-SPACE DIRECTION, NO BRAND LOGOS, NO TRADEMARKS, NO READABLE BRAND TEXT. Target format: ${f}.`; if(n==='Wallpaper'){if(subtype==='Abstract / 3D Wallpaper')return `Create a premium commercial wallpaper with immersive abstract fluid forms, sculptural 3D shapes, flowing ribbons, balanced negative space, polished materials, rich controlled color transitions, cinematic depth, and a wide screen-friendly composition. Avoid text, logos, trademarks, and recognizable branded elements. Target format: ${f}.`; if(subtype==='Automotive / Landscape Wallpaper')return `Create a premium cinematic automotive landscape wallpaper with a vehicle as the focal subject, wide scenic composition, road perspective, mountains, countryside, or natural landscape as appropriate, balanced horizon, atmospheric depth, generous visual breathing room, and screen-friendly framing. Avoid logos, trademarks, readable license plates, and recognizable branded identity. Target format: ${f}.`; return `Create a premium commercial wallpaper with an immersive wide composition, balanced visual hierarchy, clean negative space where useful, high visual quality, and screen-friendly framing. Target format: ${f}.`; } if(n==='Photo')return subtype==='People / Lifestyle Photo'?`Create a realistic commercial stock photograph with a person as the primary subject, natural positive expression, authentic lifestyle context, natural pose or expressive pose, clean subject separation, realistic human anatomy, advertising-friendly composition, and useful copy space where appropriate. Avoid logos, trademarks, protected characters, and recognizable branded identity. Target format: ${f}.`:`Create a realistic professional stock photo. Use photographic composition, natural or studio lighting, authentic commercial scenario, clear subject, useful copy space when appropriate, no logos, no watermark, no protected brands. Target format: ${f}.`;
-    if(n==='Video / Stock Footage')return `Create a stock footage concept. Include clear action, shot type, camera movement, duration concept, motion direction, commercial use, optional loop potential, no logos, no watermark. Target format: ${f}.`;
-    if(n==='Motion Graphics / Animation')return `Create a reusable motion graphics/animation concept with loopability, simple motion, presentation/social media utility, clean layout, no logos, no watermark. Target format: ${f}.`;
+    if(n==='Video / Stock Footage'){
+      if(format==='GREEN SCREEN')return `Create a commercial stock footage concept with a solid green screen (#00FF00) background. Include clear action, shot type, camera movement, uniform flat lighting, zero shadows or gradients on background, clean subject separation, strict avoidance of green on subject, conventional green screen production. No logos, no watermark. Target format: ${f}.`;
+      if(format==='CHROMA KEY')return `Create a commercial stock footage concept optimized for chroma key removal and multi-layer compositing. Include clear action, shot type, camera movement, high-contrast key color backdrop (Green, Blue, or Custom), clean edges with zero color spill, no pre-keyed alpha transparency. No logos, no watermark. Target format: ${f}.`;
+      return `Create a stock footage concept. Include clear action, shot type, camera movement, duration concept, motion direction, commercial use, optional loop potential, no logos, no watermark. Target format: ${f}.`;
+    }
+    if(n==='Motion Graphics / Animation'){
+      if(format==='GREEN SCREEN')return `Create a reusable motion graphics/animation concept on a solid green screen (#00FF00) background. Flat uniform illumination, loopability, clean subject silhouettes, strict avoidance of green on animated elements, conventional green screen production, no logos, no watermark. Target format: ${f}.`;
+      if(format==='CHROMA KEY')return `Create a reusable motion graphics/animation concept optimized for chroma key compositing. High-contrast key color backdrop, loopability, crisp anti-aliased edge contours, zero color spill contamination, no automatic alpha, no logos, no watermark. Target format: ${f}.`;
+      return `Create a reusable motion graphics/animation concept with loopability, simple motion, presentation/social media utility, clean layout, no logos, no watermark. Target format: ${f}.`;
+    }
     if(n==='3D Render / Isolated 3D')return `Create a clean isolated 3D render with readable material, simple geometry, studio lighting, useful camera angle, white/transparent background, no SVG path rules, no logos, no watermark. Target format: ${f}.`;
     if(n==='Pattern')return `Create a seamless repeating pattern with a clean repeat unit, balanced spacing, tile consistency, no single oversized object, no visible seams, no logos or text. Target format: ${f}.`;
     if(n==='Icon / Icon Set')return `Create a professional icon asset with consistent stroke/geometry, high small-size readability, uniform visual family, clean spacing, simple shapes, no text/logo/watermark. Target format: ${f}.`;
@@ -1332,12 +1615,12 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
 
 <script>
 /* ==========================================================
-   STOCK SEO TREND RESEARCH V1.6.0
+   STOCK SEO TREND RESEARCH V1.7.0
    PATCH ONLY: Full Indonesian UI Cleanup
    Catatan: UI/penjelasan aplikasi dibuat Indonesia, tetapi title/keyword/prompt produksi stock tetap English.
    ========================================================== */
 (function(){
-  const VERSION158='STOCK SEO TREND RESEARCH V1.6.0';
+  const VERSION158='STOCK SEO TREND RESEARCH V1.7.0';
   const assetId={
     'All':'Semua','Vector Illustration':'Ilustrasi Vektor','SVG Vector':'Vektor SVG','Raster Illustration':'Ilustrasi Raster','Photo':'Foto','PNG / Transparent PNG':'PNG Transparan','Video / Stock Footage':'Video / Footage Stock','Motion Graphics / Animation':'Motion Graphics / Animasi','3D Render / Isolated 3D':'Render 3D / 3D Terisolasi','Template / Design Template':'Template / Desain','Vector Set / Collection':'Set Vektor / Koleksi','Icon / Icon Set':'Ikon / Set Ikon','Sticker / Clipart':'Stiker / Clipart','Infographic / UI Elements':'Infografis / Elemen UI','Pattern':'Pola','Background':'Latar Belakang','Character / Character Set':'Karakter / Set Karakter','Isolated Object / Object Pack':'Objek Terisolasi / Paket Objek','Mockup / Scene Creator':'Mockup / Pembuat Scene','Texture / Material':'Tekstur / Material','Diagram / Chart':'Diagram / Bagan','Map / Geographic Elements':'Peta / Elemen Geografis','Frame / Border / Decorative Elements':'Bingkai / Border / Elemen Dekoratif','Product Illustration':'Ilustrasi Produk','People / Lifestyle':'Orang / Gaya Hidup','Wallpaper':'Wallpaper',
     'Vector':'Ilustrasi Vektor','Illustration':'Ilustrasi Raster','PNG':'PNG Transparan','PNG / Isolated':'PNG Transparan','Pattern / Background':'Pola','3D Render':'Render 3D / 3D Terisolasi'
@@ -1395,7 +1678,7 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
     '1 frame or 4–12 decorative elements':'1 bingkai atau 4–12 elemen dekoratif','Centered frame / border set with clear spacing':'Bingkai di tengah / set border dengan jarak jelas','Decorative element set':'Set elemen dekoratif','Clean decorative vector elements':'Elemen vektor dekoratif bersih',
     '1 product or 3–8 product variations':'1 produk atau 3–8 variasi produk','Isolated product or simple marketing scene':'Produk terisolasi atau scene marketing sederhana','Product illustration':'Ilustrasi produk','Clean product-focused stock illustration':'Ilustrasi stock fokus produk yang bersih',
     '1–5 people in a clear use-case scene':'1–5 orang dalam scene use-case jelas','Authentic lifestyle/commercial scene':'Scene gaya hidup/komersial autentik','Realistic environment or clean illustration scene':'Lingkungan realistis atau scene ilustrasi bersih','People/lifestyle stock asset':'Aset stock orang/gaya hidup','Authentic commercial lifestyle visual':'Visual gaya hidup komersial autentik',
-    'Stock-ready SVG':'SVG siap stock','Stock-ready EPS':'EPS siap stock','Editable AI template/vector':'Template/vektor AI editable','Stock-ready transparent PNG':'PNG transparan siap stock','Stock-ready JPEG':'JPEG siap stock','Stock-ready WEBP':'WEBP siap stock','Stock-ready MP4 footage':'Footage MP4 siap stock','Stock-ready MOV footage':'Footage MOV siap stock','Stock-ready asset':'Aset siap stock','Create Now':'Buat Sekarang','Rising':'Naik','Stable':'Stabil','Falling':'Turun','Evergreen':'Evergreen','Easy':'Mudah','Complex':'Kompleks','Hard':'Sulit'
+    'Stock-ready SVG':'SVG siap stock','Stock-ready EPS':'EPS siap stock','Editable AI template/vector':'Template/vektor AI editable','Stock-ready transparent PNG':'PNG transparan siap stock','Stock-ready JPEG':'JPEG siap stock','Stock-ready WEBP':'WEBP siap stock','Stock-ready MP4 footage':'Footage MP4 siap stock','Stock-ready MOV footage':'Footage MOV siap stock','Stock-ready green screen motion footage':'Footage motion green screen siap stock','Stock-ready chroma key compositing footage':'Footage compositing chroma key siap stock','Stock-ready green-screen/chroma-key motion footage':'Footage motion green screen / chroma key siap stock','Stock-ready asset':'Aset siap stock','Create Now':'Buat Sekarang','Rising':'Naik','Stable':'Stabil','Falling':'Turun','Evergreen':'Evergreen','Easy':'Mudah','Complex':'Kompleks','Hard':'Sulit'
   };
   const instructionId={
     'All':'Aplikasi menganalisis tren lalu memilih jenis aset terbaik, bukan mencampur semua gaya output.',
@@ -1427,7 +1710,16 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
   function idAsset(v){try{v=(window.normalizeAssetType?normalizeAssetType(v):v);}catch(_){} return assetId[v]||v||'';}
   function idSubtype(v){return subtypeId[v]||v||'';}
   function idPhrase(v){return phraseId[v]||v||'';}
-  function fmtId(v){let s=String(v||'Auto'); if(/auto/i.test(s))return 'Otomatis'; if(/all formats|semua format/i.test(s))return 'Semua Format'; return s==='JPEG'?'JPEG / JPG':s;}
+  function fmtId(v){
+    let s=String(v||'Auto');
+    if(/auto/i.test(s))return 'Otomatis';
+    if(/all formats|semua format/i.test(s))return 'Semua Format';
+    if(s==='JPEG')return 'JPEG / JPG';
+    if(s==='GREEN SCREEN'||/green\s*screen$/i.test(s))return 'Green Screen';
+    if(s==='CHROMA KEY'||/chroma\s*key$/i.test(s))return 'Chroma Key';
+    if(s==='GREEN SCREEN / CHROMA KEY'||/green\s*screen\s*[\/\&]\s*chroma\s*key/i.test(s))return 'Green Screen / Chroma Key';
+    return s;
+  }
   function currentAsset158(ctx='discover'){try{return window.selectedAsset?selectedAsset(ctx):($('discoverAsset')?.value||'Vector Illustration')}catch(_){return 'Vector Illustration'}}
   function selectedSubtype158(ctx='discover'){try{return window.v157SelectedSubtype?v157SelectedSubtype(ctx):($((ctx==='discover'?'discoverSubtype':ctx==='series'?'seriesSubtype':'assetSubtype'))?.value||'Auto')}catch(_){return 'Auto'}}
   function selectedFormat158(ctx='discover'){try{return window.v157SelectedTargetFormat?v157SelectedTargetFormat(ctx):($((ctx==='discover'?'discoverTargetFormat':ctx==='series'?'seriesTargetFormat':'assetTargetFormat'))?.value||'Auto')}catch(_){return 'Auto'}}
@@ -1543,7 +1835,7 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
         const csvHelp=$('trendingCsvHelp'); if(csvHelp)csvHelp.textContent='Ekspor CSV dari halaman Google Trends Trending Now. Aplikasi membaca query, volume, growth/status jika tersedia.';
         const adobeHelp=$('adobeCountHelp'); if(adobeHelp)adobeHelp.textContent='Isi jumlah hasil pencarian untuk membuat Celah Kompetisi lebih berbasis data.';
         const modelHelp=$('modelHelp'); if(modelHelp)modelHelp.textContent='Default dipilih untuk biaya/kecepatan. Anda bisa ganti model.';
-        const apiWarn=$('apiWarning'); if(apiWarn)apiWarn.textContent='Untuk aplikasi publik/hosting, jangan simpan API key di frontend. V1.5.9 ini ditujukan untuk penggunaan lokal/pribadi.';
+        const apiWarn=$('apiWarning'); if(apiWarn)apiWarn.textContent='Peringatan: Penyimpanan Local Storage browser tidak terenkripsi dan dapat diakses oleh skrip pada origin ini. Untuk aplikasi yang dipublikasikan atau multi-user, prioritaskan backend proxy yang aman dengan penyimpanan rahasia di server.';
         const empty=$('discoverEmpty'); if(empty)empty.innerHTML='Impor CSV Trending Now lalu klik <b>Temukan Niche Trending</b>. Anda juga dapat menjalankan tanpa CSV, tetapi hasil akan diberi label AI/ESTIMATED.';
         document.querySelectorAll('#diagInputLabel').forEach(e=>e.textContent='CSV dibaca'); document.querySelectorAll('#diagEligibleLabel').forEach(e=>e.textContent='Dapat dikonversi'); document.querySelectorAll('#diagExcludedLabel').forEach(e=>e.textContent='Dibuang total'); document.querySelectorAll('#diagCreatedLabel').forEach(e=>e.textContent='Niche dibuat'); document.querySelectorAll('#diagPassedLabel').forEach(e=>e.textContent='Lolos filter'); document.querySelectorAll('#diagFallbackLabel').forEach(e=>e.textContent='Smart fallback');
         document.querySelectorAll('#discoverDiagnostics .diagItem:nth-child(1) .sub').forEach(e=>e.textContent='INPUT NYATA');
@@ -1571,10 +1863,10 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
 
 
 <script>
-/* STOCK SEO TREND RESEARCH V1.6.0 — Auto Hide Copy Notification
+/* STOCK SEO TREND RESEARCH V1.7.0 — Auto Hide Copy Notification
    PATCH ONLY: Replace blocking browser alert copy messages with non-blocking toast notifications. */
 (function(){
-  const VERSION159 = 'STOCK SEO TREND RESEARCH V1.6.0';
+  const VERSION159 = 'STOCK SEO TREND RESEARCH V1.7.0';
   function lang(){ try { return (window.state && state.lang) || document.documentElement.lang || 'id'; } catch(_) { return 'id'; } }
   function ensureToastLayer(){
     if(!document.getElementById('v159ToastStyle')){
@@ -1648,14 +1940,14 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
 
 <script>
 /* ==========================================================
-   STOCK SEO TREND RESEARCH V1.6.0
+   STOCK SEO TREND RESEARCH V1.7.0
    PATCH ONLY: Global Copy Prompt / Copy Status Indicator
    - Adds per-button/per-item copied indicators for every Salin Prompt button
    - Also supports Salin Top 10, Salin Judul, and Salin Keyword without alert popups
    - Does not change prompt content, ranking, CSV, API, or generators
    ========================================================== */
 (function(){
-  const VERSION160 = 'STOCK SEO TREND RESEARCH V1.6.0';
+  const VERSION160 = 'STOCK SEO TREND RESEARCH V1.7.0';
   const STORE_KEY = 'stockSeoTrendResearch_v160_copyStatus';
   const RESET_CONTROL_IDS = [
     'discoverBtn','analyzeBtn','seriesBtn','imageAnalyzeBtn',
@@ -1875,7 +2167,7 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
       }
       toast(toastSuccess(kind),'success',1600);
     }catch(err){
-      console.warn('V1.6.0 copy failed',err);
+      console.warn('V1.7.0 copy failed',err);
       toast(textId()?'❌ Prompt gagal disalin. Coba salin manual.':'❌ Copy failed. Please copy manually.','error',2400);
     }
   };
@@ -1951,12 +2243,12 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
 
 <script>
 /* ==========================================================
-   STOCK SEO TREND RESEARCH V1.6.1
-   PATCH ONLY from V1.6.0
+   STOCK SEO TREND RESEARCH V1.7.0
+   PATCH ONLY from V1.7.0
    Master SVG Prompt Template for IDE STOCK -> Salin Prompt
    ========================================================== */
 (function(){
-  const VERSION161='STOCK SEO TREND RESEARCH V1.6.1';
+  const VERSION161='STOCK SEO TREND RESEARCH V1.7.0';
   const $161=id=>document.getElementById(id);
   const esc161=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot',"'":'&#39;'}[m]));
 
@@ -1964,6 +2256,9 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
     let s=String(v||'Auto').trim();
     if(/^jpe?g/i.test(s))return 'JPEG';
     if(/semua|all/i.test(s))return 'All Formats';
+    if(/green\s*screen\s*[\/\&]\s*chroma\s*key|chroma\s*key\s*[\/\&]\s*green\s*screen/i.test(s))return 'GREEN SCREEN / CHROMA KEY';
+    if(/green\s*screen/i.test(s))return 'GREEN SCREEN';
+    if(/chroma\s*key/i.test(s))return 'CHROMA KEY';
     if(!s||/auto/i.test(s))return 'Auto';
     return s.toUpperCase().replace('JPG','JPEG');
   }
@@ -2128,7 +2423,7 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
    Basis: V1.6.1
    ========================================================= */
 (function(){
-  const VERSION = 'STOCK SEO TREND RESEARCH V1.6.1.2';
+  const VERSION = 'STOCK SEO TREND RESEARCH V1.7.0';
   const STORAGE_KEY = 'stockSeoWebShortcutsV1612';
   const MAX_FAVORITES = 5;
 
@@ -2574,7 +2869,7 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
    DETECT → CLASSIFY → AUTO-CORRECT → VALIDATE → FINAL OUTPUT
    ========================================================= */
 (function(){
-  const VERSION='STOCK SEO TREND RESEARCH V1.6.1.11';
+  const VERSION='STOCK SEO TREND RESEARCH V1.7.0';
   const $ip=id=>document.getElementById(id);
   const isID=()=>{try{return !window.state||state.lang==='id'}catch(_){return true}};
   const tr=(id,en)=>isID()?id:en;
@@ -3215,7 +3510,7 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
     try{
       const p=window.assetProfile(asset)||{};
       const bf=String(x?.best_format||p.bestFormat||'Auto');
-      return /JPEG|JPG/i.test(bf)?'JPEG':(/PNG/i.test(bf)?'PNG':(/MP4/i.test(bf)?'MP4':(/MOV/i.test(bf)?'MOV':(/SVG/i.test(bf)?'SVG':(/EPS/i.test(bf)?'EPS':bf)))));
+      return /JPEG|JPG/i.test(bf)?'JPEG':(/PNG/i.test(bf)?'PNG':(/MP4/i.test(bf)?'MP4':(/MOV/i.test(bf)?'MOV':(/SVG/i.test(bf)?'SVG':(/EPS/i.test(bf)?'EPS':(/green\s*screen\s*[\/\&]\s*chroma/i.test(bf)?'GREEN SCREEN / CHROMA KEY':(/green\s*screen/i.test(bf)?'GREEN SCREEN':(/chroma\s*key/i.test(bf)?'CHROMA KEY':bf))))))));
     }catch(_){return 'Auto'}
   }
   function sourceText1616(x){
@@ -3357,8 +3652,14 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
     const copy=sourceDirection1616(`${sourceForMeaning} ${sourceContext}`);
     const directionText=copy.replace(/^Copy-space direction:\s*/i,'');
     const wardrobe=wardrobe1616(sourceForMeaning,effectiveMultiple || single).replace(/^Outfit:\s*/i,'');
-    const greenScreen=a==='Motion Graphics / Animation' && fmt==='GREEN SCREEN / CHROMA KEY';
-    const background=greenScreen ? 'Background: solid green screen (#00FF00) chroma-key background, flat, uniform, seamless, clean, evenly lit, without gradients, textures, patterns, furniture, decorations, or unrelated environmental elements.' : background1616(sourceForMeaning,p,effectiveSubtype,a).replace(/^Background:\s*/i,'');
+    const isGS = (a === 'Motion Graphics / Animation' || a === 'Video / Stock Footage') && (fmt === 'GREEN SCREEN' || fmt === 'GREEN SCREEN / CHROMA KEY');
+    const isCK = (a === 'Motion Graphics / Animation' || a === 'Video / Stock Footage') && fmt === 'CHROMA KEY';
+    const greenScreen = isGS || isCK;
+    const background = isGS
+      ? 'Background: solid green screen (#00FF00) background, flat, uniform, seamless, clean, evenly lit, without gradients, textures, patterns, floor shadows, furniture, decorations, or environmental elements. Strictly avoid green color on the subject.'
+      : (isCK
+        ? 'Background: optimized high-contrast chroma key backdrop (Chroma Green #00FF00, Chroma Blue #0000FF, or contrasting key color), flat, uniform, seamless, clean, evenly lit, with rim light separation to prevent color spill. Note: opaque delivery without alpha channel.'
+        : background1616(sourceForMeaning, p, effectiveSubtype, a).replace(/^Background:\s*/i, ''));
     const rawCue=rawPrompt?supportingCues1616({...x,prompt:rawPrompt}):'';
     const relevantObjects=rawCue || 'Preserve all source-specific objects, tools, devices, props, domain cues, and visual details that are semantically relevant.';
     const profileRules=(()=>{
@@ -3386,7 +3687,11 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
       ? 'Natural, physically believable subject, camera, and environmental motion where applicable. Preserve stable geometry, consistent perspective, and coherent temporal continuity. Avoid sudden acceleration, flickering, morphing, deformation, jitter, or unnatural motion.'
       : 'Still-image asset. No implied subject motion or environmental movement. All visual elements should remain stable and consistent with a single photographic capture.';
     const target=video
-      ? (greenScreen ? 'High-resolution MP4 commercial stock footage with a solid green-screen/chroma-key background, suitable for professional keying, compositing, post-production, advertising, and commercial licensing.' : `High-resolution ${fmt||'MP4'} commercial stock footage suitable for professional post-production, advertising, licensing, and production use.`)
+      ? (isGS
+        ? 'High-resolution MP4 commercial stock footage with a solid green screen (#00FF00) background, suitable for conventional green screen keying, compositing, post-production, advertising, and commercial licensing.'
+        : (isCK
+          ? 'High-resolution MP4 commercial stock footage optimized for chroma key removal with clean edge separation and minimal color contamination, suitable for multi-layer compositing, post-production, advertising, and commercial licensing.'
+          : `High-resolution ${fmt||'MP4'} commercial stock footage suitable for professional post-production, advertising, licensing, and production use.`))
       : `High-resolution raster image suitable for professional production, post-production, advertising, commercial stock licensing, and commercial use. ${fmt&&fmt!=='Auto'?`Target format: ${fmt}.`:'JPEG/PNG compatible.'}`;
     const lead=video?'Commercial Stock Footage —':'Commercial Lifestyle Stock Photo —';
     const lines=[
@@ -3484,7 +3789,7 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
 ========================================================== */
 (function(){
   'use strict';
-  const VERSION='STOCK SEO TREND RESEARCH V1.6.1.26';
+  const VERSION='STOCK SEO TREND RESEARCH V1.7.0';
   const HISTORY_KEY='STOCK_SEO_RECOMMENDATION_HISTORY_V162';
   const SESSION_KEY='STOCK_SEO_RECOMMENDATION_SESSION_V162';
   const $=id=>document.getElementById(id);
@@ -3724,5 +4029,1049 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
 })();
 </script>
 
-</body>
-</html>
+
+<!-- ==========================================================
+     STOCK SEO TREND RESEARCH V1.7.0
+     UNIVERSAL COMMERCIAL STOCK PROMPT ENGINE
+     DYNAMIC SEMANTIC EXTRACTION • ASSET PROFILE • FORMAT TARGET RESOLUTION
+     STRICT SOURCE PRESERVATION • COMMERCIAL STOCK LICENSING OPTIMIZATION
+     ========================================================== -->
+<script>
+(function(){
+  'use strict';
+  const VERSION_170 = 'STOCK SEO TREND RESEARCH V1.7.0';
+  const $ = id => document.getElementById(id);
+  const isID = () => { try { return (window.state && state.lang) !== 'en'; } catch(_) { return true; } };
+
+  function setVersion170(){
+    try{
+      document.title = VERSION_170;
+      const h1 = document.querySelector('.title h1');
+      if(h1) h1.textContent = VERSION_170;
+      const footer = $('footerText');
+      if(footer) footer.textContent = VERSION_170 + ' • Developed by eNDe Studio • ' + (isID() ? 'skor adalah alat bantu keputusan, bukan prediksi penjualan' : 'scoring is decision support, not sales prediction');
+      const formula = $('formulaText');
+      if(formula && !formula.dataset.v170UniversalPrompt){
+        formula.dataset.v170UniversalPrompt = '1';
+        formula.innerHTML += '<br><br><b>V1.7.0 Universal Commercial Stock Prompt Engine:</b> Format penulisan Salin Prompt dengan 15 Bab Standar Produksi Microstock, Strict Source Concept Lock, dan Format Target Technical Adaptation.';
+      }
+    }catch(_){}
+  }
+
+  window.setVersion = setVersion170;
+  window.applyVersion = setVersion170;
+
+  function cleanText(v, max=1000){
+    return String(v || '').replace(/\`\`\`[a-z]*|\`\`\`/gi, ' ').replace(/[\r\n]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max).trim();
+  }
+
+  // ==========================================
+  // LAYER B: ASSET PROFILE RESOLVER
+  // ==========================================
+  function resolveCoreAssetProfile(assetType, targetFormat){
+    const a = String(assetType || '').toLowerCase().trim();
+    const f = String(targetFormat || '').toUpperCase().trim();
+
+    // 1. Footage / Video
+    if (a.includes('video') || a.includes('footage') || a.includes('motion graphic') || a.includes('animation') || a.includes('timelapse') || a.includes('time-lapse') || a.includes('aerial') || a.includes('drone') || a.includes('loop')) {
+      return 'Commercial Stock Footage';
+    }
+
+    // 2. Photography
+    if (a === 'photo' || a.includes('photography') || a.includes('commercial portrait') || a.includes('people / lifestyle') || a.includes('lifestyle photo') || a.includes('product photo') || a.includes('food & beverage photo')) {
+      return 'Commercial Stock Photography';
+    }
+
+    // 3. Raster Artwork
+    if (a.includes('raster') || a.includes('digital painting') || a.includes('concept art') || a.includes('3d render') || a.includes('3d') || a.includes('isolated object') || a.includes('mockup') || a.includes('texture') || a.includes('wallpaper') || a.includes('pattern') || a.includes('png / transparent png') || a.includes('png') || (a.includes('illustration') && !a.includes('vector'))) {
+      return 'Commercial Stock Raster Artwork';
+    }
+
+    // 4. Fallback if generic/all and video format explicitly selected
+    if ((a === 'all' || !a) && (f === 'MP4' || f === 'MOV' || f.includes('CHROMA') || f.includes('GREEN'))) {
+      return 'Commercial Stock Footage';
+    }
+
+    // 5. Default Vector Illustration
+    return 'Commercial Stock Vector Illustration';
+  }
+
+  // ==========================================
+  // LAYER C: FORMAT TARGET RESOLUTION ENGINE
+  // ==========================================
+  function resolveFormatTarget(rawFormat, assetProfile){
+    const raw = String(rawFormat || 'Auto').trim();
+    const norm = raw.toUpperCase();
+
+    let resolvedKey = 'Auto';
+    if (norm === 'OTOMATIS' || norm === 'AUTO' || norm === '') resolvedKey = 'Auto';
+    else if (norm.includes('SEMUA') || norm.includes('ALL')) resolvedKey = 'Semua Format';
+    else if (norm === 'AI') resolvedKey = 'AI';
+    else if (norm === 'EPS') resolvedKey = 'EPS';
+    else if (norm.includes('JPEG') || norm.includes('JPG')) resolvedKey = 'JPEG / JPG';
+    else if (norm === 'MOV') resolvedKey = 'MOV';
+    else if (norm === 'MP4') resolvedKey = 'MP4';
+    else if (norm.includes('PNG')) resolvedKey = 'PNG Transparan';
+    else if (norm === 'SVG') resolvedKey = 'SVG';
+    else if (norm === 'WEBP') resolvedKey = 'WEBP';
+    else if (norm.includes('GREEN SCREEN') && norm.includes('CHROMA KEY')) resolvedKey = 'Green Screen';
+    else if (norm.includes('GREEN SCREEN') || norm === 'GREEN SCREEN') resolvedKey = 'Green Screen';
+    else if (norm.includes('CHROMA KEY') || norm === 'CHROMA KEY') resolvedKey = 'Chroma Key';
+    else resolvedKey = raw;
+
+    const res = {
+      raw: raw,
+      key: resolvedKey,
+      displayName: resolvedKey === 'Auto' ? 'Otomatis (' + defaultFormatFor(assetProfile) + ')' : resolvedKey,
+      isNative: false,
+      isCompatible: false,
+      isIncompatible: false,
+      specs: '',
+      conflictNote: ''
+    };
+
+    if (assetProfile === 'Commercial Stock Vector Illustration') {
+      if (resolvedKey === 'Auto') {
+        res.isNative = true;
+        res.specs = 'Native Master Vector Formats: SVG (Clean XML, scalable viewBox, zero embedded raster) and EPS (PostScript vector geometry, CMYK/RGB compatible, preserved editable curves).';
+      } else if (resolvedKey === 'Semua Format') {
+        res.isCompatible = true;
+        res.specs = 'Complete Vector Distribution Package: SVG (Scalable web), EPS (Print & production interchange), AI (Layered Adobe Illustrator native), plus high-resolution PNG Transparan and JPEG previews.';
+      } else if (resolvedKey === 'SVG') {
+        res.isNative = true;
+        res.specs = 'Target Format: SVG. Clean, valid XML structure, scalable viewBox coordinates, non-destructive stroke-to-path options, properly closed paths, zero raster artifacts, pure alpha canvas transparency.';
+      } else if (resolvedKey === 'EPS') {
+        res.isNative = true;
+        res.specs = 'Target Format: EPS (EPS-10 compatible). PostScript vector outlines, CMYK/RGB print & digital compatibility, organized groups, no unexpanded effects, unclipped artboard bounding box.';
+      } else if (resolvedKey === 'AI') {
+        res.isNative = true;
+        res.specs = 'Target Format: AI (Adobe Illustrator Native). Fully editable artboards, organized layers, named groups, live vector shapes, pristine anchor point distribution.';
+      } else if (resolvedKey === 'PNG Transparan') {
+        res.isCompatible = true;
+        res.specs = 'Compatible Raster Preview / Export: 300 DPI high-resolution PNG Transparan render derived from master vector artwork. Genuine alpha-channel transparency, anti-aliased clean contour edges, zero white fringe.';
+      } else if (resolvedKey === 'JPEG / JPG') {
+        res.isCompatible = true;
+        res.specs = 'Compatible Raster Preview / Export: High-resolution sRGB JPEG preview rendered from master vector artwork on clean isolated solid background (white or neutral).';
+      } else if (resolvedKey === 'WEBP') {
+        res.isCompatible = true;
+        res.specs = 'Compatible Web Preview / Export: Lossless/high-quality WEBP raster export with preserved alpha transparency for responsive digital web application.';
+      } else if (resolvedKey === 'MP4' || resolvedKey === 'MOV' || resolvedKey === 'Green Screen' || resolvedKey === 'Chroma Key') {
+        res.isIncompatible = true;
+        res.conflictNote = 'FORMAT INCOMPATIBILITY ADVISORY: Target format ' + resolvedKey + ' is a video/motion production container, while the selected asset profile is Vector Illustration. The asset remains strictly produced as an authentic scalable Vector Illustration. If animated motion or keying is required, vector assets should be exported as separated SVG/AI graphic layers and rigged in motion design software.';
+        res.specs = resolvedKey === 'Green Screen'
+          ? 'Master Delivery: High-resolution Vector Graphics (SVG / EPS / AI). Vector elements rendered against solid green screen (#00FF00) for video keying.'
+          : (resolvedKey === 'Chroma Key'
+            ? 'Master Delivery: High-resolution Vector Graphics (SVG / EPS / AI). Vector elements structured on contrasting key color backdrop for chroma key compositing.'
+            : 'Master Delivery: High-resolution Vector Graphics (SVG / EPS / AI). Vector elements structured into separated groups ready for motion graphics rigging.');
+      }
+    } else if (assetProfile === 'Commercial Stock Photography') {
+      if (resolvedKey === 'Auto') {
+        res.isNative = true;
+        res.specs = 'Native Photographic Master: High-resolution uncompressed JPEG / JPG (sRGB / Adobe RGB, 300 DPI equivalent, full optical sensor resolution, zero over-compression).';
+      } else if (resolvedKey === 'Semua Format') {
+        res.isCompatible = true;
+        res.specs = 'Comprehensive Photographic Delivery Package: Uncompressed JPEG/JPG Master, Lossless WEBP, High-Res TIFF, and isolated subject PNG Transparan (when applicable).';
+      } else if (resolvedKey === 'JPEG / JPG') {
+        res.isNative = true;
+        res.specs = 'Target Format: JPEG / JPG. Uncompressed commercial stock master, 24-bit sRGB color space, crisp optical sharpness, authentic skin textures, natural micro-contrast, zero artifacting.';
+      } else if (resolvedKey === 'WEBP') {
+        res.isNative = true;
+        res.specs = 'Target Format: WEBP. Modern high-efficiency photographic master with lossy/lossless dynamic range preservation and compact delivery.';
+      } else if (resolvedKey === 'PNG Transparan') {
+        res.isCompatible = true;
+        res.specs = 'Target Format: PNG Transparan. Commercial isolated photographic subject/portrait cutout. Meticulous anti-aliased subject extraction, smooth hair/edge masking, pure alpha transparency canvas, zero halo.';
+      } else if (resolvedKey === 'AI' || resolvedKey === 'EPS' || resolvedKey === 'SVG') {
+        res.isIncompatible = true;
+        res.conflictNote = 'FORMAT INCOMPATIBILITY ADVISORY: Target format ' + resolvedKey + ' is an editable vector format, while the selected asset profile is Commercial Stock Photography. Photorealistic optical photography cannot be represented as native mathematical vector curves without loss of photographic integrity. The asset remains strictly produced as a high-resolution commercial photograph.';
+        res.specs = 'Production Resolution: Produced as authentic high-resolution photography (JPEG/TIFF). A stylized vector trace is not a substitute for photographic realism.';
+      } else if (resolvedKey === 'MP4' || resolvedKey === 'MOV' || resolvedKey === 'Green Screen' || resolvedKey === 'Chroma Key') {
+        res.isIncompatible = true;
+        res.conflictNote = 'FORMAT INCOMPATIBILITY ADVISORY: Target format ' + resolvedKey + ' is a video/motion production format, while the selected asset profile is Commercial Photography (still image). The asset is produced as a high-resolution still commercial photograph. For moving footage, switch Asset Profile to Commercial Stock Footage.';
+        res.specs = resolvedKey === 'Green Screen'
+          ? 'Master Delivery: High-resolution still commercial photograph (JPEG 300 DPI equivalent) captured against a solid green screen (#00FF00) studio background.'
+          : (resolvedKey === 'Chroma Key'
+            ? 'Master Delivery: High-resolution still commercial photograph (JPEG 300 DPI equivalent) with high-contrast chroma key backdrop for subject extraction.'
+            : 'Master Delivery: High-resolution still commercial photograph (JPEG 300 DPI equivalent).');
+      }
+    } else if (assetProfile === 'Commercial Stock Raster Artwork') {
+      if (resolvedKey === 'Auto') {
+        res.isNative = true;
+        res.specs = 'Native Raster Master: High-resolution PNG Transparan (for isolated cutout/graphics) or pristine JPEG / JPG (for full-canvas digital paintings and backgrounds).';
+      } else if (resolvedKey === 'Semua Format') {
+        res.isCompatible = true;
+        res.specs = 'Complete Raster Commercial Package: High-resolution PNG Transparan (alpha channel), uncompressed JPEG/JPG, modern WEBP, and layered source file (PSD/TIFF).';
+      } else if (resolvedKey === 'PNG Transparan') {
+        res.isNative = true;
+        res.specs = 'Target Format: PNG Transparan. 300 DPI high-resolution raster graphic with true 8-bit/16-bit alpha channel transparency, crisp edge definition, no background bounding box, zero checkerboard imitation.';
+      } else if (resolvedKey === 'JPEG / JPG') {
+        res.isNative = true;
+        res.specs = 'Target Format: JPEG / JPG. Full-canvas high-resolution digital painting or raster artwork, rich organic brush texture, deep color gradation, uncompressed commercial presentation.';
+      } else if (resolvedKey === 'WEBP') {
+        res.isNative = true;
+        res.specs = 'Target Format: WEBP. Modern high-fidelity raster graphic with lossless or high-quality lossy compression suitable for web applications.';
+      } else if (resolvedKey === 'AI' || resolvedKey === 'EPS' || resolvedKey === 'SVG') {
+        res.isIncompatible = true;
+        res.conflictNote = 'FORMAT INCOMPATIBILITY ADVISORY: Target format ' + resolvedKey + ' is a vector format, while the selected asset profile is Raster Artwork (digital painting / pixel-based rendering). Raster artwork inherently relies on organic pixel brushwork and texture. To produce ' + resolvedKey + ', an automated or manual vector tracing bridge is required. The asset remains authentic high-resolution raster artwork.';
+        res.specs = 'Production Resolution: High-resolution raster master (PNG/JPEG). Vector delivery requires a dedicated vectorization bridge.';
+      } else if (resolvedKey === 'MP4' || resolvedKey === 'MOV' || resolvedKey === 'Green Screen' || resolvedKey === 'Chroma Key') {
+        res.isIncompatible = true;
+        res.conflictNote = 'FORMAT INCOMPATIBILITY ADVISORY: Target format ' + resolvedKey + ' is a video container / motion specification, while the selected asset profile is Raster Artwork (still artwork). The asset is produced as high-resolution still raster artwork.';
+        res.specs = resolvedKey === 'Green Screen'
+          ? 'Master Delivery: High-resolution still raster artwork (PNG / JPEG) rendered on a solid green screen (#00FF00) background.'
+          : (resolvedKey === 'Chroma Key'
+            ? 'Master Delivery: High-resolution still raster artwork (PNG / JPEG) with high-contrast background optimized for chroma key extraction.'
+            : 'Master Delivery: High-resolution still raster artwork (PNG / JPEG).');
+      }
+    } else if (assetProfile === 'Commercial Stock Footage') {
+      if (resolvedKey === 'Auto') {
+        res.isNative = true;
+        res.specs = 'Native Video Master: MP4 (H.264 / H.265 encoded, 4K UHD 3840x2160, 24/30/60 fps, high bitrate, progressive scan).';
+      } else if (resolvedKey === 'Semua Format') {
+        res.isCompatible = true;
+        res.specs = 'Comprehensive Stock Video Package: Apple ProRes 422 HQ QuickTime (.MOV) master, H.264/H.265 Web-optimized MP4 master, 4K UHD, plus full-resolution JPEG poster frame preview.';
+      } else if (resolvedKey === 'MP4') {
+        res.isNative = true;
+        res.specs = 'Target Format: MP4 Container. Progressive scan, H.264/H.265 compression, 4K UHD (3840x2160), pristine temporal consistency, smooth motion cadence.';
+      } else if (resolvedKey === 'MOV') {
+        res.isNative = true;
+        res.specs = 'Target Format: QuickTime MOV. Broadcast-grade Apple ProRes 422 HQ / ProRes 4444 codec, 10-bit color depth, uncompressed dynamic latitude for professional post-production color grading.';
+      } else if (resolvedKey === 'Green Screen') {
+        res.isNative = true;
+        res.specs = 'Target Format: Green Screen Video Master. 4K UHD MP4/MOV footage with a solid, uniform pure green background (#00FF00). Flat, evenly illuminated with zero shadows or gradients, complete subject isolation, strict avoidance of green hues on subject for conventional keying.';
+      } else if (resolvedKey === 'Chroma Key') {
+        res.isNative = true;
+        res.specs = 'Target Format: Chroma Key Video Master. 4K UHD footage optimized for chroma key removal. High-contrast key backdrop (Chroma Green #00FF00, Chroma Blue #0000FF, or Custom), clean edge contours, minimal color spill, uncompressed color sub-sampling without automatic alpha transparency.';
+      } else {
+        res.isIncompatible = true;
+        res.conflictNote = 'FORMAT INCOMPATIBILITY ADVISORY: Target format ' + resolvedKey + ' is a static still image or vector format, while the selected asset profile is Commercial Stock Footage (video). A static file format cannot represent temporal frame continuity or moving footage. The asset remains strictly produced as a commercial stock video clip. A ' + resolvedKey + ' format can only serve as a single thumbnail preview frame or storyboard poster.';
+        res.specs = 'Master Delivery: Professional 4K Commercial Stock Video (MP4 / MOV). Still format ' + resolvedKey + ' serves exclusively as a promotional poster frame.';
+      }
+    }
+
+    return res;
+  }
+
+  function defaultFormatFor(assetProfile){
+    if (assetProfile === 'Commercial Stock Footage') return 'MP4';
+    if (assetProfile === 'Commercial Stock Photography') return 'JPEG / JPG';
+    if (assetProfile === 'Commercial Stock Raster Artwork') return 'PNG Transparan / JPEG';
+    return 'SVG / EPS';
+  }
+
+  // ==========================================
+  // LAYER A: DYNAMIC SEMANTIC EXTRACTION ENGINE
+  // ==========================================
+  function deriveSubtitle(concept, context, niche){
+    const text = (concept + ' ' + context + ' ' + (niche||'')).toLowerCase();
+    if (/two-factor|2fa|otp|verification|authenticat/.test(text)) return 'SMARTPHONE OTP VERIFICATION & DIGITAL ACCOUNT SECURITY';
+    if (/e-commerce|shop|cart|checkout|store|retail|buy/.test(text)) return 'E-COMMERCE UI/UX ASSET';
+    if (/ai|chatbot|assistant|bot|virtual/.test(text)) return 'CONVERSATIONAL AI & UI/UX ASSET';
+    if (/cybersecurity|security|shield|lock|defense|network/.test(text)) return 'IT SECURITY & ENTERPRISE ASSET';
+    if (/doctor|medical|health|clinic|nurse|patient/.test(text)) return 'HEALTHCARE & CLINICAL ASSET';
+    if (/food|chef|cooking|culinary|restaurant|cafe/.test(text)) return 'CULINARY & HOSPITALITY ASSET';
+    if (/solar|eco|energy|green|sustainable/.test(text)) return 'CLEAN ENERGY & ESG ASSET';
+    if (/finance|bank|money|budget|investment/.test(text)) return 'FINTECH & FINANCIAL ASSET';
+    if (/fitness|gym|workout|athlete|sport/.test(text)) return 'FITNESS & WELLNESS ASSET';
+    return 'COMMERCIAL MICROSTOCK VECTOR DESIGN';
+  }
+
+  // ==========================================
+  // V1.7.0 UNIVERSAL 15-SECTION PROMPT GENERATION ENGINE
+  // ==========================================
+
+  function derive15SemanticDetails(concept, context){
+    const s = (concept + ' ' + context).toLowerCase();
+    const cleanC = String(concept || '').trim().replace(/[.]+$/, '');
+    const upperConcept = cleanC.toUpperCase();
+
+    // 1. Two-Factor Authentication (2FA)
+    if (/two-factor|2fa|otp|verification|authenticat/.test(s)) {
+      return {
+        upperConcept: upperConcept,
+        subtitle: 'SMARTPHONE OTP VERIFICATION & DIGITAL ACCOUNT SECURITY',
+        conceptPhrase: '**Two-Factor Authentication (2FA)**',
+        coreMessage: 'Smartphone-based secondary authentication using a six-digit One-Time Password (OTP), supported by recognizable digital security indicators.',
+        primaryObjective: 'Create a premium, original, commercially versatile stock vector illustration representing **Two-Factor Authentication (2FA)**.\n\nThe illustration must immediately communicate the concept of an additional identity verification step required to securely access a digital account.\n\n**Core visual message:** Smartphone-based secondary authentication using a six-digit One-Time Password (OTP), supported by recognizable digital security indicators.\n\nPrioritize semantic accuracy, immediate recognition, professional graphic construction, and broad commercial usability.',
+        conceptLockItems: [
+          'A modern smartphone as the dominant primary object.',
+          'A clearly recognizable six-digit OTP verification interface.',
+          'A prominent security shield with a keyhole displayed on the smartphone screen.',
+          'A subtle green checkmark confirming successful verification.',
+          'A minimalist metallic key as a supporting security symbol.',
+          'A padlocked message bubble representing secure digital communication.',
+          'A balanced conceptual composition communicating additional identity verification.'
+        ],
+        conceptLockFooter: '**Non-negotiable:** The smartphone and OTP verification process must remain the central subject. Supporting security symbols must never replace or overpower the authentication concept.\n\nDo not transform the illustration into generic cybersecurity, online banking, cryptocurrency, hacking, or standalone password protection imagery.',
+        primarySubjectName: 'SMARTPHONE & VERIFICATION INTERFACE',
+        primarySubjectDesc: 'Create a professionally proportioned, contemporary smartphone with:\n\n- Clean geometric device construction.\n- Smooth rounded corners.\n- Clearly defined screen and outer frame.\n- Balanced device proportions.\n- A polished but minimal corporate technology appearance.\n- A prominent authentication interface.\n\nThe smartphone must occupy the strongest visual position and remain immediately recognizable at reduced display sizes.',
+        interfaceTitle: 'TWO-FACTOR AUTHENTICATION SYSTEM (2FA) INTERFACE DETAILS',
+        interfaceDesc: 'Design a sophisticated but minimal authentication screen featuring:\n\n**A. Security Shield**\n\n- Prominent shield symbol.\n- Clearly recognizable central keyhole.\n- Clean geometric construction.\n- Ocean-blue and cyan color treatment.\n\n**B. Six-Digit OTP Verification**\n\n- Six distinct, evenly spaced verification input fields.\n- Clearly recognizable one-time password entry interface.\n- Consistent spacing and alignment.\n- Strong visual contrast.\n- Minimal interface details.\n\n**C. Verification Confirmation**\n\n- Small emerald-green checkmark badge.\n- Clear successful authentication indication.\n- Visually associated with the OTP verification process.\n\nThe screen must communicate an additional identity verification step rather than an ordinary password-entry screen.',
+        floatingElements: 'Integrate two supporting objects around the smartphone:\n\n**A. Minimalist Metallic Key**\n\n- Simple, elegant geometric key silhouette.\n- Controlled metallic-gray appearance.\n- Clean vector construction.\n- Secondary visual prominence.\n\n**B. Padlocked Message Bubble**\n\n- Clearly recognizable message or communication bubble.\n- Small integrated padlock symbol.\n- Represents secure digital communication.\n- Minimal visual detail.\n- Balanced placement relative to the smartphone.\n\nThese objects must enhance the cybersecurity context without creating competing focal points.\n\nAvoid adding unnecessary decorative technology symbols.',
+        visualHierarchy: 'Maintain this strict visual priority:\n\n1. Smartphone — primary focal point.\n2. Six-digit OTP verification interface — essential authentication indicator.\n3. Shield with keyhole — primary security symbol.\n4. Green verification checkmark — successful authentication indicator.\n5. Metallic key and padlocked message bubble — secondary supporting elements.\n\nEvery object must contribute to one coherent visual message.',
+        composition: '**MANDATORY COMPOSITION: Centered, Balanced Conceptual Scene.**\n\nCreate a visually balanced arrangement featuring the smartphone at the center.\n\nPosition the floating key and padlocked message bubble around the device in a controlled, harmonious arrangement.\n\nRequirements:\n\n- Strong central visual hierarchy.\n- Balanced left-right visual weight.\n- Natural spatial relationships.\n- Generous negative space around the entire illustration.\n- Consistent visual scale between supporting objects.\n- Clear separation between individual graphic elements.\n- No accidental overlaps.\n- No cropped objects.\n- No elements touching the canvas boundaries.\n- Excellent readability at small UI and thumbnail sizes.\n\nDo not force supporting objects into symmetrical positions if doing so reduces natural visual balance.',
+        colorPalette: 'Use a sophisticated corporate technology color palette:\n\n- Ocean blue — primary technology and trust color.\n- Cyan — secondary digital interface accent.\n- Emerald green — successful authentication confirmation.\n- Navy blue — structural contrast.\n- Neutral slate gray — smartphone frame and supporting elements.\n- Pure white — interface and background.\n\nMaintain:\n\n- Harmonious color relationships.\n- Strong visual contrast.\n- Controlled saturation.\n- Consistent color distribution.\n- Professional commercial presentation.\n\nGreen must be reserved primarily for successful verification indicators.',
+        optimizationItems: [
+          'Cybersecurity educational publications.',
+          'Two-factor authentication articles.',
+          'Digital account security presentations.',
+          'Corporate information security materials.',
+          'Website and application UI illustrations.',
+          'Digital marketing collateral.',
+          'Technology blogs.',
+          'Instructional materials.',
+          'Commercial stock vector marketplaces.'
+        ],
+        qcItems: [
+          'Clean and closed vector shapes where appropriate.',
+          'Smooth Bézier curves.',
+          'Consistent stroke alignment.',
+          'Accurate smartphone proportions.',
+          'Properly constructed OTP fields.',
+          'Clearly recognizable shield and keyhole.',
+          'Correctly integrated padlock symbol.',
+          'No malformed geometry.',
+          'No stray anchor points.',
+          'No duplicated objects.',
+          'No unwanted gaps.',
+          'No broken outlines.',
+          'No unintended clipping.',
+          'No accidental object intersections.',
+          'No inconsistent line thickness.'
+        ],
+        validationItems: [
+          'Is the smartphone the dominant visual object?',
+          'Is the six-digit OTP interface clearly recognizable?',
+          'Does the shield contain a recognizable keyhole?',
+          'Is the green checkmark associated with successful verification?',
+          'Are the metallic key and locked message bubble supporting elements?',
+          'Does the composition communicate Two-Factor Authentication rather than generic cybersecurity?',
+          'Is the visual hierarchy immediately understandable?',
+          'Is the composition centered and balanced?',
+          'Is sufficient negative space preserved?',
+          'Does the artwork meet professional commercial stock vector standards?'
+        ],
+        directiveSummary: 'TWO-FACTOR AUTHENTICATION (2FA) COMMERCIAL STOCK VECTOR ILLUSTRATION featuring a modern smartphone, a prominent shield with keyhole, a six-digit OTP verification interface, a green successful authentication indicator, a minimalist metallic key, and a padlocked message bubble'
+      };
+    }
+
+    // 2. E-Commerce & Shopping Cart
+    if (/e-commerce|cart|checkout|shop|store/.test(s)) {
+      return {
+        upperConcept: upperConcept,
+        subtitle: 'SHOPPING CART CHECKOUT & E-COMMERCE UI/UX ASSET',
+        conceptPhrase: '**' + cleanC + '**',
+        coreMessage: 'Shopping cart checkout interaction with clear e-commerce action symbols and clean UI components.',
+        primaryObjective: 'Create a premium, original, commercially versatile stock vector illustration representing **' + cleanC + '**.\n\nThe illustration must immediately communicate seamless e-commerce purchasing and modern online checkout.\n\n**Core visual message:** Shopping cart checkout interaction with clear e-commerce action symbols and clean UI components.\n\nPrioritize semantic accuracy, immediate recognition, professional graphic construction, and broad commercial usability.',
+        conceptLockItems: [
+          'A shopping cart icon as the dominant primary object.',
+          'A clear digital checkout indicator or checkmark.',
+          'Clean geometric wireframe basket structure and wheels.',
+          'Floating e-commerce purchase cues (payment card or secure badge).',
+          'A balanced isolated conceptual scene communicating immediate digital checkout.'
+        ],
+        conceptLockFooter: '**Non-negotiable:** The shopping cart and checkout action must remain the central focal point. Supporting symbols must reinforce online shopping rather than generic business.',
+        primarySubjectName: 'SHOPPING CART ICON',
+        primarySubjectDesc: 'Create a clean, recognizable shopping cart with balanced proportions, smooth rounded corners, accurate wheels, and an ergonomic handle, optimized for immediate UI readability.',
+        interfaceTitle: 'CHECKOUT AND INTERFACE ELEMENTS',
+        interfaceDesc: 'Design clean digital checkout cues including subtle checkmark confirmation, clear item indicators, and high-contrast purchase components.',
+        floatingElements: 'Integrate minimal floating e-commerce symbols around the cart (such as a secure payment card silhouette or checkmark badge) without cluttering the silhouette.',
+        visualHierarchy: 'Maintain strict visual priority:\n\n1. Shopping cart — primary focal point.\n2. Checkout / Purchase cue — secondary focal point.\n3. Supporting payment badges — balanced secondary accents.',
+        composition: '**MANDATORY COMPOSITION: Centered, Balanced Conceptual Scene.**\n\nPosition the shopping cart centrally with generous negative space and clear UI breathing room.',
+        colorPalette: 'Use a vibrant, trustworthy commercial palette:\n\n- Digital cobalt blue — primary action and trust.\n- Emerald green — checkout confirmation and success.\n- Slate gray — structural wireframe.\n- Pure white — background and highlights.',
+        optimizationItems: [
+          'E-commerce website checkout funnels and mobile shopping apps.',
+          'Retail marketing banners and commercial email campaigns.',
+          'Fintech payment gateway documentation and blogs.',
+          'Commercial microstock catalogs.'
+        ],
+        qcItems: [
+          'Pristine closed vector paths with zero unexpanded strokes.',
+          'Smooth curves and balanced line weights.',
+          'Zero jagged artifacts or unintended path overlaps.'
+        ],
+        validationItems: [
+          'Is the shopping cart immediately recognizable at small sizes?',
+          'Does it clearly communicate online shopping and checkout?',
+          'Is the negative space clean and isolated?'
+        ],
+        directiveSummary: cleanC.toUpperCase() + ' COMMERCIAL STOCK VECTOR ILLUSTRATION featuring a clean shopping cart icon, digital checkout indicator, and modern UI cues'
+      };
+    }
+
+    // 3. AI & Chatbot Assistant
+    if (/ai|chatbot|assistant|bot|virtual/.test(s)) {
+      return {
+        upperConcept: upperConcept,
+        subtitle: 'CONVERSATIONAL CHATBOT AVATAR & AI UI INTERFACE',
+        conceptPhrase: '**' + cleanC + '**',
+        coreMessage: 'Intelligent conversational AI assistant interacting with modern user interface components and chat speech bubbles.',
+        primaryObjective: 'Create a premium, original, commercially versatile stock vector illustration representing **' + cleanC + '**.\n\nThe illustration must immediately communicate intelligent conversational AI assistance and friendly user automation.\n\n**Core visual message:** Intelligent conversational AI assistant interacting with modern user interface components.\n\nPrioritize semantic accuracy, immediate recognition, professional graphic construction, and broad commercial usability.',
+        conceptLockItems: [
+          'An intelligent AI assistant avatar or robotic chatbot head as primary subject.',
+          'Clean conversational UI cards and speech dialogue bubbles.',
+          'Glowing digital intelligence indicators and neural waveform accents.',
+          'A balanced futuristic composition communicating friendly, efficient AI interaction.'
+        ],
+        conceptLockFooter: '**Non-negotiable:** The AI assistant and conversational interaction must remain the central theme. Do not convert into generic robot battle or dark sci-fi.',
+        primarySubjectName: 'AI CHATBOT AVATAR & CONVERSATION UI',
+        primarySubjectDesc: 'Create a friendly, approachable, futuristic AI assistant symbol with smooth geometric curves, clean facial or sensor cues, and modern tech styling.',
+        interfaceTitle: 'CONVERSATIONAL INTERFACE DETAILS',
+        interfaceDesc: 'Design sleek digital speech bubbles, prompt input fields, and modern UI cards showing responsive intelligent query resolution.',
+        floatingElements: 'Integrate floating digital sparkle cues, neural nodes, and soundwave accents in a controlled arrangement around the central AI avatar.',
+        visualHierarchy: 'Maintain strict visual priority:\n\n1. AI Assistant entity — primary focal point.\n2. Conversational speech card — secondary focal point.\n3. Digital intelligence cues — supporting accents.',
+        composition: '**MANDATORY COMPOSITION: Centered, Balanced Conceptual Scene.**\n\nPosition the AI chatbot centrally with harmonious left-right balance and ample breathing room.',
+        colorPalette: 'Use a high-tech corporate palette:\n\n- Tech cyan and electric blue — core AI energy and intelligence.\n- Deep navy — structural contrast.\n- Soft purple/violet — modern innovation accent.\n- Pure white — interface clarity and background.',
+        optimizationItems: [
+          'AI software landing pages and SaaS marketing collateral.',
+          'Customer service automation platforms and live-chat interfaces.',
+          'Mobile conversational UI onboarding flows.',
+          'Tech blog editorial visuals and presentation slides.'
+        ],
+        qcItems: [
+          'Pristine vector geometry with smooth Bézier curvature.',
+          'Consistent stroke weights across all UI elements.',
+          'No overlapping artifacts or stray paths.'
+        ],
+        validationItems: [
+          'Is the AI assistant immediately recognizable?',
+          'Does it convey intelligence and friendly user assistance?',
+          'Is the visual hierarchy clear and uncrowded?'
+        ],
+        directiveSummary: cleanC.toUpperCase() + ' VECTOR ILLUSTRATION featuring a modern chatbot avatar, conversational UI speech bubbles, and digital intelligence cues'
+      };
+    }
+
+    // 4. Healthcare & Medical
+    if (/doctor|medical|health|clinic|nurse|patient/.test(s)) {
+      return {
+        upperConcept: upperConcept,
+        subtitle: 'CLINICAL CONSULTATION & HEALTHCARE TELEMEDICINE',
+        conceptPhrase: '**' + cleanC + '**',
+        coreMessage: 'Professional healthcare consultation communicating patient trust, clinical diagnostics, and empathetic medical care.',
+        primaryObjective: 'Create a premium, original, commercially versatile stock visual representation of **' + cleanC + '**.\n\nThe asset must immediately communicate clinical professionalism, empathetic patient care, and trusted medical consultation.\n\n**Core visual message:** Professional healthcare consultation communicating patient trust, clinical diagnostics, and empathetic medical care.\n\nPrioritize semantic accuracy, immediate recognition, and broad commercial usability.',
+        conceptLockItems: [
+          'A professional medical practitioner or clinician as central figure.',
+          'Recognizable diagnostic instruments (stethoscope, digital medical tablet).',
+          'Clinical consultation interaction communicating empathy and expertise.',
+          'Clean, dignified healthcare presentation with high commercial value.'
+        ],
+        conceptLockFooter: '**Non-negotiable:** The medical consultation and healthcare context must remain central. Do not depict alarming surgical trauma or morbid emergency distress.',
+        primarySubjectName: 'HEALTHCARE PROFESSIONAL & PATIENT CONSULTATION',
+        primarySubjectDesc: 'Depict a confident, empathetic healthcare professional in clean clinical attire conducting a thorough consultation.',
+        interfaceTitle: 'CLINICAL AND DIAGNOSTIC ELEMENTS',
+        interfaceDesc: 'Incorporate clean medical tools such as a modern stethoscope, digital health record tablet, and subtle vital sign indicators.',
+        floatingElements: 'Include tasteful supporting medical cues such as a subtle clinical cross badge and vital telemetry line in a controlled, supportive arrangement.',
+        visualHierarchy: 'Maintain strict visual priority:\n\n1. Healthcare clinician — primary focal point.\n2. Clinical diagnostic tools — secondary focus.\n3. Telemetry and care badges — supporting accents.',
+        composition: '**MANDATORY COMPOSITION: Centered, Balanced Conceptual Scene.**\n\nCentered arrangement with generous negative space and professional medical clarity.',
+        colorPalette: 'Use a calming clinical trust palette:\n\n- Sterile cyan and hospital blue — primary medical trust.\n- Mint green — health and recovery.\n- Pure white — clinical cleanliness.\n- Warm coral accent — human empathy.',
+        optimizationItems: [
+          'Hospital and healthcare advertising campaigns.',
+          'Telemedicine application UI/UX interfaces.',
+          'Medical educational brochures and health blogs.',
+          'Commercial stock catalogs for clinical wellness.'
+        ],
+        qcItems: [
+          'Clean paths with accurate human proportions.',
+          'Smooth curves and balanced lighting or stroke weights.',
+          'No distorted geometry or visual noise.'
+        ],
+        validationItems: [
+          'Does it clearly communicate professional clinical care?',
+          'Are medical instruments authentic and recognizable?',
+          'Is the composition dignified and commercially versatile?'
+        ],
+        directiveSummary: cleanC.toUpperCase() + ' COMMERCIAL ASSET featuring a professional clinician, stethoscope, digital chart, and clinical health consultation'
+      };
+    }
+
+    // 5. Default Fallback
+    return {
+      upperConcept: upperConcept,
+      subtitle: 'COMMERCIAL STOCK PRODUCTION',
+      conceptPhrase: '**' + cleanC + '**',
+      coreMessage: 'Authentic commercial representation of ' + cleanC + ' with immediate semantic recognition and balanced microstock aesthetics.',
+      primaryObjective: 'Create a premium, original, commercially versatile stock visual asset representing **' + cleanC + '**.\n\nThe artwork must immediately communicate the concept with clarity and professional microstock appeal.\n\n**Core visual message:** Authentic commercial representation of ' + cleanC + ' with immediate semantic recognition and balanced microstock aesthetics.\n\nPrioritize semantic accuracy, immediate recognition, professional graphic construction, and broad commercial usability.',
+      conceptLockItems: [
+        cleanC + ' as the dominant primary visual focus.',
+        'Core functional components and authentic domain-specific visual indicators.',
+        'Balanced conceptual composition communicating immediate commercial clarity.',
+        'Clean silhouettes with accurate proportions.'
+      ],
+      conceptLockFooter: '**Non-negotiable:** The core concept of ' + cleanC + ' must remain the central subject. Supporting elements must reinforce rather than overpower the concept.',
+      primarySubjectName: upperConcept,
+      primarySubjectDesc: 'Create a professionally proportioned, contemporary representation of ' + cleanC + ' with clean geometric construction, smooth contours, and balanced graphic proportions.',
+      interfaceTitle: 'FUNCTIONAL AND VISUAL DETAILS',
+      interfaceDesc: 'Design clean, recognizable visual components directly representing ' + cleanC + ' with consistent spacing, high contrast, and refined microstock aesthetics.',
+      floatingElements: 'Integrate balanced supporting graphic elements around the primary subject to enhance the commercial context without creating competing focal points.',
+      visualHierarchy: 'Maintain strict visual priority:\n\n1. ' + cleanC + ' — primary focal point.\n2. Core functional indicator — secondary focus.\n3. Supporting contextual accents — balanced secondary elements.',
+      composition: '**MANDATORY COMPOSITION: Centered, Balanced Conceptual Scene.**\n\nCreate a visually balanced arrangement with strong central visual hierarchy, generous negative space, and excellent readability at both small UI and thumbnail sizes.',
+      colorPalette: 'Use a professional commercial color palette with harmonious color relationships, strong visual contrast, controlled saturation, and consistent color distribution.',
+      optimizationItems: [
+        'Commercial advertising and brand campaigns.',
+        'Website and application UI/UX visual assets.',
+        'Corporate presentations, whitepapers, and reports.',
+        'Digital marketing collateral and promotional landing pages.',
+        'Commercial stock marketplaces (Adobe Stock, Freepik, Shutterstock).'
+      ],
+      qcItems: [
+        'Clean and closed outlines where appropriate.',
+        'Smooth Bézier curves and consistent alignment.',
+        'Accurate proportional geometry.',
+        'No malformed geometry or stray anchor points.',
+        'No broken outlines or unintended clipping.',
+        'No inconsistent line thickness.'
+      ],
+      validationItems: [
+        'Is ' + cleanC + ' the dominant visual object?',
+        'Is the core commercial meaning immediately recognizable?',
+        'Is the visual hierarchy clear and uncrowded?',
+        'Is the composition centered and balanced?',
+        'Does the artwork meet professional commercial stock standards?'
+      ],
+      directiveSummary: cleanC.toUpperCase() + ' COMMERCIAL STOCK ASSET'
+    };
+  }
+
+  function getFormatSpecificSections(formatKey, assetProfile, formatInfo){
+    const k = String(formatKey || 'Auto').toUpperCase();
+    const isFootage = assetProfile === 'Commercial Stock Footage';
+    const isPhoto = assetProfile === 'Commercial Stock Photography';
+    const isRaster = assetProfile === 'Commercial Stock Raster Artwork';
+    const isVector = assetProfile === 'Commercial Stock Vector Illustration';
+
+    // 1. Background requirements for Section 10
+    let bgRequirements = '';
+    if (k === 'GREEN SCREEN' || (k.includes('GREEN') && k.includes('SCREEN'))) {
+      bgRequirements = '**BACKGROUND: Solid Green Screen (#00FF00) Studio Isolation.**\n\nRequirements:\n\n- Uniform solid pure green screen background (#00FF00) across the entire frame.\n- Perfectly flat and evenly lit illumination with zero gradients, vignettes, textures, patterns, wrinkles, or floor shadows.\n- Sharp, distinct physical separation between the subject and the green backdrop.\n- Strict color avoidance: No green clothing, green accessories, or green details on the subject that could cause accidental keying or loss of detail.\n- Engineered for conventional post-production green screen keying and background replacement.';
+    } else if (k === 'CHROMA KEY' || (k.includes('CHROMA') && k.includes('KEY'))) {
+      bgRequirements = '**BACKGROUND: Optimized High-Contrast Chroma Key Studio Backdrop.**\n\nRequirements:\n\n- Uniform, consistent key color backdrop providing maximum visual contrast against the subject.\n- Supported key colors: Pure Chroma Green (#00FF00), Chroma Blue (#0000FF), or high-contrast Custom key color tailored to subject tones.\n- Clean edge definition: Backlighting and rim separation to eliminate key color spill, fringe, and edge color contamination on the subject.\n- Note: Chroma Key footage does NOT have built-in alpha transparency; background remains solid key color for clean matte extraction in video editing suites.\n- Prioritizes clean edge matte pulling, high contrast subject isolation, and zero color spill contamination.';
+    } else if (k === 'SVG' || k.includes('PNG')) {
+      bgRequirements = '**BACKGROUND: Pure transparent canvas (alpha channel enabled).**\n\nRequirements:\n\n- Completely isolated illustration on transparent canvas.\n- True alpha transparency channel (no white background bounding box).\n- No simulated transparency using checkerboard patterns.\n- Generous negative space around the artwork bounds.\n- Clean separation between the artwork and background.';
+    } else if (k === 'MP4' || k === 'MOV') {
+      bgRequirements = '**BACKGROUND: Professional motion studio isolation or seamless pure background.**\n\nRequirements:\n\n- High contrast subject isolation suitable for motion design and video compositing.\n- Generous negative space around the primary subject bounds.\n- If Chroma Key is requested, use solid pure green screen (#00FF00) with zero spill.';
+    } else {
+      bgRequirements = '**BACKGROUND: Pure seamless white (#FFFFFF).**\n\nRequirements:\n\n- Completely isolated subject on clean white backdrop.\n- No distracting environmental clutter.\n- No decorative background patterns or accidental gradients.\n- Generous negative space on every side for commercial copy placement.\n- Clear, crisp separation between the subject and background.\n\nDo not simulate transparency using checkerboard patterns.';
+    }
+
+    // 2. Output requirements for Section 13
+    let outputRequirements = '';
+    const conflict = formatInfo.conflictNote ? (formatInfo.conflictNote + '\n\n') : '';
+
+    if (k === 'SVG') {
+      if (isPhoto || isFootage) {
+        outputRequirements = conflict + '**Selected Target Format:** SVG (Scalable Vector Graphics).\n**Asset Profile Advisory:** Asset is produced as authentic ' + (isPhoto ? 'photography' : 'stock video footage') + '. SVG target requires vector silhouette or UI container wrapping.\n\nTechnical specifications:\n- Valid, well-formed XML code with scalable viewBox attribute.\n- Resolution-independent vector boundaries.\n- Zero raster artifacting or pixelation on vector paths.';
+      } else {
+        outputRequirements = '**Selected Target Format:** SVG (Scalable Vector Graphics).\n**Asset Type:** Scalable Vector Graphics for Web and UI/UX.\n\nTechnical specifications:\n- Valid, well-formed XML code with scalable viewBox attribute.\n- Resolution-independent mathematical vector curves.\n- Clean path structure with minimal redundant anchor points.\n- Transparent background with pure alpha channel.\n- No embedded raster images or unexpanded live effects.\n- Compatible with all modern web browsers and design tools (Figma, Sketch, Adobe XD).\n\nExport deliverables:\n1. SVG — primary delivery file (optimized clean XML).\n2. High-resolution PNG preview (transparent background).';
+      }
+    } else if (k === 'EPS') {
+      if (isPhoto || isFootage) {
+        outputRequirements = conflict + '**Selected Target Format:** EPS (Encapsulated PostScript).\n**Asset Profile Advisory:** Asset produced as authentic ' + (isPhoto ? 'photography' : 'stock video footage') + '. EPS delivery provides vector tracing bridge or encapsulated layout.\n\nTechnical specifications:\n- EPS-10 standard format for universal vector stock compatibility.\n- CMYK and RGB color space compatibility.';
+      } else if (isRaster) {
+        outputRequirements = conflict + '**Selected Target Format:** EPS (Encapsulated PostScript).\n**Asset Profile Advisory:** Asset is authentic raster illustration. EPS delivery provides high-fidelity vector tracing bridge.\n\nTechnical specifications:\n- EPS-10 standard format for universal vector stock compatibility.\n- Preserved high-resolution contours.\n\nExport deliverables:\n1. EPS-10 — vector bridge deliverable.\n2. High-resolution raster preview.';
+      } else {
+        outputRequirements = '**Selected Target Format:** EPS (Encapsulated PostScript).\n**Asset Type:** Commercial Microstock Vector Interchange File.\n\nTechnical specifications:\n- EPS-10 standard format for universal vector stock compatibility.\n- CMYK and RGB color space compatibility.\n- All strokes, brushes, and text expanded into closed outlines.\n- Unclipped artboard bounding box matching artwork boundaries.\n- No locked layers or stray unpainted objects.\n- Compatible with Adobe Illustrator, CorelDRAW, and Affinity Designer.\n\nExport deliverables:\n1. EPS-10 — primary vector stock delivery file.\n2. High-resolution JPEG preview on seamless white (#FFFFFF).';
+      }
+    } else if (k === 'AI') {
+      if (isPhoto || isFootage) {
+        outputRequirements = conflict + '**Selected Target Format:** AI (Adobe Illustrator Native).\n**Asset Profile Advisory:** Produced as authentic ' + (isPhoto ? 'high-resolution photography' : 'commercial stock footage') + '. Delivered in editable vector format container for graphic layout integration.\n\nTechnical specifications:\n- Master artboard in Adobe Illustrator (.AI).\n- Organized layers and named groups.';
+      } else {
+        outputRequirements = '**Selected Target Format:** AI (Adobe Illustrator Native).\n**Asset Type:** Editable Vector Master Artwork.\n\nTechnical specifications:\n- Native Adobe Illustrator file with fully preserved vector layers.\n- Clean layer hierarchy with descriptive names.\n- Live geometric shapes with adjustable corner radii where appropriate.\n- Swatches saved in document color palette.\n- Color mode set to sRGB for digital UI/UX assets.\n\nExport deliverables:\n1. AI — native editable master file.\n2. High-resolution vector export preview.';
+      }
+    } else if (k.includes('PNG')) {
+      outputRequirements = '**Selected Target Format:** PNG Transparan (Lossless Raster with Alpha Channel).\n**Asset Type:** Isolated Transparent Digital Graphic.\n\nTechnical specifications:\n- Ultra-high resolution (4000x4000px minimum, 300 DPI equivalent).\n- True 24-bit/32-bit RGBA color with full alpha channel transparency.\n- Meticulously anti-aliased contour edges with zero white fringing or jagged artifacts.\n- Trimmed bounding box with balanced internal padding.\n- No simulated checkerboard transparency.\n\nExport deliverables:\n1. PNG — primary transparent cutout deliverable.';
+    } else if (k.includes('JPEG') || k.includes('JPG')) {
+      outputRequirements = '**Selected Target Format:** JPEG / JPG (High-Resolution Stock Image).\n**Asset Type:** High-Resolution Commercial Stock Asset.\n\nTechnical specifications:\n- Ultra-high resolution raster render (4000x4000px minimum, 300 DPI equivalent).\n- Seamless pure white background (#FFFFFF) with zero color cast or vignette.\n- sRGB color profile for accurate digital rendering and web display.\n- Minimum compression (Quality 100 / Maximum quality) with zero visible JPEG blocking artifacts.\n\nExport deliverables:\n1. JPEG / JPG — primary high-resolution stock delivery file.';
+    } else if (k === 'WEBP') {
+      outputRequirements = '**Selected Target Format:** WEBP (Modern High-Efficiency Web Format).\n**Asset Type:** High-Efficiency Digital Web Asset.\n\nTechnical specifications:\n- High-efficiency photographic master and web-optimized raster export.\n- Lossless/high-quality WEBP compression preserving sharp details.\n- Lightweight file footprint optimized for fast web loading and mobile application UI.\n\nExport deliverables:\n1. WEBP — primary web-optimized delivery file.';
+    } else if (k === 'MP4') {
+      outputRequirements = conflict + '**Selected Target Format:** MP4 Container (H.264 / H.265).\n**Asset Type:** ' + (isFootage ? 'Commercial Stock Video Footage.' : 'Motion Graphics / Animated Video Asset.') + '\n\nTechnical specifications:\n- Resolution: 16:9 4K UHD (3840x2160) progressive scan.\n- Smooth 30/60 fps temporal playback.\n- Clean H.264 / H.265 codec compression with high bitrate.\n\nExport deliverables:\n1. MP4 — high-definition master video file.';
+    } else if (k === 'MOV') {
+      outputRequirements = conflict + '**Selected Target Format:** QuickTime MOV (Apple ProRes 422 HQ).\n**Asset Type:** Broadcast-Grade Stock Video Asset.\n\nTechnical specifications:\n- Apple ProRes 422 HQ / ProRes 4444 with pristine color fidelity.\n- 10-bit 4:2:2 or 4:4:4:4 color depth for professional studio compositing.\n- Progressive scan 4K UHD mastering.\n\nExport deliverables:\n1. QuickTime MOV — broadcast master video file.';
+    } else if (k === 'GREEN SCREEN' || (k.includes('GREEN') && k.includes('SCREEN'))) {
+      outputRequirements = conflict + '**Selected Target Format:** Green Screen (Conventional Solid Green Production Footage).\n' +
+        '**Asset Type:** ' + (isFootage ? 'Commercial Stock Video Footage with Green Screen.' : (isPhoto ? 'Commercial Photography with Green Screen Backdrop.' : 'Visual Stock Asset with Green Screen Studio Isolation.')) + '\n\n' +
+        'Technical specifications:\n' +
+        '- Resolution: 16:9 4K UHD (3840x2160) progressive scan.\n' +
+        '- Background: Solid pure green (#00FF00) background, 100% uniform and evenly illuminated.\n' +
+        '- Zero background gradients, textures, shadows, wrinkles, or environmental props.\n' +
+        '- Subject isolation: Clear edge separation; strict avoidance of green hues on subject.\n' +
+        '- High-bitrate H.264/H.265 or Apple ProRes 422 HQ master.\n\n' +
+        'Export deliverables:\n' +
+        '1. MP4 / MOV — production-ready Green Screen stock footage master.';
+    } else if (k === 'CHROMA KEY' || (k.includes('CHROMA') && k.includes('KEY'))) {
+      outputRequirements = conflict + '**Selected Target Format:** Chroma Key (Optimized Multi-Color Keying Footage).\n' +
+        '**Asset Type:** ' + (isFootage ? 'Commercial Stock Video Footage Optimized for Chroma Keying.' : (isPhoto ? 'Commercial Photography Optimized for Chroma Keying.' : 'Visual Stock Asset for Chroma Key Compositing.')) + '\n\n' +
+        'Technical specifications:\n' +
+        '- Resolution: 16:9 4K UHD (3840x2160) progressive scan.\n' +
+        '- Keying Color: High-contrast key backdrop (Chroma Green #00FF00, Chroma Blue #0000FF, or Custom contrasting hue).\n' +
+        '- Spill Suppression: Rim lighting and controlled separation to eliminate color spill on edges.\n' +
+        '- Edge Quality: Pristine anti-aliased edge contours for sub-pixel matte extraction without haloing.\n' +
+        '- Alpha Channel Note: Delivered as opaque video with solid key color (not pre-keyed alpha transparency).\n' +
+        '- 10-bit color precision (ProRes 422 HQ / ProRes 4444 or high-bitrate MP4).\n\n' +
+        'Export deliverables:\n' +
+        '1. MP4 / QuickTime MOV — broadcast-ready Chroma Key stock footage master.';
+    } else if (k.includes('SEMUA') || k.includes('ALL')) {
+      outputRequirements = '**Selected Target Format:** Semua Format (Comprehensive Multi-Format Stock Package).\n**Asset Type:** Complete Commercial Vector & Raster Stock Bundle.\n\nTechnical specifications:\n- Complete Vector Distribution Package: SVG (Scalable web), EPS (Print & production interchange), AI (Layered Adobe Illustrator native), plus high-resolution PNG Transparan and JPEG previews.\n- Multi-resolution assets covering digital, print, and UI/UX requirements.\n\nExport deliverables:\n1. EPS-10 — universal microstock vector format.\n2. SVG — clean scalable web vector format.\n3. AI — editable layered source format.\n4. PNG — transparent cutout raster graphic.\n5. JPEG — high-resolution catalog preview.';
+    } else {
+      // Auto / Otomatis
+      if (isPhoto) {
+        outputRequirements = '**Selected Target Format:** Otomatis (Native Photographic Master: JPEG / JPG).\n**Asset Type:** High-Resolution Commercial Stock Photography.\n\nTechnical specifications:\n- Ultra-high resolution photographic master (4000x4000px minimum, 300 DPI equivalent).\n- sRGB color space for universal microstock marketplace licensing.\n- Quality 100 maximum compression with pristine sensor clarity.\n\nExport deliverables:\n1. JPEG / JPG — native photographic master file.';
+      } else if (isFootage) {
+        outputRequirements = '**Selected Target Format:** Otomatis (Native Video Master: MP4 Container).\n**Asset Type:** High-Definition Commercial Stock Video Footage.\n\nTechnical specifications:\n- 16:9 4K UHD (3840x2160) progressive scan at 24/30/60 fps.\n- High-bitrate H.264 / H.265 compression for commercial video platforms.\n\nExport deliverables:\n1. MP4 — native 4K UHD commercial stock video clip.';
+      } else if (isRaster) {
+        outputRequirements = '**Selected Target Format:** Otomatis (Native High-Resolution Raster Master).\n**Asset Type:** High-Resolution Commercial Stock Raster Artwork.\n\nTechnical specifications:\n- 300 DPI high-resolution raster master (4000x4000px minimum).\n- Lossless alpha transparency or seamless white backdrop.\n\nExport deliverables:\n1. PNG Transparan — lossless cutout graphic.\n2. JPEG — high-resolution stock preview.';
+      } else {
+        outputRequirements = '**Selected Target Format:** Otomatis (Native Master Vector Formats: SVG & EPS).\n**Asset Type:** Static Commercial Stock Vector Illustration.\n\nPreferred delivery formats:\n1. EPS — editable vector artwork (EPS-10).\n2. SVG — scalable editable vector artwork.\n3. AI — native Adobe Illustrator master.\n4. PNG — high-resolution preview.';
+      }
+    }
+
+    return {
+      bgRequirements,
+      outputRequirements
+    };
+  }
+
+  // ==========================================
+  // BUILDERS FOR EACH OF THE 4 ASSET PROFILES
+  // ==========================================
+
+  function buildUniversalVectorPrompt(item, assetProfile, formatInfo){
+    const sourceConcept = cleanText(item?.niche || item?.idea || item?.title || item?.keyword || 'Two-Factor Authentication (2FA)', 300);
+    const sourceContext = cleanText(item?.description || item?.why || item?.sourceTrendQuery || item?.source_query || ('Smartphone-based secondary authentication using OTP verification and digital account security.'), 400);
+    const d = derive15SemanticDetails(sourceConcept, sourceContext);
+    const fmt = getFormatSpecificSections(formatInfo.key, assetProfile, formatInfo);
+
+    const blocks = [
+      '# PREMIUM COMMERCIAL STOCK VECTOR ILLUSTRATION',
+      '## ' + d.upperConcept + ' — ' + d.subtitle,
+      '### STRICT SOURCE MEANING PRESERVATION — PROFESSIONAL MICROSTOCK VECTOR DESIGN',
+      '',
+      '### 1. PRIMARY OBJECTIVE',
+      '',
+      d.primaryObjective,
+      '',
+      '### 2. STRICT SOURCE CONCEPT LOCK',
+      '',
+      'Preserve these essential visual elements:',
+      '',
+      d.conceptLockItems.map(it => '- ' + it).join('\n'),
+      '',
+      d.conceptLockFooter,
+      '',
+      '### 3. PRIMARY SUBJECT — ' + d.primarySubjectName,
+      '',
+      d.primarySubjectDesc,
+      '',
+      '### 4. ' + d.interfaceTitle,
+      '',
+      d.interfaceDesc,
+      '',
+      '### 5. FLOATING SUPPORTING VECTOR ELEMENTS',
+      '',
+      d.floatingElements,
+      '',
+      '### 6. VISUAL HIERARCHY',
+      '',
+      d.visualHierarchy,
+      '',
+      '### 7. COMPOSITION AND SPATIAL RELATIONSHIP',
+      '',
+      d.composition,
+      '',
+      '### 8. STYLE AND VECTOR TECHNIQUE',
+      '',
+      '- Premium commercial vector aesthetic with clean modern flat design.',
+      '- Crisp, continuous geometric contours with zero jagged aliasing.',
+      '- Subtle soft vector gradients for visual depth and dimensional separation.',
+      '- Perfect geometric alignment with consistent grid and border radii.',
+      '- Zero unexpanded strokes or stray anchor points.',
+      '',
+      '### 9. COLOR PALETTE',
+      '',
+      d.colorPalette,
+      '',
+      '### 10. BACKGROUND AND NEGATIVE SPACE',
+      '',
+      fmt.bgRequirements,
+      '',
+      '### 11. COMMERCIAL STOCK OPTIMIZATION',
+      '',
+      'Target high-volume commercial microstock search categories:',
+      '',
+      d.optimizationItems.map(it => '- ' + it).join('\n'),
+      '',
+      '### 12. VECTOR QUALITY CONTROL',
+      '',
+      'Strict quality checklist before production export:',
+      '',
+      d.qcItems.map(it => '- ' + it).join('\n'),
+      '',
+      '### 13. FINAL OUTPUT REQUIREMENTS',
+      '',
+      fmt.outputRequirements,
+      '',
+      '### 14. FINAL SEMANTIC VALIDATION',
+      '',
+      'Verification questions before final release:',
+      '',
+      d.validationItems.map((q, idx) => (idx + 1) + '. ' + q).join('\n'),
+      '',
+      'Reject interpretations that weaken the central concept meaning.',
+      '',
+      '### 15. FINAL PRODUCTION DIRECTIVE',
+      '',
+      'Produce a premium, original **' + d.directiveSummary + '** formatted specifically for ' + formatInfo.displayName + '.',
+      '',
+      'Maintain a centered, balanced conceptual composition with generous negative space.',
+      'Prioritize semantic accuracy, clean flat vector construction, professional aesthetics, strong visual hierarchy, and commercial microstock usability.',
+      'The final illustration must communicate the concept immediately and intuitively.'
+    ];
+
+    return blocks.filter(Boolean).join('\n').trim();
+  }
+
+  function buildUniversalPhotoPrompt(item, assetProfile, formatInfo){
+    const sourceConcept = cleanText(item?.niche || item?.idea || item?.title || item?.keyword || 'Commercial Stock Photography Concept', 300);
+    const sourceContext = cleanText(item?.description || item?.why || item?.sourceTrendQuery || item?.source_query || ('Professional commercial stock photograph reflecting real-world scenario.'), 400);
+    const d = derive15SemanticDetails(sourceConcept, sourceContext);
+    const fmt = getFormatSpecificSections(formatInfo.key, assetProfile, formatInfo);
+
+    const blocks = [
+      '# PREMIUM COMMERCIAL STOCK PHOTOGRAPHY',
+      '## ' + d.upperConcept + ' — ' + d.subtitle,
+      '### STRICT SOURCE MEANING PRESERVATION — AUTHENTIC COMMERCIAL PRODUCTION',
+      '',
+      '### 1. PRIMARY OBJECTIVE',
+      '',
+      d.primaryObjective,
+      '',
+      '### 2. STRICT SOURCE CONCEPT LOCK',
+      '',
+      'Preserve these essential visual elements:',
+      '',
+      d.conceptLockItems.map(it => '- ' + it).join('\n'),
+      '',
+      d.conceptLockFooter,
+      '',
+      '### 3. PRIMARY SUBJECT — ' + d.primarySubjectName,
+      '',
+      d.primarySubjectDesc,
+      '',
+      '### 4. DOMAIN ENVIRONMENT AND CONTEXT DETAILS',
+      '',
+      d.interfaceDesc,
+      '',
+      '### 5. SUPPORTING PHOTOGRAPHIC PROPS AND VISUAL CUES',
+      '',
+      d.floatingElements,
+      '',
+      '### 6. VISUAL HIERARCHY',
+      '',
+      d.visualHierarchy,
+      '',
+      '### 7. COMPOSITION AND SPATIAL RELATIONSHIP',
+      '',
+      d.composition,
+      '',
+      '### 8. STYLE AND PHOTOGRAPHIC TECHNIQUE',
+      '',
+      '- Shot on professional medium format camera with premium prime lens.',
+      '- Shallow depth of field (f/2.8 to f/4.0) with organic bokeh separation.',
+      '- Authentic natural light balanced with soft commercial key and fill.',
+      '- True-to-life skin textures, natural fabric weaves, and genuine material qualities.',
+      '- No artificial plastic skin smoothing, anatomical distortion, or synthetic artifacts.',
+      '',
+      '### 9. COLOR PALETTE',
+      '',
+      d.colorPalette,
+      '',
+      '### 10. BACKGROUND AND NEGATIVE SPACE',
+      '',
+      fmt.bgRequirements,
+      '',
+      '### 11. COMMERCIAL STOCK OPTIMIZATION',
+      '',
+      'Target high-volume commercial stock licensing applications:',
+      '',
+      d.optimizationItems.map(it => '- ' + it).join('\n'),
+      '',
+      '### 12. PHOTOGRAPHIC QUALITY CONTROL',
+      '',
+      '- Tack-sharp focus on the primary subject focal plane.',
+      '- Balanced exposure preserving delicate highlights and shadow detail.',
+      '- Authentic candid emotion and believable human ergonomics.',
+      '- Completely unbranded, generic, property and model release compliant.',
+      '',
+      '### 13. FINAL OUTPUT REQUIREMENTS',
+      '',
+      fmt.outputRequirements,
+      '',
+      '### 14. FINAL SEMANTIC VALIDATION',
+      '',
+      'Before finalizing, verify that the photograph clearly and immediately represents ' + sourceConcept + '.',
+      '',
+      d.validationItems.map((q, idx) => (idx + 1) + '. ' + q).join('\n'),
+      '',
+      '### 15. FINAL PRODUCTION DIRECTIVE',
+      '',
+      'Execute a commercial photographic shoot for **' + d.upperConcept + '** formatted for ' + formatInfo.displayName + '.',
+      'Prioritize authentic realism, commercial versatility, copy-space utility, and pristine microstock aesthetics.'
+    ];
+
+    return blocks.filter(Boolean).join('\n').trim();
+  }
+
+  function buildUniversalRasterPrompt(item, assetProfile, formatInfo){
+    const sourceConcept = cleanText(item?.niche || item?.idea || item?.title || item?.keyword || 'Commercial Stock Raster Artwork', 300);
+    const sourceContext = cleanText(item?.description || item?.why || item?.sourceTrendQuery || item?.source_query || ('High-resolution digital raster illustration.'), 400);
+    const d = derive15SemanticDetails(sourceConcept, sourceContext);
+    const fmt = getFormatSpecificSections(formatInfo.key, assetProfile, formatInfo);
+
+    const blocks = [
+      '# PREMIUM COMMERCIAL STOCK RASTER ARTWORK',
+      '## ' + d.upperConcept + ' — ' + d.subtitle,
+      '### STRICT SOURCE MEANING PRESERVATION — HIGH-RESOLUTION DIGITAL PRODUCTION',
+      '',
+      '### 1. PRIMARY OBJECTIVE',
+      '',
+      d.primaryObjective,
+      '',
+      '### 2. STRICT SOURCE CONCEPT LOCK',
+      '',
+      'Preserve these essential visual elements:',
+      '',
+      d.conceptLockItems.map(it => '- ' + it).join('\n'),
+      '',
+      d.conceptLockFooter,
+      '',
+      '### 3. PRIMARY SUBJECT — ' + d.primarySubjectName,
+      '',
+      d.primarySubjectDesc,
+      '',
+      '### 4. ARTISTIC DETAIL AND DIGITAL RENDERING',
+      '',
+      d.interfaceDesc,
+      '',
+      '### 5. SUPPORTING VISUAL ELEMENTS AND TEXTURE',
+      '',
+      d.floatingElements,
+      '',
+      '### 6. VISUAL HIERARCHY',
+      '',
+      d.visualHierarchy,
+      '',
+      '### 7. COMPOSITION AND SPATIAL RELATIONSHIP',
+      '',
+      d.composition,
+      '',
+      '### 8. STYLE AND DIGITAL PAINTING TECHNIQUE',
+      '',
+      '- High-resolution digital artwork with rich textural rendering.',
+      '- Controlled brushwork and smooth light gradients.',
+      '- Clean edge isolation for versatile editorial cutout application.',
+      '- 300 DPI high-definition detail rendering.',
+      '',
+      '### 9. COLOR PALETTE',
+      '',
+      d.colorPalette,
+      '',
+      '### 10. BACKGROUND AND NEGATIVE SPACE',
+      '',
+      fmt.bgRequirements,
+      '',
+      '### 11. COMMERCIAL STOCK OPTIMIZATION',
+      '',
+      d.optimizationItems.map(it => '- ' + it).join('\n'),
+      '',
+      '### 12. RASTER QUALITY CONTROL',
+      '',
+      '- 4000x4000px minimum canvas at 300 DPI.',
+      '- Pristine edge anti-aliasing with zero jagged halos.',
+      '- Accurate anatomical and object proportions.',
+      '',
+      '### 13. FINAL OUTPUT REQUIREMENTS',
+      '',
+      fmt.outputRequirements,
+      '',
+      '### 14. FINAL SEMANTIC VALIDATION',
+      '',
+      d.validationItems.map((q, idx) => (idx + 1) + '. ' + q).join('\n'),
+      '',
+      '### 15. FINAL PRODUCTION DIRECTIVE',
+      '',
+      'Render a high-resolution commercial raster artwork for **' + d.upperConcept + '** formatted for ' + formatInfo.displayName + '.'
+    ];
+
+    return blocks.filter(Boolean).join('\n').trim();
+  }
+
+  function buildUniversalFootagePrompt(item, assetProfile, formatInfo){
+    const sourceConcept = cleanText(item?.niche || item?.idea || item?.title || item?.keyword || 'Commercial Stock Video Concept', 300);
+    const sourceContext = cleanText(item?.description || item?.why || item?.sourceTrendQuery || item?.source_query || ('High-end commercial stock footage clip.'), 400);
+    const d = derive15SemanticDetails(sourceConcept, sourceContext);
+    const fmt = getFormatSpecificSections(formatInfo.key, assetProfile, formatInfo);
+
+    const blocks = [
+      '# UNIVERSAL MASTER PROMPT — PREMIUM COMMERCIAL STOCK FOOTAGE',
+      '## ' + d.upperConcept + ' — ' + d.subtitle,
+      '### STRICT SOURCE MEANING PRESERVATION — PROFESSIONAL CINEMATOGRAPHY',
+      '',
+      '### 1. PRIMARY OBJECTIVE',
+      '',
+      d.primaryObjective,
+      '',
+      '### 2. STRICT SOURCE CONCEPT LOCK',
+      '',
+      'Preserve these essential visual elements:',
+      '',
+      d.conceptLockItems.map(it => '- ' + it).join('\n'),
+      '',
+      d.conceptLockFooter,
+      '',
+      '### 3. PRIMARY SUBJECT — ' + d.primarySubjectName,
+      '',
+      d.primarySubjectDesc,
+      '',
+      '### 4. MOTION, ACTION, AND TEMPORAL BEHAVIOR',
+      '',
+      d.interfaceDesc,
+      '',
+      '### 5. CINEMATOGRAPHY AND CAMERA WORK',
+      '',
+      '- Shot on professional cinema camera in 4K UHD progressive scan.',
+      '- Smooth, fluid camera motion (subtle push-in, parallax track, or slow pan).',
+      '- Controlled cinematic lighting ratio with natural fill and edge rim light.',
+      '',
+      '### 6. VISUAL HIERARCHY',
+      '',
+      d.visualHierarchy,
+      '',
+      '### 7. COMPOSITION AND SPATIAL RELATIONSHIP',
+      '',
+      d.composition,
+      '',
+      '### 8. STYLE AND PRODUCTION TECHNIQUE',
+      '',
+      '- High-end broadcast commercial stock footage quality.',
+      '- Realistic motion cadence (24/30 fps or smooth 60 fps for slow motion).',
+      '- Natural organic motion blur with 180-degree shutter angle.',
+      '',
+      '### 9. COLOR PALETTE',
+      '',
+      d.colorPalette,
+      '',
+      '### 10. BACKGROUND AND NEGATIVE SPACE',
+      '',
+      fmt.bgRequirements,
+      '',
+      '### 11. COMMERCIAL STOCK OPTIMIZATION',
+      '',
+      d.optimizationItems.map(it => '- ' + it).join('\n'),
+      '',
+      '### 12. MOTION QUALITY CONTROL',
+      '',
+      '- Rock-solid stabilization without jitter or rolling shutter skew.',
+      '- Pristine focus tracking on key action subject throughout clip.',
+      '- Completely brand-free and unbranded.',
+      '',
+      '### 13. FINAL OUTPUT REQUIREMENTS',
+      '',
+      fmt.outputRequirements,
+      '',
+      '### 14. FINAL SEMANTIC VALIDATION',
+      '',
+      'Verify frame-to-frame continuity and immediate concept recognition.',
+      '',
+      d.validationItems.map((q, idx) => (idx + 1) + '. ' + q).join('\n'),
+      '',
+      '### 15. FINAL PRODUCTION DIRECTIVE',
+      '',
+      'Produce a premium commercial stock video footage clip for **' + d.upperConcept + '** delivered in ' + formatInfo.displayName + '.'
+    ];
+
+    return blocks.filter(Boolean).join('\n').trim();
+  }
+
+  
+
+  // ==========================================
+  // DISPATCHER: UNIVERSAL COMMERCIAL STOCK PROMPT BUILDER
+  // ==========================================
+  const prevBuildPrompt = window.v161BuildIdeaStockPrompt;
+  const v170PromptBuilder = function(item, assetOverride){
+    const ctx = (document.querySelector('.view.active')?.id || '').includes('series') ? 'series' : 'discover';
+    const rawAsset = assetOverride || $(ctx === 'series' ? 'seriesAssetType' : 'discoverAsset')?.value || 'Vector Illustration';
+    const rawFormat = (window.v157SelectedTargetFormat ? window.v157SelectedTargetFormat(ctx) : null) || $(ctx === 'series' ? 'seriesTargetFormat' : 'discoverTargetFormat')?.value || 'Auto';
+
+    // 1. Resolve Core Asset Profile (Vector, Photo, Raster, Footage)
+    const assetProfile = resolveCoreAssetProfile(rawAsset, rawFormat);
+
+    // 2. Resolve Format Target (10 options + compatibility matrix)
+    const formatInfo = resolveFormatTarget(rawFormat, assetProfile);
+
+    // 3. Dispatch to Production Module
+    if (assetProfile === 'Commercial Stock Footage') {
+      return buildUniversalFootagePrompt({ ...item, asset: rawAsset }, assetProfile, formatInfo);
+    }
+    if (assetProfile === 'Commercial Stock Photography') {
+      return buildUniversalPhotoPrompt(item, assetProfile, formatInfo);
+    }
+    if (assetProfile === 'Commercial Stock Raster Artwork') {
+      return buildUniversalRasterPrompt(item, assetProfile, formatInfo);
+    }
+    return buildUniversalVectorPrompt(item, assetProfile, formatInfo);
+  };
+
+  v170PromptBuilder.__v170UniversalStandard = true;
+  v170PromptBuilder.resolveCoreAssetProfile = resolveCoreAssetProfile;
+  v170PromptBuilder.resolveFormatTarget = resolveFormatTarget;
+  window.v161BuildIdeaStockPrompt = v170PromptBuilder;
+  window.v170PromptBuilder = v170PromptBuilder;
+
+  // ==========================================
+  // CLIPBOARD SANITIZATION HOOK
+  // ==========================================
+  const prevCopyText = window.copyText;
+  window.copyText = async function(value){
+    let v = value;
+    try { if (typeof v === 'string' && v.startsWith('"')) v = JSON.parse(v); } catch(_) {}
+    if (typeof v === 'string') {
+      // Strip Brand & IP Safety blocks cleanly while preserving final directive
+      v = v.replace(/(?:^|\n)\s*###\s*(?:10|11)\.\s*COMMERCIAL\s+IP\s+AND\s+BRAND\s+SAFETY[\s\S]*?(?=\n\s*###\s*(?:11|12|13|14|15|FINAL)|\n\s*\*\*FINAL\s+DIRECTIVE|\n\s*FINAL\s+DIRECTIVE|$)/gi, '');
+      v = v.replace(/(?:^|\n)\s*(?:Commercial\s+Stock\s+IP\s+Safety|Commercial\s+stock\s+IP\s+safety|Brand\s*&\s*IP\s+Safety)\s*:\s*[\s\S]*?(?=\n\s*(?:###|Clean\s+Output|Target\s+Format|[A-Z][A-Za-z &\/.-]{2,60}:)\s*:|$)/gi, '');
+      v = v.replace(/\n[ \t]+\n/g, '\n\n').replace(/\n{3,}/g, '\n\n').trim();
+    }
+    if (typeof prevCopyText === 'function') {
+      return prevCopyText.call(this, v);
+    }
+  };
+
+  // ==========================================
+  // RE-RENDER IDEAS TABLE WITH V1.7.0 PROMPT
+  // ==========================================
+  const prevRenderIdeas = window.renderIdeasTable;
+  if (typeof prevRenderIdeas === 'function') {
+    window.renderIdeasTable = function(ideas, trend, baseComp, assetOverride=null){
+      const asset = window.normalizeAssetType ? window.normalizeAssetType(assetOverride || $('assetType')?.value || 'Vector Illustration') : (assetOverride || 'Vector Illustration');
+      const patched = (ideas || []).map(item => {
+        const x = { ...item };
+        x.prompt = v170PromptBuilder(x, asset);
+        return x;
+      });
+      return prevRenderIdeas.call(this, patched, trend, baseComp, assetOverride);
+    };
+  }
+
+  // Setup V1.7.0 hooks
+  setVersion170();
+  const prevApplyLang = window.applyLanguage;
+  window.applyLanguage = function(){
+    try { if (typeof prevApplyLang === 'function') prevApplyLang.apply(this, arguments); } catch(_) {}
+    setVersion170();
+  };
+
+  [100, 300, 700, 1200, 2000].forEach(ms => setTimeout(setVersion170, ms));
+})();
+</script>
+
+</body></html>

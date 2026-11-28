@@ -1,4 +1,4 @@
-# STOCK SEO TREND RESEARCH
+# STOCK SEO TREND RESEARCH V1.7.0
 
 A web application designed for microstock contributors (Adobe Stock, Freepik, Shutterstock, etc.) to discover trending niches, analyze commercial opportunities, extract signals from Google Trends, generate stock series, analyze images, and build production-ready stock prompts with commercial IP safety filtering.
 
@@ -54,7 +54,7 @@ Simply open `STOCK_SEO_TREND_RESEARCH_ANTIGRAVITY.html` or `index.html` in any m
 ### 🌐 Live on GitHub Pages
 If GitHub Pages is enabled on the `main` branch, the app can be accessed directly at:
 ```text
-https://nandagadget02.github.io/stock-seo-trend-research/
+https://agenposbatuan.github.io/stock-seo-trend-research/
 ```
 
 ---
