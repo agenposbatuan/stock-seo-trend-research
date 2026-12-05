@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<meta name="app-version" content="V1.8.0" />
-<title>STOCK SEO TREND RESEARCH V1.8.0</title>
+<meta name="app-version" content="V1.9.0" />
+<title>STOCK SEO TREND RESEARCH V1.9.0</title>
 <script>
 (function(){
   'use strict';
@@ -41,7 +41,7 @@
 <body>
 <div class="app">
   <div class="top">
-    <div class="brand"><div class="logo">SEO</div><div class="title"><h1>STOCK SEO TREND RESEARCH V1.8.0</h1><p id="brandTagline">Sinyal tren • celah kompetisi • peluang stock • metadata • prompt</p></div></div>
+    <div class="brand"><div class="logo">SEO</div><div class="title"><h1>STOCK SEO TREND RESEARCH V1.9.0</h1><p id="brandTagline">Sinyal tren • celah kompetisi • peluang stock • metadata • prompt</p></div></div>
     <div class="status"><span class="pill"><span data-i18n="mode">Mode</span>: <strong id="modeLabel">Adobe Stock Vector / SVG</strong></span><span class="pill"><span data-i18n="engine">Engine</span>: <strong id="engineLabel">Gemini 3.5 Flash-Lite</strong></span><div class="languageBox"><label for="appLanguage" data-i18n="language">Bahasa</label><select class="select" id="appLanguage"><option value="id">🇮🇩 Bahasa Indonesia</option><option value="en">🇬🇧 English</option></select></div></div>
   </div>
 
@@ -218,7 +218,7 @@
       </div>
     </main>
   </div>
-  <div class="footer" id="footerText">STOCK SEO TREND RESEARCH V1.8.0 • Developed by eNDe Studio • skor adalah alat bantu keputusan, bukan prediksi penjualan</div>
+  <div class="footer" id="footerText">STOCK SEO TREND RESEARCH V1.9.0 • Developed by eNDe Studio • skor adalah alat bantu keputusan, bukan prediksi penjualan</div>
 </div>
 <script>
 const state={trend:null,trendingRows:[],trendingFileName:'',discover:[],selected:new Set(),saved:[],series:[],apiKey:(()=>{try{return localStorage.getItem('stockSeoGeminiApiKey')||''}catch{return ''}})(),model:'gemini-3.5-flash-lite',diagnostics:{input:0,eligible:0,excluded:0,created:0,passed:0,fallback:false},lang:(()=>{try{return localStorage.getItem('stockSeoLanguageV15')||localStorage.getItem('stockSeoLanguageV14')||localStorage.getItem('stockSeoLanguageV13')||localStorage.getItem('stockSeoLanguageV12')||'id'}catch{return 'id'}})()};
@@ -494,10 +494,10 @@ function recommendedFormatData(topic,assetValue,aiData={}){const p=assetProfile(
  'Vector / Illustration':['SVG Vector','Vector Set / Collection']
  };return {primary:aiData?.recommended_primary_format||aiData?.format_primary||p.name,alternatives:aiData?.recommended_alternative_formats||aiData?.format_alternatives||alternatives[p.name]||['SVG Vector','Vector Set / Collection'],reason:aiData?.format_reason||(state.lang==='id'?`Keyword “${topic}” cocok diarahkan ke ${p.name} karena profil aset ini memiliki komposisi, jumlah objek, dan gaya produksi yang sesuai untuk kebutuhan Adobe Stock.`:`The keyword “${topic}” fits ${p.name} because this profile has a suitable composition, object count, and production style for Adobe Stock buyers.`)}}
 function formatRecommendationBlock(topic,assetValue,aiData={}){const p=assetProfile(assetValue),f=recommendedFormatData(topic,assetValue,aiData);return `<div class="card resultCard"><h3>${L('formatRecommendation')}</h3><div class="notice"><span class="badge ai">AI ANALYSIS</span> <b>${L('primaryFormat')}:</b> ${esc(f.primary)}<br><b>${L('alternativeFormats')}:</b> ${esc(Array.isArray(f.alternatives)?f.alternatives.join(', '):String(f.alternatives||''))}<br><b>${L('assetReason')}:</b> ${esc(f.reason)}</div><div class="three" style="margin-top:12px"><div class="micro"><div class="k">${L('recommendedObjectCount')}</div><div class="v" style="font-size:14px">${esc(p.objectCount)}</div></div><div class="micro"><div class="k">${L('recommendedComposition')}</div><div class="v" style="font-size:14px">${esc(p.composition)}</div></div><div class="micro"><div class="k">${L('recommendedBackground')}</div><div class="v" style="font-size:14px">${esc(p.background)}</div></div></div></div>`}
-function basePrompt(topic,count=8,assetOverride=null,marketOverride=null){const explanationLanguage=state.lang==='id'?'Bahasa Indonesia':'English';const asset=normalizeAssetType(assetOverride||$('assetType')?.value||'Vector / Illustration');const market=marketOverride||$('market')?.value||'global';const p=assetProfile(asset);return `You are a professional stock-content SEO researcher specializing in Adobe Stock. Topic: "${topic}". Asset type: ${asset}. Market: ${market}. Generate ${count} commercially useful, distinct stock ideas or sub-niches. Write summary and intent/explanation fields in ${explanationLanguage}. Keep Adobe Stock title, keywords, and production prompt in natural English for global stock metadata. Never claim access to Adobe sales/download data or real-time trend data.
+function basePrompt(topic,count=8,assetOverride=null,marketOverride=null){const explanationLanguage=state.lang==='id'?'Bahasa Indonesia':'English';const asset=normalizeAssetType(assetOverride||$('assetType')?.value||'Vector / Illustration');const market=marketOverride||$('market')?.value||'global';const p=assetProfile(asset);return `You are a professional stock-content SEO researcher specializing in Adobe Stock. Topic: "${topic}". Asset type: ${asset}. Market: ${market}. Generate ${count} commercially useful, distinct stock ideas or sub-niches. Write summary and intent/explanation fields in ${explanationLanguage}. Write the Adobe Stock "title" field in natural, clear, descriptive, professional Bahasa Indonesia by default (max 70 chars, SEO-friendly with relevant visual keywords, matching the exact scene, objects, activity, mood, and camera perspective such as POV; avoid stiff literal word-for-word translation). Keep Adobe Stock keywords and production prompt in natural English for global stock metadata. Never claim access to Adobe sales/download data or real-time trend data.
 ${assetProductionProfile(asset)}
 STRICT RELEVANCE RULE: every recommendation must remain relevant to the main keyword, selected asset type, target market, and Adobe Stock purpose. Do not add unrelated objects just to be creative. Priority order: RELEVANCE > STOCK VALUE > VARIATION > CREATIVITY.
-Return only JSON object: {"summary":"...","commercial_score":0-100,"seasonality_score":0-100,"metadata_quality":0-100,"recommended_primary_format":"${p.name}","recommended_alternative_formats":["..."],"format_reason":"short reason","ideas":[{"keyword":"relevant stock idea","intent":"why this specific idea fits the keyword and asset type","commercial_score":0-100,"seasonality_score":0-100,"asset_suitability":0-100,"vector_suitability":0-100,"stock_relevance":0-100,"svg_complexity":"Low|Medium|High","recommended_style":"short English style","recommended_output":"${p.output}","best_format":"${p.bestFormat}","recommended_object_count":"${p.objectCount}","recommended_composition":"${p.composition}","recommended_background":"${p.background}","stock_difficulty":"Easy|Medium|Hard","recommended_category":"short Adobe Stock category","title":"max 70 chars, natural English Adobe Stock title","keywords":["20-30 highly relevant English keywords (up to 49 max), ordered most important first; no brands, no artist names, no duplicates"],"prompt":"production-ready English Gemini image prompt that follows the selected asset profile exactly; no logo, no watermark, no trademark"}]}.`}
+Return only JSON object: {"summary":"...","commercial_score":0-100,"seasonality_score":0-100,"metadata_quality":0-100,"recommended_primary_format":"${p.name}","recommended_alternative_formats":["..."],"format_reason":"short reason","ideas":[{"keyword":"relevant stock idea","intent":"why this specific idea fits the keyword and asset type","commercial_score":0-100,"seasonality_score":0-100,"asset_suitability":0-100,"vector_suitability":0-100,"stock_relevance":0-100,"svg_complexity":"Low|Medium|High","recommended_style":"short English style","recommended_output":"${p.output}","best_format":"${p.bestFormat}","recommended_object_count":"${p.objectCount}","recommended_composition":"${p.composition}","recommended_background":"${p.background}","stock_difficulty":"Easy|Medium|Hard","recommended_category":"short Adobe Stock category","title":"max 70 chars, natural, clear, descriptive, professional Bahasa Indonesia Adobe Stock title matching the visual scene and camera perspective","keywords":["20-30 highly relevant English keywords (up to 49 max), ordered most important first; no brands, no artist names, no duplicates"],"prompt":"production-ready English Gemini image prompt that follows the selected asset profile exactly; no logo, no watermark, no trademark"}]}.`}
 function renderResearch(topic,aiData){state.lastResearch={topic,aiData};const asset=selectedAsset('research');const p=assetProfile(asset);const realTrend=trendValueFor(topic);const trend=realTrend??65;const comp=compGap($('adobeCount').value)??55;const commercial=clamp(Number(aiData?.commercial_score)||commercialHeuristic(topic));const seasonal=clamp(Number(aiData?.seasonality_score)||seasonalHeuristic(topic));const meta=clamp(Number(aiData?.metadata_quality)||metadataHeuristic());const assetSuit=assetSuitabilityValue({asset_suitability:aiData?.asset_suitability,keyword:topic},asset);const opp=assetOpportunityFrom({trend_score:trend,competition_score:comp,commercial_score:commercial,seasonal_score:seasonal,stock_relevance:82,asset_suitability:assetSuit,metadata_quality:meta},asset);const badge=realTrend!==null?'<span class="badge real">REAL SIGNAL</span>':'<span class="badge est">ESTIMATED</span>';let ideas=(aiData?.ideas||[]).slice(0,10);const level=state.lang==='id'?(opp>=80?'PELUANG TINGGI':opp>=60?'MENJANJIKAN':'PRIORITAS LEBIH RENDAH'):(opp>=80?'HIGH OPPORTUNITY':opp>=60?'PROMISING':'LOWER PRIORITY');$('researchOutput').innerHTML=`<div class="three" style="margin-top:16px"><div class="card metric"><div class="k">${L('stockOpportunity')}</div><div class="v score ${scoreClass(opp)}">${opp}/100</div><div class="sub">${level}</div></div><div class="card metric"><div class="k">${L('trendSignal')}</div><div class="v">${trend}/100</div><div class="sub">${badge}</div></div><div class="card metric"><div class="k">${L('competitionGap')}</div><div class="v">${comp}/100</div><div class="sub">${$('adobeCount').value?'<span class="badge real">MANUAL DATA</span>':'<span class="badge est">ESTIMATED</span>'}</div></div></div><div class="three" style="margin-top:12px"><div class="card metric"><div class="k">${L('commercial')}</div><div class="v">${commercial}/100</div><div class="sub"><span class="badge ai">AI ANALYSIS</span></div></div><div class="card metric"><div class="k">${assetLabel(asset)}</div><div class="v">${assetSuit}/100</div><div class="sub">${esc(p.name)}</div></div><div class="card metric"><div class="k">${L('stockDifficulty')}</div><div class="v" style="font-size:22px">${esc(p.difficulty)}</div><div class="sub">${esc(p.bestFormat)}</div></div></div><div class="card resultCard"><h3>${esc(topic)}</h3><div class="notice"><span class="badge ai">AI ANALYSIS</span> ${esc(aiData?.summary||(state.lang==='id'?'Analisis komersial dihitung dari heuristik lokal karena Gemini tidak digunakan.':'Commercial analysis is calculated from local heuristics because Gemini was not used.'))}</div></div>${formatRecommendationBlock(topic,asset,aiData)}${ideas.length?renderIdeasTable(ideas,trend,comp,asset):''}`}
 
 function priorityLabel(){return state.lang==='id'?'Prioritas':'Priority'}
@@ -674,7 +674,7 @@ $('exportSeriesBtn').onclick=()=>{if(!state.series.length)return;const topic=$('
 // Image
 $('imageFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);$('imagePreview').src=u;$('imagePreview').style.display='block'});
 function fileAsBase64(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(file)})}
-$('imageAnalyzeBtn').onclick=async()=>{const f=$('imageFile').files[0];if(!f){alert(state.lang==='id'?'Pilih gambar terlebih dahulu.':'Select an image first.');return}setLoader('imageLoader',true);try{const b64=await fileAsBase64(f);const explanationLanguage=state.lang==='id'?'Bahasa Indonesia':'English';const prompt=`Analyze the supplied image strictly for Adobe Stock metadata. Describe only visible content. ${$('imageNotes').value}. Write category explanation and quality_notes in ${explanationLanguage}. Keep Adobe Stock title, keywords, and generation prompt in English. Return JSON object only: {"title":"natural English title max 70 chars","keywords":["15-35 highly relevant English keywords ordered by importance; first 10 strongest; no brands unless objectively required and legally appropriate; no artist names"],"category":"short stock category","commercial_score":0-100,"quality_notes":["short observations"],"prompt":"a faithful English stock-generation prompt describing the visible image, without adding objects"}.`;const d=await gemini(prompt,{inlineData:{mimeType:f.type,data:b64}});const kws=d.keywords||[];state.lastImage=d;$('imageOutput').innerHTML=`<div class="card resultCard"><h3>${esc(d.title||L('imageSeoResult'))}</h3><div class="three"><div><span class="badge ai">AI ANALYSIS</span><p><b>${L('commercial')}:</b> ${clamp(Number(d.commercial_score)||0)}/100</p></div><div><b>${L('category')}</b><p>${esc(d.category||'—')}</p></div><div><b>${L('keywordCount')}</b><p>${kws.length}</p></div></div><h4>${L('top10Keywords')}</h4><div class="kw top10">${kws.slice(0,10).map(k=>`<span>${esc(k)}</span>`).join('')}</div><h4>${L('remainingKeywords')}</h4><div class="kw">${kws.slice(10).map(k=>`<span>${esc(k)}</span>`).join('')}</div><h4>${L('qualityNotes')}</h4><div class="notice">${(d.quality_notes||[]).map(x=>'• '+esc(x)).join('<br>')||'—'}</div><h4>${L('generationPrompt')}</h4><textarea class="textarea" readonly>${esc(d.prompt||'')}</textarea><div class="toolbar"><button class="btn secondary" onclick='copyText(${JSON.stringify(JSON.stringify((d.title||''))).replace(/'/g,"\\u0027")})'>${L('copyTitle')}</button><button class="btn secondary" onclick='copyText(${JSON.stringify(JSON.stringify(kws.join(", "))).replace(/'/g,"\\u0027")})'>${L('copyKeywords')}</button><button class="btn secondary" onclick='copyText(${JSON.stringify(JSON.stringify((d.prompt||''))).replace(/'/g,"\\u0027")})'>${L('copyPrompt')}</button></div></div>`}catch(e){$('imageOutput').innerHTML=`<div class="card empty">${esc(e.message)}</div>`}finally{setLoader('imageLoader',false)}};
+$('imageAnalyzeBtn').onclick=async()=>{const f=$('imageFile').files[0];if(!f){alert(state.lang==='id'?'Pilih gambar terlebih dahulu.':'Select an image first.');return}setLoader('imageLoader',true);try{const b64=await fileAsBase64(f);const explanationLanguage=state.lang==='id'?'Bahasa Indonesia':'English';const prompt=`Analyze the supplied image strictly for Adobe Stock metadata. Describe only visible content. ${$('imageNotes').value}. Write category explanation and quality_notes in ${explanationLanguage}. Write the Adobe Stock "title" field in natural, clear, descriptive, professional Bahasa Indonesia by default (max 70 chars, SEO-friendly; avoid stiff literal translation). Keep Adobe Stock keywords and generation prompt in English. Return JSON object only: {"title":"natural, descriptive Bahasa Indonesia Adobe Stock title max 70 chars","keywords":["15-35 highly relevant English keywords ordered by importance; first 10 strongest; no brands unless objectively required and legally appropriate; no artist names"],"category":"short stock category","commercial_score":0-100,"quality_notes":["short observations"],"prompt":"a faithful English stock-generation prompt describing the visible image, without adding objects"}.`;const d=await gemini(prompt,{inlineData:{mimeType:f.type,data:b64}});const kws=d.keywords||[];state.lastImage=d;$('imageOutput').innerHTML=`<div class="card resultCard"><h3>${esc(d.title||L('imageSeoResult'))}</h3><div class="three"><div><span class="badge ai">AI ANALYSIS</span><p><b>${L('commercial')}:</b> ${clamp(Number(d.commercial_score)||0)}/100</p></div><div><b>${L('category')}</b><p>${esc(d.category||'—')}</p></div><div><b>${L('keywordCount')}</b><p>${kws.length}</p></div></div><h4>${L('top10Keywords')}</h4><div class="kw top10">${kws.slice(0,10).map(k=>`<span>${esc(k)}</span>`).join('')}</div><h4>${L('remainingKeywords')}</h4><div class="kw">${kws.slice(10).map(k=>`<span>${esc(k)}</span>`).join('')}</div><h4>${L('qualityNotes')}</h4><div class="notice">${(d.quality_notes||[]).map(x=>'• '+esc(x)).join('<br>')||'—'}</div><h4>${L('generationPrompt')}</h4><textarea class="textarea" readonly>${esc(d.prompt||'')}</textarea><div class="toolbar"><button class="btn secondary" onclick='copyText(${JSON.stringify(JSON.stringify((d.title||''))).replace(/'/g,"\\u0027")})'>${L('copyTitle')}</button><button class="btn secondary" onclick='copyText(${JSON.stringify(JSON.stringify(kws.join(", "))).replace(/'/g,"\\u0027")})'>${L('copyKeywords')}</button><button class="btn secondary" onclick='copyText(${JSON.stringify(JSON.stringify((d.prompt||''))).replace(/'/g,"\\u0027")})'>${L('copyPrompt')}</button></div></div>`}catch(e){$('imageOutput').innerHTML=`<div class="card empty">${esc(e.message)}</div>`}finally{setLoader('imageLoader',false)}};
 
 // Persistent Gemini API Key Storage & Settings Manager
 const API_KEY_STORAGE_KEY = 'stockSeoGeminiApiKey';
@@ -1709,10 +1709,10 @@ try{
     if(n==='Infographic / UI Elements'||n==='Diagram / Chart')return `Create modular editable infographic/UI/chart elements with clean geometry, consistent stroke, information clarity, dashboard/business usefulness, no brand/logo/watermark. Target format: ${f}.`;
     return `${p.instruction} Target format: ${f}. Subtype: ${subtype}. No logos, watermarks, trademarks, celebrity names, or protected IP.`}
   window.assetProductionProfile=function(value){const p=assetProfile(value), ctx=document.querySelector('.view.active')?.id?.includes('series')?'series':(document.querySelector('.view.active')?.id?.includes('research')?'research':'discover'), subtype=selectedSubtype(ctx), fmt=selectedTargetFormat(ctx);return `ASSET PROFILE ENGINE V1.5.9: Selected asset type = ${p.name}. Subtype/Profile = ${subtype}. Target Format = ${fmtDisplay(fmt)}. ${p.instruction} Recommended object count: ${p.objectCount}. Recommended composition: ${p.composition}. Recommended background: ${p.background}. Recommended output: ${p.output}. Strict rule: asset type is not a file format; target format is a production output. Trend must be converted into stock-safe asset opportunity. Prompt must be asset-aware: ${finalPromptInstruction157(value,subtype,fmt)} Prioritize RELEVANCE > STOCK VALUE > VARIATION > CREATIVITY.`}; try{assetProductionProfile=window.assetProductionProfile;}catch(_){ }
-  window.basePrompt=function(topic,count=8,assetOverride=null,marketOverride=null){const explanationLanguage=state.lang==='id'?'Bahasa Indonesia':'English';const asset=normalizeAssetType(assetOverride||selectedAsset157('research'));const subtype=selectedSubtype(document.querySelector('.view.active')?.id?.includes('series')?'series':'research');const targetFormat=selectedTargetFormat(document.querySelector('.view.active')?.id?.includes('series')?'series':'research');const market=marketOverride||$('market')?.value||'global';const p=assetProfile(asset);const subtypeRule=(asset==='Photo'&&subtype==='Auto')?(commercialLifestyleAutoRule157+' '+commercialLifestyleMultipleAutoRule157):'';return `You are a professional stock-content SEO researcher specializing in Adobe Stock. Topic: "${topic}". Asset type: ${asset}. Subtype/profile: ${subtype}. Target format: ${fmtDisplay(targetFormat)}. ${subtypeRule} Market: ${market}. Generate ${count} commercially useful, distinct stock ideas or sub-niches. Write summary and intent/explanation fields in ${explanationLanguage}. Keep Adobe Stock title, keywords, and production prompt in natural English for global stock metadata. Never claim access to Adobe sales/download data or real-time trend data.
+  window.basePrompt=function(topic,count=8,assetOverride=null,marketOverride=null){const explanationLanguage=state.lang==='id'?'Bahasa Indonesia':'English';const asset=normalizeAssetType(assetOverride||selectedAsset157('research'));const subtype=selectedSubtype(document.querySelector('.view.active')?.id?.includes('series')?'series':'research');const targetFormat=selectedTargetFormat(document.querySelector('.view.active')?.id?.includes('series')?'series':'research');const market=marketOverride||$('market')?.value||'global';const p=assetProfile(asset);const subtypeRule=(asset==='Photo'&&subtype==='Auto')?(commercialLifestyleAutoRule157+' '+commercialLifestyleMultipleAutoRule157):'';return `You are a professional stock-content SEO researcher specializing in Adobe Stock. Topic: "${topic}". Asset type: ${asset}. Subtype/profile: ${subtype}. Target format: ${fmtDisplay(targetFormat)}. ${subtypeRule} Market: ${market}. Generate ${count} commercially useful, distinct stock ideas or sub-niches. Write summary and intent/explanation fields in ${explanationLanguage}. Write the Adobe Stock "title" field in natural, clear, descriptive, professional Bahasa Indonesia by default (max 70 chars, SEO-friendly with relevant visual keywords, matching the exact scene, objects, activity, mood, and camera perspective such as POV; avoid stiff literal word-for-word translation). Keep Adobe Stock keywords and production prompt in natural English for global stock metadata. Never claim access to Adobe sales/download data or real-time trend data.
 ${assetProductionProfile(asset)}
 STRICT ASSET-AWARE RULE: Every recommendation must stay relevant to the main keyword, selected asset type, selected subtype, target format, market, and Adobe Stock buyer use. Do not use one universal structure for all assets. Photo prompts must be photographic; video prompts must include action/camera/motion; icon prompts must specify consistent icon family; pattern prompts must specify seamless repeat.
-Return only JSON object: {"summary":"...","commercial_score":0-100,"seasonality_score":0-100,"metadata_quality":0-100,"recommended_primary_format":"${fmtDisplay(targetFormat)}","format_reason":"short reason","ideas":[{"keyword":"relevant stock idea","intent":"why this idea fits keyword, asset type, target format, and stock buyer use","commercial_score":0-100,"seasonality_score":0-100,"asset_fit_score":0-100,"asset_suitability":0-100,"search_keyword_relevance":0-100,"series_potential":0-100,"stock_usefulness":0-100,"stock_relevance":0-100,"recommended_asset_type":"${p.name}","recommended_subtype":"${subtype}","recommended_format":"${fmtDisplay(targetFormat)}","recommended_object_count":"dynamic count for this idea","recommended_composition":"asset-aware composition","recommended_background":"asset-aware background","recommended_style":"short English style","recommended_category":"short Adobe Stock category","title":"max 70 chars, natural English Adobe Stock title","keywords":["up to 49 precise English keywords, ordered most important first; include asset-specific terms without stuffing; no brands, no artist names, no duplicates"],"prompt":"production-ready English prompt that follows the selected asset profile and target format exactly"}]}.`}; try{basePrompt=window.basePrompt;}catch(_){ }
+Return only JSON object: {"summary":"...","commercial_score":0-100,"seasonality_score":0-100,"metadata_quality":0-100,"recommended_primary_format":"${fmtDisplay(targetFormat)}","format_reason":"short reason","ideas":[{"keyword":"relevant stock idea","intent":"why this idea fits keyword, asset type, target format, and stock buyer use","commercial_score":0-100,"seasonality_score":0-100,"asset_fit_score":0-100,"asset_suitability":0-100,"search_keyword_relevance":0-100,"series_potential":0-100,"stock_usefulness":0-100,"stock_relevance":0-100,"recommended_asset_type":"${p.name}","recommended_subtype":"${subtype}","recommended_format":"${fmtDisplay(targetFormat)}","recommended_object_count":"dynamic count for this idea","recommended_composition":"asset-aware composition","recommended_background":"asset-aware background","recommended_style":"short English style","recommended_category":"short Adobe Stock category","title":"max 70 chars, natural, clear, descriptive, professional Bahasa Indonesia Adobe Stock title matching the visual scene and camera perspective","keywords":["up to 49 precise English keywords, ordered most important first; include asset-specific terms without stuffing; no brands, no artist names, no duplicates"],"prompt":"production-ready English prompt that follows the selected asset profile and target format exactly"}]}.`}; try{basePrompt=window.basePrompt;}catch(_){ }
   window.discoveryPrompt=function(){const rows=state.trendingRows.slice(0,40).map(r=>({query:r.term,trend_score:r.score,volume:r.volume,volume_label:r.volumeLabel,growth_percent:r.growth,growth_label:r.growthLabel,active:r.active,status:r.statusLabel,start_time:r.startTime,related_queries:r.relatedQueries}));const real=rows.length>0;const mode=$('discoverMode').value;const today=new Date().toISOString().slice(0,10);const explanationLanguage=state.lang==='id'?'Bahasa Indonesia':'English';const desired=Number($('discoverCount').value);const asset=selectedAsset157('discover');const subtype=selectedSubtype('discover');const targetFormat=selectedTargetFormat('discover');const p=assetProfile(asset);const povRule=/pov|point of view/i.test(String(subtype||''))?'SUBTYPE PROFILE RULE — POV (POINT OF VIEW): Apply authentic First-Person Perspective (POV) where the viewer sees directly through the subject\'s eyes, camera represents first-person sightlines, and activities are framed from the actor\'s perspective rather than third-person observer angles. ':'';const subtypeRule=(asset==='Photo'&&subtype==='Auto')?(commercialLifestyleAutoRule157+' '+commercialLifestyleMultipleAutoRule157):povRule;return `You are a professional stock-content trend strategist for Adobe Stock. Date from browser: ${today}. Market: ${$('discoverMarket').value}. Asset type: ${asset}. Subtype/profile: ${subtype}. Target format: ${fmtDisplay(targetFormat)}. ${subtypeRule} Priority mode: ${mode}. Trend type: ${$('discoverTrendType').value}. Time range: ${$('discoverRange').value}. Write summary, why, growth labels, production timing, and explanatory fields in ${explanationLanguage}. Keep niche names concise and suitable for global stock research; metadata and production prompts remain English.
 
 V1.5.7 ASSET-AWARE TREND-TO-STOCK PIPELINE:
@@ -1770,7 +1770,33 @@ Return JSON object only: {"summary":"...","screening":{"input_count":${rows.leng
     'Vector Illustration':['vector illustration','flat vector','editable vector','commercial illustration','clean outline','solid colors','stock vector'], 'SVG Vector':['svg','vector','isolated','editable svg','clean paths','solid color','stock vector'], 'Raster Illustration':['digital illustration','commercial illustration','colorful','marketing visual','storytelling','raster artwork'], 'Photo':['stock photo','commercial photo','realistic','professional','copy space','lifestyle','high resolution'], 'PNG / Transparent PNG':['transparent png','isolated png','cutout','clean edges','reusable object','no background'], 'Video / Stock Footage':['stock footage','video','commercial footage','camera movement','vertical video','copy space','loop'], 'Motion Graphics / Animation':['motion graphics','animation','loop','animated element','social media motion','presentation background'], '3D Render / Isolated 3D':['3d render','isolated 3d','clay style','product render','studio lighting','3d icon'], 'Template / Design Template':['template','design template','editable layout','social media template','business template','presentation'], 'Vector Set / Collection':['vector set','collection','bundle','illustration set','isolated objects','consistent style'], 'Icon / Icon Set':['icon set','svg icons','outline icon','flat icon','ui icon','interface icon','app icon'], 'Sticker / Clipart':['sticker','clipart','printable','digital sticker','transparent background','decorative asset'], 'Infographic / UI Elements':['ui elements','infographic','dashboard','chart','analytics','interface','metric widget'], 'Pattern':['seamless pattern','repeating pattern','tileable','vector pattern','textile pattern','packaging pattern'], 'Background':['background','copy space','banner background','presentation background','abstract background','commercial backdrop'], 'Character / Character Set':['character','character set','pose','expression','profession','lifestyle character'], 'Isolated Object / Object Pack':['isolated object','object pack','cutout','reusable element','product object'], 'Mockup / Scene Creator':['mockup','scene creator','product mockup','branding mockup','replaceable content'], 'Texture / Material':['texture','material','surface','tileable texture','high resolution','design background'], 'Diagram / Chart':['diagram','chart','workflow','process','business chart','editable infographic'], 'Map / Geographic Elements':['map','geographic','location','route','travel map','map elements'], 'Frame / Border / Decorative Elements':['frame','border','decorative element','ornament','invitation border'], 'Product Illustration':['product illustration','product visual','marketing illustration','isolated product'], 'People / Lifestyle':['people','lifestyle','authentic','commercial lifestyle','daily activity','business people']};let arr=[item,base,p.toLowerCase(),...(kw[p]||['stock asset','commercial design']),'adobe stock','no logo','no watermark'];return [...new Set(arr.map(x=>String(x).trim()).filter(Boolean))].slice(0,49)}; try{hfKeywords=window.hfKeywords;}catch(_){ }
   window.hfPrompt=function(topic,assetValue,idea){const asset=normalizeAssetType(assetValue), p=assetProfile(asset), main=(hfBaseWords?hfBaseWords(idea||topic):idea||topic), ctx=(document.querySelector('.view.active')?.id?.includes('series')?'series':(document.querySelector('.view.active')?.id?.includes('research')?'research':'series')), subtype=selectedSubtype(ctx), fmt=(selectedTargetFormat(ctx)!=='Auto'?selectedTargetFormat(ctx):defaultFormatByAsset157(asset,main).primary);const rawSource=(String(idea||topic||'')+' '+String(topic||'')).trim(), autoMultiple=(asset==='Photo'&&subtype==='Auto'&&/\b(team|teams|coworkers|colleagues|family|group|meeting|meetings|meeting with|consultants? meeting|client consultation|consultation|collaboration|collaborating|working together|interaction|interacting|teaching students|students|customer service|professional collaboration|social interaction|business partners|partners discussing|couple|parents|siblings|friends|classroom|doctor and patient|patient consultation|healthcare consultation)\b/i.test(rawSource) && !/\b(small business owner|business owner|entrepreneur|modern fintech advisor|fintech advisor|business consultant|cybersecurity consultant|it consultant|software developer|developer|professional portrait)\b/i.test(rawSource)); const effectiveSubtype=(autoMultiple?'Commercial Lifestyle — Multiple People':subtype); const sourceNiche=String(idea||topic||'').trim(), sourceContext=String(topic||'').trim();let sourceComposition='';if(asset==='Photo'&&effectiveSubtype==='Commercial Lifestyle — Multiple People, Solid Background'){const src=(sourceNiche+' '+sourceContext).trim();const left=/(copy\s*space|negative\s*space|space)\s+(on|to|at)\s+the\s+left|left[- ]side[^.\n]*(copy|negative)\s*space|(copy|negative)\s*space[^.\n]*left[- ]side/i.test(src);const right=/(copy\s*space|negative\s*space|space)\s+(on|to|at)\s+the\s+right|right[- ]side[^.\n]*(copy|negative)\s*space|(copy|negative)\s*space[^.\n]*right[- ]side/i.test(src);const sourceComposition=left&&!right?' EXPLICIT SOURCE COMPOSITION: COPY SPACE ON LEFT — PEOPLE/GROUP MUST REMAIN ON RIGHT; LEFT SIDE MUST STAY CLEAN AND EMPTY FOR COPY.':right&&!left?' EXPLICIT SOURCE COMPOSITION: COPY SPACE ON RIGHT — PEOPLE/GROUP MUST REMAIN ON LEFT; RIGHT SIDE MUST STAY CLEAN AND EMPTY FOR COPY.':' EXPLICIT SOURCE COMPOSITION: preserve any source placement or copy-space direction exactly; if none is specified, use balanced commercial negative space without inventing a side. ';const profilePrompt=finalPromptInstruction157(asset,effectiveSubtype,fmt);return `${profilePrompt} SOURCE NICHE / SEMANTIC CONTENT (WHAT TO SHOW): ${sourceNiche}. SOURCE CONTEXT: ${sourceContext}.${sourceComposition} Preserve all source semantic content intact. The new profile controls HOW TO PRESENT MULTIPLE PEOPLE only; it must never replace WHAT THE NICHE REQUIRES. Target format: ${fmt}.`; }if(asset==='Photo'&&effectiveSubtype==='Commercial Lifestyle — Multiple People'){return `SOURCE NICHE = WHAT TO SHOW. COMMERCIAL LIFESTYLE — MULTIPLE PEOPLE = HOW TO COMPOSE IT. SOURCE SEMANTIC TRUTH: ${sourceNiche}. SOURCE CONTEXT: ${sourceContext}. SEMANTIC PRESERVATION IS MANDATORY: preserve profession, role, activity, relationship/interpersonal context, relevant objects, domain, commercial purpose, intended use, and explicit composition. Use two or more people only when the source requires them. Infer the smallest contextually appropriate number from the source; do not use a fixed number and do not add random people. Natural interaction must come from the niche: discussing, collaborating, consulting, presenting, listening, working together, assisting, sharing, or communicating. Do not reduce a specific niche to a generic group portrait. Preserve explicit copy-space direction exactly. ${sourceComposition} PROFILE RULES: medium shot or medium-wide shot when needed, clear readable primary subjects, natural spacing, balanced composition, clear visual hierarchy, clean subject separation, no accidental overlap, no cropped heads or essential body parts. If the source requires an environment, use only the relevant environment; otherwise use a bright clean solid-color background. CONTEXTUAL WARDROBE: adapt each person's clothing to profession, activity, and context; do not use identical outfits unless context requires coordinated clothing; no logos, brands, trademarks, branded patterns, or readable brand text. Preserve all previously established source elements and do not alter unrelated composition requirements. NO RANDOM EXTRA PEOPLE. NO UNRELATED PEOPLE. NO DUPLICATE IDENTICAL POSES. NO STIFF GROUP LINEUP. NO GENERIC GROUP PORTRAIT. NO LOSS OF PROFESSION. NO LOSS OF ACTIVITY. NO LOSS OF CONTEXT. NO WRONG COPY-SPACE DIRECTION. NO CROPPED HEADS. NO CROPPED ESSENTIAL BODY PARTS. NO BRAND LOGOS. NO TRADEMARKS. NO READABLE BRAND TEXT. Recommended object count: ${p.objectCount}. Recommended composition: ${p.composition}. Background: ${p.background}. Suitable for Adobe Stock. Target format: ${fmt}.`; }if(asset==='Photo'&&effectiveSubtype==='Commercial Lifestyle Portrait – Medium Shot, Single Subject, Natural Pose, Bright Solid-Color Background, Negative Space Composition'){const src=(sourceNiche+' '+sourceContext).trim();const left=/(copy\s*space|negative\s*space|space)\s+(on|to|at)\s+the\s+left|left[- ]side[^.\n]*(copy|negative)\s*space|(copy|negative)\s*space[^.\n]*left[- ]side/i.test(src);const right=/(copy\s*space|negative\s*space|space)\s+(on|to|at)\s+the\s+right|right[- ]side[^.\n]*(copy|negative)\s*space|(copy|negative)\s*space[^.\n]*right[- ]side/i.test(src);sourceComposition=left&&!right?' EXPLICIT SOURCE COMPOSITION: COPY SPACE ON LEFT — SUBJECT MUST REMAIN ON RIGHT; LEFT SIDE MUST STAY CLEAN AND EMPTY FOR COPY.':right&&!left?' EXPLICIT SOURCE COMPOSITION: COPY SPACE ON RIGHT — SUBJECT MUST REMAIN ON LEFT; RIGHT SIDE MUST STAY CLEAN AND EMPTY FOR COPY.':' EXPLICIT SOURCE COMPOSITION: if the source specifies placement or copy-space direction, preserve it exactly; otherwise use balanced intentional negative space without inventing a side. ';}const profilePrompt=finalPromptInstruction157(asset,effectiveSubtype,fmt);if(asset==='Photo'&&effectiveSubtype==='Commercial Lifestyle Portrait – Medium Shot, Single Subject, Natural Pose, Bright Solid-Color Background, Negative Space Composition'){const outfitSource=(sourceNiche+' '+sourceContext).toLowerCase();let wardrobe='';if(/cybersecurity|cyber security|information security|infosec/.test(outfitSource))wardrobe='CONTEXTUAL WARDROBE: polished professional business-casual attire appropriate for a cybersecurity consultant; modern tailored but approachable, subtle neutral professional colors, practical and believable for consulting work, completely brand-free.';else if(/healthcare|doctor|physician|nurse|medical|clinic|hospital|therapist|dentist|pharmac/.test(outfitSource))wardrobe='CONTEXTUAL WARDROBE: appropriate healthcare-professional attire consistent with the stated role and activity, clean, practical, credible, professional, and brand-free; use a clinical coat or professional healthcare uniform only when the source role supports it.';else if(/teacher|educator|education|school|classroom|professor|instructor|tutor/.test(outfitSource))wardrobe='CONTEXTUAL WARDROBE: polished approachable educator/teacher attire appropriate to the stated educational role and activity, practical professional business-casual styling, natural and brand-free.';else if(/fitness|trainer|personal trainer|workout|gym|exercise|athlete|sports/.test(outfitSource))wardrobe='CONTEXTUAL WARDROBE: appropriate clean activewear suited to the stated fitness, training, exercise, or sports activity; functional, believable, modern, modest, and brand-free.';else if(/delivery|courier|logistics|e-?commerce|warehouse|shipping|fulfillment/.test(outfitSource))wardrobe='CONTEXTUAL WARDROBE: practical polished casual or business-casual clothing appropriate to delivery, logistics, e-commerce, or fulfillment work; functional, believable, neat, and brand-free.';else if(/travel|traveler|tourism|tourist|traveling|trip|journey/.test(outfitSource))wardrobe='CONTEXTUAL WARDROBE: practical modern casual travel clothing appropriate to the stated travel context; comfortable, neat, realistic for movement, and brand-free.';else if(/technology|it\b|software|developer|programmer|data scientist|data analyst|engineer|tech/.test(outfitSource))wardrobe='CONTEXTUAL WARDROBE: modern professional business-casual attire appropriate to the stated technology or IT role; contemporary, practical, approachable, and brand-free.';else if(/small business owner|entrepreneur|business owner|founder|startup|manager|executive|consultant|accountant|finance|banking|sales|marketing|business/.test(outfitSource))wardrobe='CONTEXTUAL WARDROBE: polished modern business-casual attire appropriate to the stated business role; professional yet approachable, contemporary, natural, and brand-free.';else if(/construction|mechanic|electrician|plumber|carpenter|technician|repair/.test(outfitSource))wardrobe='CONTEXTUAL WARDROBE: practical workwear appropriate to the stated skilled-trade role and activity, clean and believable for the task, functional without excessive costume styling, and brand-free.';else if(/chef|cook|restaurant|baker|barista|food service|hospitality/.test(outfitSource))wardrobe='CONTEXTUAL WARDROBE: clean professional attire appropriate to the stated food-service or hospitality role, using an apron or uniform elements only when supported by the source, simple, believable, and brand-free.';else if(/artist|designer|creative|photographer|architect/.test(outfitSource))wardrobe='CONTEXTUAL WARDROBE: contemporary creative-professional attire appropriate to the stated design, architecture, photography, or creative role; polished but individual, practical, believable, and brand-free.';else wardrobe='CONTEXTUAL WARDROBE: infer a natural, believable wardrobe from the source profession, activity, industry, and commercial context. Choose clothing appropriate to the role rather than a generic outfit; keep it polished, realistic, commercially usable, and brand-free. Do not let wardrobe alter the subject, activity, pose, framing, placement, or composition.';return `SOURCE NICHE = WHAT TO SHOW. COMMERCIAL LIFESTYLE PORTRAIT = HOW TO SHOW IT. SOURCE SEMANTIC TRUTH: ${sourceNiche}. SOURCE CONTEXT: ${sourceContext}. SEMANTIC PRESERVATION IS MANDATORY: treat the source niche/trending text as the authoritative content specification. Preserve every meaningful source entity and relationship, including primary subject, profession/role, activity/action, industry/domain, commercial purpose, intended use, audience/context, relevant object/prop, and explicit composition. Do not summarize the source into a generic portrait concept. Do not replace a specific profession or role with generic person, professional, woman, man, businessperson, model, or lifestyle subject. Do not remove, weaken, or generalize a named activity. Do not invent a different activity. If the source contains an object such as tablet, laptop, digital device, document, product, tool, or profession-specific equipment, retain that object when relevant. Preserve source-specific domain meaning such as cybersecurity, IT, healthcare, education, finance, business, design, or another stated industry using subtle non-branded visual cues. Keep domain cues simple and commercial: no complex server room, no busy office, no crowd, no branded interface, no readable UI text. ${sourceComposition} ${wardrobe} OUTFIT/PROFESSION ALIGNMENT IS WARDROBE-ONLY: adapt clothing to the source context while preserving every previously established visual element. Do not use the same generic outfit for unrelated niches. Do not use costumes, exaggerated uniforms, unnecessarily formal clothing, or overly casual clothing that conflicts with the stated role. No logos, brand names, trademarks, branded patterns, or readable brand text on clothing. PROFILE APPLICATION — VISUAL PRESENTATION ONLY: ${profilePrompt} SEMANTIC PRIORITY ORDER: SOURCE NICHE SEMANTICS > EXPLICIT SOURCE COMPOSITION > COMMERCIAL LIFESTYLE PORTRAIT PROFILE > CONTEXTUAL WARDROBE > VISUAL STYLING. The contextual wardrobe may change ONLY clothing/wardrobe details. It must NEVER override or alter subject identity, profession, activity, props, pose, framing, background, subject placement, negative space, copy-space direction, lighting, or composition. Preserve single adult subject, true medium shot, waist-up framing, natural professional posture, natural facial expression, bright clean solid-color background, clean subject separation, and commercial stock composition. Keep the subject placement exactly consistent with the source copy-space direction. If no direction is stated, use balanced generous negative space. NO GENERIC PORTRAIT. NO GENERIC BUSINESSWOMAN/BUSINESSMAN. NO LOSS OF PROFESSION OR ROLE. NO LOSS OF ACTIVITY. NO LOSS OF DOMAIN CONTEXT. NO LOSS OF RELEVANT PROPS. NO WRONG COPY-SPACE DIRECTION. NO MULTIPLE PRIMARY SUBJECTS. NO BUSY BACKGROUND. NO UNNECESSARY ENVIRONMENT. NO LOGOS. NO TRADEMARKS. NO BRAND IDENTITY. NO READABLE UI TEXT. NO BRANDED CLOTHING. Recommended object count: ${p.objectCount}. Recommended composition: ${p.composition}. Background: ${p.background}. Suitable for Adobe Stock. Avoid keyword stuffing, watermark, artist names, celebrity likeness, and protected IP. Target format: ${fmt}.`;}return `${profilePrompt} SOURCE NICHE / SEMANTIC CONTENT (WHAT TO SHOW): ${sourceNiche}. SOURCE CONTEXT: ${sourceContext}.${sourceComposition} Keep all source semantic content intact; the profile controls HOW TO SHOW it, not WHAT TO SHOW. ${main?`Primary source interpretation: ${main}.`:''} Recommended object count: ${p.objectCount}. Recommended composition: ${p.composition}. Background: ${p.background}. Suitable for Adobe Stock. Avoid keyword stuffing, logos, watermark, brand names, artist names, celebrity likeness, and protected IP.`};
 try{hfPrompt=window.hfPrompt;}catch(_){ }
-  window.hfLocalSeries=function(topic,count,assetValue){const asset=normalizeAssetType(assetValue||selectedAsset157('series'));return ideaSet157(topic,asset,count).map((name,i)=>{const fit=profileDefaultSuitability157(asset,name), commercial=clamp(82-(i%5)*2+(asset==='Infographic / UI Elements'?6:0));const ctx=(document.querySelector('.view.active')?.id?.includes('research')?'research':'series');const fmt=recommendedFormatData(name,asset,{v157_context:ctx});return {keyword:name,intent:(state.lang==='id'?`Relevan dengan keyword utama “${topic}” dan diarahkan untuk ${assetProfile(asset).name}.`:`Relevant to the main keyword “${topic}” and adapted for ${assetProfile(asset).name}.`),commercial_score:commercial,seasonality_score:60,asset_fit_score:fit,asset_suitability:fit,search_keyword_relevance:searchRelevance157({keyword:name,source_query:topic},asset),series_potential:seriesPotential157({keyword:name},asset),stock_usefulness:stockUsefulness157({keyword:name},asset),stock_relevance:stockUsefulness157({keyword:name},asset),recommended_asset_type:assetProfile(asset).name,recommended_subtype:selectedSubtype((document.querySelector('.view.active')?.id?.includes('research')?'research':'series')),recommended_format:fmt.primary,best_format:fmt.primary,alternative_format:fmt.alternative,format_reason:fmt.reason,recommended_style:assetProfile(asset).style,recommended_output:outputForFormat157(fmt.primary,asset),recommended_object_count:assetProfile(asset).objectCount,recommended_composition:assetProfile(asset).composition,recommended_background:assetProfile(asset).background,stock_difficulty:assetProfile(asset).difficulty,recommended_category:assetProfile(asset).categoryHint,title:(hfTitleCase?hfTitleCase(name):name).slice(0,70),keywords:hfKeywords(topic,asset,name),prompt:hfPrompt(topic,asset,name)}})}; try{hfLocalSeries=window.hfLocalSeries;}catch(_){ }
+  function buildIndonesianFallbackTitle190(name, topic, asset, subtype){
+    const raw = String(name || topic || 'Konsep Stock').trim();
+    const clean = raw
+      .replace(/\bopening action shot\b/gi, 'Adegan Aksi Pembuka')
+      .replace(/\bclose-up detail shot\b/gi, 'Bidikan Close-Up Detail')
+      .replace(/\bslow motion usage scene\b/gi, 'Adegan Penggunaan Slow Motion')
+      .replace(/\bvertical social media clip\b/gi, 'Klip Video Vertikal Media Sosial')
+      .replace(/\blooping background footage\b/gi, 'Footage Latar Belakang Loop')
+      .replace(/\bbusiness workflow video\b/gi, 'Video Alur Kerja Bisnis')
+      .replace(/\bcommercial\b/gi, 'Komersial')
+      .replace(/\bisolated vector\b/gi, 'Vektor Terisolasi')
+      .replace(/\bvector illustration\b/gi, 'Ilustrasi Vektor')
+      .replace(/\bstock photo\b/gi, 'Foto Stock')
+      .replace(/\bstock footage\b/gi, 'Footage Stock')
+      .replace(/\bseamless pattern\b/gi, 'Pola Seamless')
+      .replace(/\bicon set\b/gi, 'Set Ikon')
+      .replace(/\s+/g, ' ').trim();
+    const isPov = /pov|point of view/i.test(String(subtype || ''));
+    let prefix = '';
+    if (asset === 'Video / Stock Footage') prefix = isPov ? 'Video POV ' : 'Video Footage ';
+    else if (asset === 'Motion Graphics / Animation') prefix = isPov ? 'Animasi Motion POV ' : 'Animasi Motion ';
+    else if (asset === 'Photo') prefix = isPov ? 'Foto POV ' : 'Foto ';
+    else if (asset === 'Vector Illustration' || asset === 'SVG Vector') prefix = 'Ilustrasi Vektor ';
+    const out = (clean.toLowerCase().startsWith(prefix.trim().toLowerCase()) ? clean : (prefix + clean));
+    return out.slice(0, 70).trim();
+  }
+  window.hfLocalSeries=function(topic,count,assetValue){const asset=normalizeAssetType(assetValue||selectedAsset157('series'));return ideaSet157(topic,asset,count).map((name,i)=>{const fit=profileDefaultSuitability157(asset,name), commercial=clamp(82-(i%5)*2+(asset==='Infographic / UI Elements'?6:0));const ctx=(document.querySelector('.view.active')?.id?.includes('research')?'research':'series');const fmt=recommendedFormatData(name,asset,{v157_context:ctx});const sub=selectedSubtype(ctx);return {keyword:name,intent:(state.lang==='id'?`Relevan dengan keyword utama “${topic}” dan diarahkan untuk ${assetProfile(asset).name}.`:`Relevant to the main keyword “${topic}” and adapted for ${assetProfile(asset).name}.`),commercial_score:commercial,seasonality_score:60,asset_fit_score:fit,asset_suitability:fit,search_keyword_relevance:searchRelevance157({keyword:name,source_query:topic},asset),series_potential:seriesPotential157({keyword:name},asset),stock_usefulness:stockUsefulness157({keyword:name},asset),stock_relevance:stockUsefulness157({keyword:name},asset),recommended_asset_type:assetProfile(asset).name,recommended_subtype:sub,recommended_format:fmt.primary,best_format:fmt.primary,alternative_format:fmt.alternative,format_reason:fmt.reason,recommended_style:assetProfile(asset).style,recommended_output:outputForFormat157(fmt.primary,asset),recommended_object_count:assetProfile(asset).objectCount,recommended_composition:assetProfile(asset).composition,recommended_background:assetProfile(asset).background,stock_difficulty:assetProfile(asset).difficulty,recommended_category:assetProfile(asset).categoryHint,title:buildIndonesianFallbackTitle190(name,topic,asset,sub),keywords:hfKeywords(topic,asset,name),prompt:hfPrompt(topic,asset,name)}})}; try{hfLocalSeries=window.hfLocalSeries;}catch(_){ }
   window.hfSeedNiches=function(assetValue,count=8){const asset=normalizeAssetType(assetValue||selectedAsset157('discover'));const seeds=[
   'data analytics dashboard','healthy Asian food','digital identity security','eco friendly packaging',
   'remote work productivity','online education tools','urban mobility concept','family budgeting finance',
@@ -5085,7 +5111,283 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
     bindDurationControlsForTab('research');
     ensureAspectRatioField('series');
     ensureAspectRatioField('research');
+    bindPovVisibilityControlsForTab('series');
+    bindPovVisibilityControlsForTab('research');
+    bindAudioControlForTab('series');
+    bindAudioControlForTab('research');
   }
+
+  // ==========================================
+  // V1.9.0 POV SUBJECT VISIBILITY CONTROL (ANALISIS NICHE & GENERATOR SERI STOCK)
+  // ==========================================
+  const POV_VISIBILITY_OPTIONS = [
+    'POV Tanpa Subjek (Environment Only)',
+    'POV dengan Bagian Tubuh',
+    'Subjek Terlihat (Visible Subject)',
+    'Tanpa Manusia Sama Sekali'
+  ];
+
+  const POV_VISIBILITY_TAB_CONFIG = {
+    series: {
+      assetId: 'seriesAssetType',
+      subtypeId: 'seriesSubtype',
+      formatId: 'seriesTargetFormat',
+      anchorWrapIds: ['seriesAspectRatioWrap', 'seriesVideoDurationWrap', 'seriesTargetFormatWrap'],
+      visId: 'seriesPovVisibility',
+      visWrapId: 'seriesPovVisibilityWrap'
+    },
+    research: {
+      assetId: 'assetType',
+      subtypeId: 'assetSubtype',
+      formatId: 'assetTargetFormat',
+      anchorWrapIds: ['researchAspectRatioWrap', 'researchVideoDurationWrap', 'assetTargetFormatWrap'],
+      visId: 'researchPovVisibility',
+      visWrapId: 'researchPovVisibilityWrap'
+    }
+  };
+
+  function isPovSubjectVisibilityActive(assetType, subtype, targetFormat){
+    const normAsset = window.normalizeAssetType ? window.normalizeAssetType(assetType) : String(assetType || '');
+    if (normAsset !== 'Video / Stock Footage') return false;
+    if (!/pov|point of view/i.test(String(subtype || ''))) return false;
+    const tf = String(targetFormat || 'Auto').trim().toUpperCase();
+    if (tf === 'MP4' || tf === 'MOV') return true;
+    if (tf === 'AUTO' || tf === 'OTOMATIS' || tf === '') {
+      // Auto resolves Video / Stock Footage to MP4
+      return true;
+    }
+    return false;
+  }
+
+  function buildPovVisibilityDirectives(choice){
+    const c = String(choice || POV_VISIBILITY_OPTIONS[0]);
+    if (c === 'POV dengan Bagian Tubuh') {
+      return {
+        label: c,
+        mainInstruction: 'First-Person POV with Body Parts Allowed: Maintain authentic first-person eye-level perspective; hands, arms, or relevant body parts of the actor may appear naturally in the foreground during object interaction while strictly avoiding any third-person camera angle.',
+        negativeInstruction: 'no third-person camera angle, no external observer, no full-body third-person framing'
+      };
+    }
+    if (c === 'Subjek Terlihat (Visible Subject)') {
+      return {
+        label: c,
+        mainInstruction: 'First-Person POV with Visible Subject: Maintain authentic POV characteristics and immersive first-person framing while allowing human subjects or characters to be naturally visible within the scene.',
+        negativeInstruction: 'no detached third-person cinematic cutaway that breaks POV continuity'
+      };
+    }
+    if (c === 'Tanpa Manusia Sama Sekali') {
+      return {
+        label: c,
+        mainInstruction: 'Zero Humans Anywhere (Environment & Non-Human Objects Only): Strictly no humans in foreground or background, no characters, no silhouettes, no human shadows, and no human reflections; entire visual focuses exclusively on environment and non-human objects from a natural POV sightline.',
+        negativeInstruction: 'no people in foreground or background, no human characters, no silhouettes, no human shadows, no human reflections, no body parts'
+      };
+    }
+    // Default: POV Tanpa Subjek (Environment Only)
+    return {
+      label: 'POV Tanpa Subjek (Environment Only)',
+      mainInstruction: 'STRICT FIRST-PERSON POV, ENVIRONMENT ONLY, NO VISIBLE HUMAN SUBJECT, NO BODY PARTS, NO HANDS, NO ARMS, NO LEGS, NO FEET, NO HUMAN SHADOWS, NO HUMAN REFLECTIONS, NO THIRD-PERSON CAMERA ANGLE, NO EXTERNAL OBSERVER. Camera naturally represents human eye-level sightlines moving through the environment without showing the actor.',
+      negativeInstruction: 'no visible human subject, no body parts, no hands, no arms, no legs, no feet, no shoes, no human shadows, no human reflections, no third-person camera angle, no external observer'
+    };
+  }
+
+  function ensurePovVisibilityField(ctx = 'series'){
+    const cfg = POV_VISIBILITY_TAB_CONFIG[ctx];
+    if (!cfg || $(cfg.visWrapId)) return;
+    if (typeof ensureAspectRatioField === 'function') {
+      try { ensureAspectRatioField(ctx); } catch(_) {}
+    }
+    let anchorWrap = null;
+    for (const id of cfg.anchorWrapIds) {
+      if ($(id)) { anchorWrap = $(id); break; }
+    }
+    if (!anchorWrap || !anchorWrap.parentNode) return;
+
+    const labelId = 'Visibilitas Subjek POV';
+    const labelEn = 'POV Subject Visibility';
+    const optsHtml = POV_VISIBILITY_OPTIONS.map((o, idx) => `<option value="${esc(o)}"${idx===0?' selected':''}>${esc(o)}</option>`).join('');
+    const selectHtml = `<select class="select" id="${cfg.visId}">${optsHtml}</select>`;
+    const html = `<div class="v157Field" id="${cfg.visWrapId}" style="display:none"><label class="label v157Label" data-label-id="${labelId}" data-label-en="${labelEn}">${isID() ? labelId : labelEn}</label>${selectHtml}</div>`;
+    anchorWrap.insertAdjacentHTML('afterend', html);
+
+    const el = $(cfg.visId);
+    if (el) {
+      el.addEventListener('change', () => {
+        try {
+          if (ctx === 'series' && (document.querySelector('.view.active')?.id || '').includes('series') && Array.isArray(state.series) && state.series.length) {
+            const asset = selectedAsset('series');
+            const topic = $('seriesTopic')?.value.trim() || '';
+            const trend = trendValueFor(topic) || 65;
+            $('seriesOutput').innerHTML = `${formatRecommendationBlock(topic, asset, state.lastSeriesSummary ? { summary: state.lastSeriesSummary } : {})}${renderIdeasTable(state.series, trend, 55, asset)}`;
+          } else if (ctx === 'research' && (document.querySelector('.view.active')?.id || '').includes('research') && state.lastResearch?.topic && $('researchOutput')?.innerHTML.trim() && typeof renderResearch === 'function') {
+            renderResearch(state.lastResearch.topic, state.lastResearch.aiData || {});
+          }
+        } catch(_) {}
+      });
+    }
+  }
+
+  function updatePovVisibility(ctx = 'series'){
+    ensurePovVisibilityField(ctx);
+    const cfg = POV_VISIBILITY_TAB_CONFIG[ctx];
+    if (!cfg) return;
+    const wrap = $(cfg.visWrapId);
+    if (!wrap) return;
+    const asset = $(cfg.assetId)?.value || '';
+    const subtype = $(cfg.subtypeId)?.value || '';
+    const fmt = (window.v157SelectedTargetFormat ? window.v157SelectedTargetFormat(ctx) : null) || $(cfg.formatId)?.value || 'Auto';
+    const active = isPovSubjectVisibilityActive(asset, subtype, fmt);
+    wrap.style.display = active ? '' : 'none';
+  }
+
+  function bindPovVisibilityControlsForTab(ctx){
+    ensurePovVisibilityField(ctx);
+    const cfg = POV_VISIBILITY_TAB_CONFIG[ctx];
+    if (!cfg) return;
+    [cfg.assetId, cfg.subtypeId, cfg.formatId].forEach(id => {
+      const el = $(id);
+      if (el && !el.dataset.v190PovVisBound) {
+        el.dataset.v190PovVisBound = '1';
+        el.addEventListener('change', () => {
+          updatePovVisibility(ctx);
+          setTimeout(() => updatePovVisibility(ctx), 0);
+        });
+      }
+    });
+    updatePovVisibility(ctx);
+  }
+
+  window.POV_VISIBILITY_OPTIONS = POV_VISIBILITY_OPTIONS;
+  window.isPovSubjectVisibilityActive = isPovSubjectVisibilityActive;
+  window.buildPovVisibilityDirectives = buildPovVisibilityDirectives;
+  window.updatePovVisibility = updatePovVisibility;
+  window.ensurePovVisibilityField = ensurePovVisibilityField;
+
+  // ==========================================
+  // V1.9.0 AUDIO CONTROL — NO BACKGROUND MUSIC, PRESERVE AMBIENT & SOUND EFFECTS
+  // ==========================================
+  const AUDIO_CONTROL_OPTIONS = [
+    'Tanpa Musik Latar — Pertahankan Suara Ambience & Efek Suara',
+    'Musik Latar Sesuai Video — Pertahankan Suara Ambience & Efek Suara'
+  ];
+
+  const AUDIO_CONTROL_TAB_CONFIG = {
+    series: {
+      assetId: 'seriesAssetType',
+      anchorWrapIds: ['seriesPovVisibilityWrap', 'seriesAspectRatioWrap', 'seriesVideoDurationWrap', 'seriesTargetFormatWrap'],
+      audioId: 'seriesAudioControl',
+      audioWrapId: 'seriesAudioControlWrap'
+    },
+    research: {
+      assetId: 'assetType',
+      anchorWrapIds: ['researchPovVisibilityWrap', 'researchAspectRatioWrap', 'researchVideoDurationWrap', 'assetTargetFormatWrap'],
+      audioId: 'researchAudioControl',
+      audioWrapId: 'researchAudioControlWrap'
+    }
+  };
+
+  function isAudioControlActive(assetType){
+    const normAsset = window.normalizeAssetType ? window.normalizeAssetType(assetType) : String(assetType || '');
+    return normAsset === 'Video / Stock Footage';
+  }
+
+  function detectSceneAmbience(sceneText){
+    const t = String(sceneText || '').toLowerCase();
+    const layers = [];
+    if (/waterfall|cascade|air terjun/.test(t)) layers.push('waterfall water rush and natural splash ambience');
+    if (/rain|hujan|drizzle|storm|monsoon|thunder|petir/.test(t)) layers.push('natural rainfall, water droplets, and natural weather/thunder ambience');
+    if (/ocean|sea|wave|beach|coast|ombak|pantai|laut/.test(t)) layers.push('natural ocean waves and coastal surf ambience');
+    if (/river|stream|creek|brook|sungai|aliran/.test(t)) layers.push('natural flowing river and stream water sounds');
+    if (/forest|jungle|woods|trees|leaf|leaves|hutan|daun/.test(t)) layers.push('forest ambience, gentle leaves rustling, and distant birds and wildlife sounds');
+    if (/bird|wildlife|burung|fauna/.test(t) && !layers.some(x => x.includes('birds'))) layers.push('natural birds and wildlife sounds');
+    if (/wind|breeze|alpine|mountain|angin|gunung/.test(t) && !layers.some(x => x.includes('wind'))) layers.push('natural wind atmosphere and open-air environmental ambience');
+    if (!layers.length) layers.push('authentic natural environmental atmosphere and realistic scene-specific sound effects');
+    return layers.join('; ');
+  }
+
+  function buildAudioControlDirectives(choice, sceneText){
+    const c = String(choice || AUDIO_CONTROL_OPTIONS[0]);
+    const sceneAmbience = detectSceneAmbience(sceneText);
+    if (c === AUDIO_CONTROL_OPTIONS[1]) {
+      return {
+        label: AUDIO_CONTROL_OPTIONS[1],
+        mainInstruction: 'CONTEXTUAL BACKGROUND MUSIC + PRESERVE AMBIENT & SOUND EFFECTS: Include subtle, commercially cohesive background music tailored to the visual theme, activity, mood, and character of the video—adapting genre, tempo, rhythm, and intensity naturally without overpowering the visuals. Blend the music smoothly with authentic scene-consistent ambient sounds and environmental sound effects (' + sceneAmbience + '), maintaining balanced professional volume mixing so environmental sounds remain clear and realistic.',
+        negativeInstruction: 'unrelated or jarring music, overpowering loud soundtrack, harsh audio clipping, unnatural suppression of ambient sound effects'
+      };
+    }
+    return {
+      label: AUDIO_CONTROL_OPTIONS[0],
+      mainInstruction: 'NO BACKGROUND MUSIC, NO BGM, NO MUSICAL SCORE, NO CINEMATIC SOUNDTRACK, NO INSTRUMENTAL MUSIC. PRESERVE NATURAL AMBIENT SOUNDS AND ENVIRONMENTAL SOUND EFFECTS. MAINTAIN AUTHENTIC ENVIRONMENTAL AUDIO. ENSURE NATURAL AND REALISTIC SOUND DESIGN CONSISTENT WITH THE VISUAL SCENE. Scene-consistent natural ambience: ' + sceneAmbience + '. Musical exclusions apply strictly to music only—preserve all natural environmental and ambient sounds.',
+      negativeInstruction: 'BACKGROUND MUSIC, BGM, MUSICAL SCORE, CINEMATIC SOUNDTRACK, INSTRUMENTAL MUSIC, ORCHESTRAL MUSIC, PIANO MUSIC, SYNTHESIZED MUSIC, MUSICAL MELODY, BACKGROUND SONG'
+    };
+  }
+
+  function ensureAudioControlField(ctx = 'series'){
+    const cfg = AUDIO_CONTROL_TAB_CONFIG[ctx];
+    if (!cfg || $(cfg.audioWrapId)) return;
+    if (typeof ensurePovVisibilityField === 'function') {
+      try { ensurePovVisibilityField(ctx); } catch(_) {}
+    }
+    let anchorWrap = null;
+    for (const id of cfg.anchorWrapIds) {
+      if ($(id)) { anchorWrap = $(id); break; }
+    }
+    if (!anchorWrap || !anchorWrap.parentNode) return;
+
+    const labelId = 'Kontrol Audio (Audio Control)';
+    const labelEn = 'Audio Control';
+    const optsHtml = AUDIO_CONTROL_OPTIONS.map((o, idx) => `<option value="${esc(o)}"${idx===0?' selected':''}>${esc(o)}</option>`).join('');
+    const selectHtml = `<select class="select" id="${cfg.audioId}">${optsHtml}</select>`;
+    const html = `<div class="v157Field" id="${cfg.audioWrapId}" style="display:none"><label class="label v157Label" data-label-id="${labelId}" data-label-en="${labelEn}">${isID() ? labelId : labelEn}</label>${selectHtml}</div>`;
+    anchorWrap.insertAdjacentHTML('afterend', html);
+
+    const el = $(cfg.audioId);
+    if (el) {
+      el.addEventListener('change', () => {
+        try {
+          if (ctx === 'series' && (document.querySelector('.view.active')?.id || '').includes('series') && Array.isArray(state.series) && state.series.length) {
+            const asset = selectedAsset('series');
+            const topic = $('seriesTopic')?.value.trim() || '';
+            const trend = trendValueFor(topic) || 65;
+            $('seriesOutput').innerHTML = `${formatRecommendationBlock(topic, asset, state.lastSeriesSummary ? { summary: state.lastSeriesSummary } : {})}${renderIdeasTable(state.series, trend, 55, asset)}`;
+          } else if (ctx === 'research' && (document.querySelector('.view.active')?.id || '').includes('research') && state.lastResearch?.topic && $('researchOutput')?.innerHTML.trim() && typeof renderResearch === 'function') {
+            renderResearch(state.lastResearch.topic, state.lastResearch.aiData || {});
+          }
+        } catch(_) {}
+      });
+    }
+  }
+
+  function updateAudioControlVisibility(ctx = 'series'){
+    ensureAudioControlField(ctx);
+    const cfg = AUDIO_CONTROL_TAB_CONFIG[ctx];
+    if (!cfg) return;
+    const wrap = $(cfg.audioWrapId);
+    if (!wrap) return;
+    const asset = $(cfg.assetId)?.value || '';
+    wrap.style.display = isAudioControlActive(asset) ? '' : 'none';
+  }
+
+  function bindAudioControlForTab(ctx){
+    ensureAudioControlField(ctx);
+    const cfg = AUDIO_CONTROL_TAB_CONFIG[ctx];
+    if (!cfg) return;
+    const el = $(cfg.assetId);
+    if (el && !el.dataset.v190AudioBound) {
+      el.dataset.v190AudioBound = '1';
+      el.addEventListener('change', () => {
+        updateAudioControlVisibility(ctx);
+        setTimeout(() => updateAudioControlVisibility(ctx), 0);
+      });
+    }
+    updateAudioControlVisibility(ctx);
+  }
+
+  window.AUDIO_CONTROL_OPTIONS = AUDIO_CONTROL_OPTIONS;
+  window.isAudioControlActive = isAudioControlActive;
+  window.detectSceneAmbience = detectSceneAmbience;
+  window.buildAudioControlDirectives = buildAudioControlDirectives;
+  window.updateAudioControlVisibility = updateAudioControlVisibility;
+  window.ensureAudioControlField = ensureAudioControlField;
 
   // ==========================================
   // V1.8.0 PILIHAN RASIO (ASPECT RATIO) — ALWAYS VISIBLE, DEFAULT AUTO
@@ -5464,11 +5766,21 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
       techBody = 'Create clean, high-resolution digital artwork with crisp details, refined textures, smooth blending, and professional production quality.\n\nUse a clean isolated presentation without unnecessary environmental clutter, mockups, or decorative distractions.\n\nNo blur, no compression artifacts, no distorted geometry, no inconsistent styles, no text labels, no watermarks, and no recognizable third-party platform logos.';
     }
 
-    // V1.8.0 POV (Point of View) First-Person Perspective Integration
+    // V1.8.0 / V1.9.0 POV (Point of View) First-Person Perspective & Subject Visibility Integration
     if (isPOV) {
-      coreConceptDesc += '\n\nFirst-Person Perspective (POV): Present the entire visual strictly from an authentic first-person Point of View (POV), as if the viewer is looking directly through the subject\'s own eyes. Activities and object interactions must appear from the actor\'s first-person vantage point rather than a third-person observer angle.';
-      compBody += '\n\nPOV Framing & Camera Behavior: Use an immersive first-person POV camera perspective representing natural eye-level sightlines, with natural foreground interaction (such as hands or tools entering frame organically when relevant) and camera movement that follows the activity naturally without third-person cutaways.';
-      techBody += ' Strict first-person POV perspective; no third-person external observer camera angle.';
+      const povVisActive = isPovSubjectVisibilityActive(rawAsset, activeSubtype, formatInfo?.key);
+      if (povVisActive) {
+        const povCfg = POV_VISIBILITY_TAB_CONFIG[activeTabCtx] || POV_VISIBILITY_TAB_CONFIG.series;
+        const visChoice = item?.povVisibility || $(povCfg.visId)?.value || POV_VISIBILITY_OPTIONS[0];
+        const visDir = buildPovVisibilityDirectives(visChoice);
+        coreConceptDesc += '\n\nFirst-Person Perspective (POV) — ' + visDir.label + ': ' + visDir.mainInstruction;
+        compBody += '\n\nPOV Framing & Subject Visibility Control: ' + visDir.mainInstruction;
+        techBody += ' POV Subject Visibility (' + visDir.label + '): ' + visDir.negativeInstruction + '.';
+      } else {
+        coreConceptDesc += '\n\nFirst-Person Perspective (POV): Present the entire visual strictly from an authentic first-person Point of View (POV), as if the viewer is looking directly through the subject\'s own eyes. Activities and object interactions must appear from the actor\'s first-person vantage point rather than a third-person observer angle.';
+        compBody += '\n\nPOV Framing & Camera Behavior: Use an immersive first-person POV camera perspective representing natural eye-level sightlines, with natural foreground interaction (such as hands or tools entering frame organically when relevant) and camera movement that follows the activity naturally without third-person cutaways.';
+        techBody += ' Strict first-person POV perspective; no third-person external observer camera angle.';
+      }
     }
 
     // V1.8.0 Aspect Ratio Resolution (always active, independent of asset/format)
@@ -5478,6 +5790,16 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
     const resolvedRatio = resolveAspectRatio(item, ratioChoice, rawAsset, item?.subjenis, formatInfo?.key);
     const ratioNote = 'Aspect ratio: ' + resolvedRatio + (String(ratioChoice).toLowerCase() === 'auto' ? ' (Auto-selected for optimal commercial framing).' : ' (User-selected production ratio).');
     techBody = techBody + '\n\n' + ratioNote;
+
+    // V1.9.0 Audio Control Integration (Video / Stock Footage only)
+    let audioSection = '';
+    if (isAudioControlActive(rawAsset)) {
+      const audioCfg = AUDIO_CONTROL_TAB_CONFIG[activeTabCtx] || AUDIO_CONTROL_TAB_CONFIG.series;
+      const audioChoice = item?.audioControl || $(audioCfg.audioId)?.value || AUDIO_CONTROL_OPTIONS[0];
+      const audioDir = buildAudioControlDirectives(audioChoice, itemTitle + ' ' + conceptA + ' ' + commercialContext);
+      audioSection = audioDir.mainInstruction;
+      techBody = techBody + '\n\nAudio Negative Constraints (' + audioDir.label + '): ' + audioDir.negativeInstruction + '.';
+    }
 
     // 7. FINAL QUALITY STANDARD
     const assetPackName = isIconOrSet ? 'vector icon pack' : (category === 'vector_illustration' ? 'vector illustration' : (isPhoto ? 'commercial photograph' : (isFootage ? 'commercial footage clip' : (is3D ? '3D volumetric asset' : (isPattern ? 'seamless pattern tile' : (isInfographic ? 'infographic kit' : 'commercial stock asset'))))));
@@ -5495,6 +5817,7 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
       commBody,
       techHeader,
       techBody,
+      ...(audioSection ? ['**AUDIO AND SOUND DESIGN DIRECTION**', audioSection] : []),
       '**FINAL QUALITY STANDARD**',
       finalQuality
     ];
@@ -5566,6 +5889,18 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
         p += `\n\nASPECT RATIO CONTEXT (V1.8.0): Selected Aspect Ratio = ${ratioChoice}. Resolved Production Ratio = ${resolvedRatio}. Ensure asset recommendations, framing, composition, and production prompts strictly follow ${resolvedRatio}.`;
         if (/pov|point of view/i.test(String(subtype || ''))) {
           p += `\n\nSUBTYPE PROFILE RULE — POV (POINT OF VIEW) (V1.8.0): Apply authentic First-Person Perspective (POV) across niche analysis, commercial concept recommendations, composition, and every generated stock idea/prompt. The viewer sees directly through the subject's eyes; camera represents first-person sightlines; activities and interactions are framed from the actor's perspective with immersive composition and natural activity-following camera motion; avoid third-person observer angles.`;
+          if (isPovSubjectVisibilityActive(asset, subtype, fmt)) {
+            const povCfg = POV_VISIBILITY_TAB_CONFIG[ctx];
+            const visChoice = $(povCfg?.visId)?.value || POV_VISIBILITY_OPTIONS[0];
+            const visDir = buildPovVisibilityDirectives(visChoice);
+            p += `\n\nPOV SUBJECT VISIBILITY CONTROL (V1.9.0): Selected Mode = ${visDir.label}. ${visDir.mainInstruction} Enforce across Main Prompt, Negative Prompt (${visDir.negativeInstruction}), and every generated variation/series without exception.`;
+          }
+        }
+        if (isAudioControlActive(asset)) {
+          const audioCfg = AUDIO_CONTROL_TAB_CONFIG[ctx];
+          const audioChoice = $(audioCfg?.audioId)?.value || AUDIO_CONTROL_OPTIONS[0];
+          const audioDir = buildAudioControlDirectives(audioChoice, topic);
+          p += `\n\nAUDIO CONTROL RULE (V1.9.0): Selected Mode = ${audioDir.label}. ${audioDir.mainInstruction} Negative Prompt music exclusions: ${audioDir.negativeInstruction}. Apply consistently across Main Prompt, Negative Prompt, and every variation/series.`;
         }
       } catch(_) {}
       return p;
@@ -5733,9 +6068,16 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
       const activeSubtype = (window.v157SelectedSubtype ? window.v157SelectedSubtype(activeCtx) : '') || '';
       const normSub = /^pov(\s*\(point of view\))?$/i.test(String(activeSubtype).trim()) ? 'POV (Point of View)' : activeSubtype;
       const asset = window.normalizeAssetType ? window.normalizeAssetType(assetOverride || $('assetType')?.value || 'Vector Illustration') : (assetOverride || 'Vector Illustration');
+      const activeFmt = (window.v157SelectedTargetFormat ? window.v157SelectedTargetFormat(activeCtx) : '') || 'Auto';
+      const povVisActive = isPovSubjectVisibilityActive(asset, normSub, activeFmt);
+      const activePovVis = povVisActive ? ($(POV_VISIBILITY_TAB_CONFIG[activeCtx]?.visId)?.value || POV_VISIBILITY_OPTIONS[0]) : '';
+      const audioActive = isAudioControlActive(asset);
+      const activeAudio = audioActive ? ($(AUDIO_CONTROL_TAB_CONFIG[activeCtx]?.audioId)?.value || AUDIO_CONTROL_OPTIONS[0]) : '';
       const patched = (ideas || []).map(item => {
         const x = { ...item };
         if (!x.subjenis && normSub) x.subjenis = normSub;
+        if (povVisActive && !x.povVisibility) x.povVisibility = activePovVis;
+        if (audioActive && !x.audioControl) x.audioControl = activeAudio;
         x.prompt = v170PromptBuilder(x, asset);
         return x;
       });
