@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<meta name="app-version" content="V1.9.0" />
-<title>STOCK SEO TREND RESEARCH V1.9.0</title>
+<meta name="app-version" content="V2.2.0" />
+<title>STOCK SEO TREND RESEARCH V2.2.0</title>
 <script>
 (function(){
   'use strict';
@@ -41,7 +41,7 @@
 <body>
 <div class="app">
   <div class="top">
-    <div class="brand"><div class="logo">SEO</div><div class="title"><h1>STOCK SEO TREND RESEARCH V1.9.0</h1><p id="brandTagline">Sinyal tren • celah kompetisi • peluang stock • metadata • prompt</p></div></div>
+    <div class="brand"><div class="logo">SEO</div><div class="title"><h1>STOCK SEO TREND RESEARCH V2.2.0</h1><p id="brandTagline">Sinyal tren • celah kompetisi • peluang stock • metadata • prompt</p></div></div>
     <div class="status"><span class="pill"><span data-i18n="mode">Mode</span>: <strong id="modeLabel">Adobe Stock Vector / SVG</strong></span><span class="pill"><span data-i18n="engine">Engine</span>: <strong id="engineLabel">Gemini 3.5 Flash-Lite</strong></span><div class="languageBox"><label for="appLanguage" data-i18n="language">Bahasa</label><select class="select" id="appLanguage"><option value="id">🇮🇩 Bahasa Indonesia</option><option value="en">🇬🇧 English</option></select></div></div>
   </div>
 
@@ -53,6 +53,7 @@
           <button class="tab" data-view="research" data-i18n="tabResearch">🔎 Analisis Niche</button>
           <button class="tab" data-view="trends" data-i18n="tabTrends">📈 Google Trends CSV</button>
           <button class="tab" data-view="series" data-i18n="tabSeries">🎯 Generator Seri Stock</button>
+          <button class="tab" data-view="image-prompt" data-i18n="tabImagePrompt">🖼 Image to Prompt</button>
           <button class="tab" data-view="image" data-i18n="tabImage">🖼 Analisis Gambar</button>
           <button class="tab" data-view="settings" data-i18n="tabSettings">⚙ API & Pengaturan</button>
         </div>
@@ -114,6 +115,59 @@
           <div id="compareOutput"></div>
         </section>
 
+        <section class="view" id="view-image-prompt">
+          <div class="card section">
+            <div class="sectionTitle">
+              <div>
+                <h3 style="margin:0" id="v210MainTitle">🖼 ANALISA GAMBAR UNGGAHAN — IMAGE TO PROMPT</h3>
+                <div class="tagline" id="v210MainSub">Deep Visual Analysis • Social Media Screenshot Detection • OCR • Detailed Prompt Reconstruction</div>
+              </div>
+              <span class="badge ai" id="v210StatusBadge">GEMINI VISION</span>
+            </div>
+
+            <div class="two" style="margin-top:16px;align-items:start">
+              <div>
+                <div class="drop" id="v210DropZone" style="padding:18px;border:1.5px dashed #3a6283;border-radius:14px;background:rgba(7,17,31,.55)">
+                  <div style="font-weight:800;font-size:14px;color:#eaf2fb">Unggah Gambar atau Screenshot Referensi</div>
+                  <div class="mini" style="margin-top:4px">Mendukung JPG, JPEG, PNG, WEBP · Fotografi, Ilustrasi, Artwork, Vector Preview, Screenshot (TikTok, IG, FB, YouTube, Pinterest)</div>
+                  <input id="v210ImgFile" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" style="margin-top:12px;max-width:100%" />
+                  <div id="v210ImgPreviewWrap" style="display:none;margin-top:14px;text-align:center">
+                    <img id="v210ImgPreview" alt="Preview Gambar Referensi" style="max-width:100%;max-height:420px;width:auto;height:auto;object-fit:contain;border-radius:12px;border:1px solid var(--line);background:#050b14" />
+                    <div id="v210ImgMeta" class="mini" style="margin-top:8px;color:#bfe0ff"></div>
+                    <div class="toolbar" style="justify-content:center;margin-top:10px">
+                      <button type="button" class="btn secondary" id="v210ReplaceImgBtn">Ganti Gambar</button>
+                      <button type="button" class="btn secondary" id="v210RemoveImgBtn" style="border-color:rgba(255,107,107,.4);color:#ffb3b3">Hapus Gambar</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label class="label" for="v210ImgNotes">Instruksi Tambahan (Opsional)</label>
+                <textarea class="textarea" id="v210ImgNotes" style="min-height:135px" placeholder="Contoh:&#10;- Fokus pada objek utama dan latar belakang&#10;- Abaikan seluruh elemen antarmuka media sosial&#10;- Analisis komposisi, perspektif, dan pencahayaan&#10;- Pertahankan seluruh karakteristik visual referensi&#10;- Buat prompt dengan gaya fotografi dokumenter realistis&#10;- Fokus pada rekonstruksi gambar untuk AI Image Generation"></textarea>
+                <div class="mini" style="margin-top:6px">Klik contoh instruksi cepat:</div>
+                <div class="toolbar" style="margin-top:6px;gap:6px">
+                  <button type="button" class="sbtn v210NoteChip" data-note="Fokus pada objek utama dan latar belakang.">Fokus objek & latar</button>
+                  <button type="button" class="sbtn v210NoteChip" data-note="Abaikan seluruh elemen antarmuka media sosial.">Abaikan UI sosmed</button>
+                  <button type="button" class="sbtn v210NoteChip" data-note="Analisis komposisi, perspektif, dan pencahayaan.">Komposisi & cahaya</button>
+                  <button type="button" class="sbtn v210NoteChip" data-note="Buat prompt dengan gaya fotografi dokumenter realistis.">Gaya dokumenter</button>
+                </div>
+                <div class="toolbar" style="margin-top:16px">
+                  <button type="button" class="btn" id="v210AnalyzeImgBtn" style="font-size:14px;padding:13px 18px">ANALISIS GAMBAR &amp; BUAT PROMPT</button>
+                  <div class="loader" id="v210ImgLoader"><span class="dot"></span> <span>Menganalisis gambar secara mendalam...</span></div>
+                </div>
+                <div class="notice" style="margin-top:12px">
+                  <b>Kontrol API Efisien:</b> Analisis hanya berjalan saat tombol <b>ANALISIS GAMBAR &amp; BUAT PROMPT</b> ditekan. Mengunggah atau mengganti gambar tidak memicu panggilan API otomatis.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="v210ImgOutput">
+            <div class="card empty" style="margin-top:16px">Unggah gambar atau screenshot referensi lalu klik <b>ANALISIS GAMBAR &amp; BUAT PROMPT</b> untuk memulai analisis visual mendalam.</div>
+          </div>
+        </section>
+
         <section class="view" id="view-research">
           <div class="card section">
             <div class="two">
@@ -123,6 +177,19 @@
             <div class="two" style="margin-top:12px">
               <div><label class="label" data-i18n="adobeCount">Jumlah hasil Adobe Stock (opsional, manual)</label><input class="input" id="adobeCount" type="number" min="0" placeholder="contoh: 125000" /><div class="mini" id="adobeCountHelp">Isi jumlah hasil pencarian untuk membuat Celah Kompetisi lebih berbasis data.</div></div>
               <div><label class="label" data-i18n="assetType">Jenis aset</label><select class="select" id="assetType"><option value="Vector / Illustration" data-i18n="optVectorIllustration">Vector / Ilustrasi</option><option value="SVG Vector" data-i18n="optSvgVector">SVG Vector</option><option value="Photo" data-i18n="optPhoto">Foto</option><option value="PNG / Isolated" data-i18n="optPngIsolated">PNG / Terisolasi</option><option value="Vector Set / Collection" data-i18n="optVectorSet">Vector Set / Collection</option><option value="Icon / Icon Set" data-i18n="optIconSet">Icon / Icon Set</option><option value="Sticker / Clipart" data-i18n="optStickerClipart">Sticker / Clipart</option><option value="Infographic / UI Elements" data-i18n="optInfographicUI">Infographic / UI Elements</option><option value="Pattern / Background" data-i18n="optPatternBackground">Pattern / Background</option><option value="3D Render / Isolated 3D" data-i18n="optRender3D">3D Render / Isolated 3D</option></select></div>
+            </div>
+<div class="v210MotionPrefWrap" style="margin-top:12px">
+              <label class="label v157Label" data-label-id="Preferensi Gerak (Opsional)" data-label-en="Motion Preference (Optional)" for="researchMotionPref">Preferensi Gerak (Opsional)</label>
+              <textarea class="textarea" id="researchMotionPref" style="min-height:76px" placeholder="Contoh: Gerak alami halus untuk seamless loop dengan mempertahankan komposisi asli."></textarea>
+              <div class="mini">Masukkan preferensi pergerakan kamera yang diinginkan, seperti gerakan statis, slow pan, slow tilt, gentle zoom, subtle camera movement, atau gerakan alami yang mendukung seamless loop.</div>
+            </div>
+<div class="v220WeatherWrap" style="margin-top:12px">
+              <label class="label v157Label" data-label-id="Cuaca &amp; Atmosfer" data-label-en="Weather &amp; Atmosphere" for="researchWeatherAtmosphere">Cuaca &amp; Atmosfer</label>
+              <select class="select" id="researchWeatherAtmosphere"><option value="Auto (Menyesuaikan Keyword / niche utama)" selected>Auto (Menyesuaikan Keyword / niche utama)</option><option value="Clear Weather">Clear Weather</option><option value="Cloudy">Cloudy</option><option value="Light Rain">Light Rain</option><option value="Moderate Rain">Moderate Rain</option><option value="Heavy Rain">Heavy Rain</option><option value="Tropical Rainstorm">Tropical Rainstorm</option><option value="Fog">Fog</option><option value="Mist">Mist</option><option value="Wind">Wind</option><option value="Snow">Snow</option><option value="Custom Weather">Custom Weather</option></select>
+              <div id="researchCustomWeatherWrap" style="display:none;margin-top:8px">
+                <label class="label v157Label" data-label-id="Input Cuaca Kustom (Custom Weather)" data-label-en="Custom Weather Input" for="researchCustomWeather">Input Cuaca Kustom (Custom Weather)</label>
+                <input type="text" class="input" id="researchCustomWeather" placeholder="Contoh: Dramatic tropical thunderstorm with dense mist and continuous heavy rainfall." />
+              </div>
             </div>
             <div class="toolbar">
               <button class="btn" id="analyzeBtn" data-i18n="analyzeBtn">Analisis Peluang</button>
@@ -161,6 +228,19 @@
               <div><label class="label" data-i18n="assetType">Jenis Aset</label><select class="select" id="seriesAssetType"><option value="Vector / Illustration" data-i18n="optVectorIllustration">Vector / Ilustrasi</option><option value="SVG Vector" data-i18n="optSvgVector">SVG Vector</option><option value="Photo" data-i18n="optPhoto">Foto</option><option value="PNG / Isolated" data-i18n="optPngIsolated">PNG / Terisolasi</option><option value="Vector Set / Collection" data-i18n="optVectorSet">Vector Set / Collection</option><option value="Icon / Icon Set" data-i18n="optIconSet">Icon / Icon Set</option><option value="Sticker / Clipart" data-i18n="optStickerClipart">Sticker / Clipart</option><option value="Infographic / UI Elements" data-i18n="optInfographicUI">Infographic / UI Elements</option><option value="Pattern / Background" data-i18n="optPatternBackground">Pattern / Background</option><option value="3D Render / Isolated 3D" data-i18n="optRender3D">3D Render / Isolated 3D</option></select></div>
               <div><label class="label" data-i18n="targetMarket">Target pasar</label><select class="select" id="seriesMarket"><option value="global" data-i18n="optGlobal">Global</option><option value="US" data-i18n="optUS">Amerika Serikat</option><option value="ID">Indonesia</option><option value="GB" data-i18n="optUK">Inggris</option><option value="DE" data-i18n="optGermany">Jerman</option><option value="JP" data-i18n="optJapan">Jepang</option></select></div>
               <div><label class="label" data-i18n="ideaCount">Jumlah ide</label><select class="select" id="seriesCount"><option>6</option><option selected>10</option><option>15</option><option>20</option></select></div>
+            </div>
+<div class="v210MotionPrefWrap" style="margin-top:12px">
+              <label class="label v157Label" data-label-id="Preferensi Gerak (Opsional)" data-label-en="Motion Preference (Optional)" for="seriesMotionPref">Preferensi Gerak (Opsional)</label>
+              <textarea class="textarea" id="seriesMotionPref" style="min-height:76px" placeholder="Contoh: Gerak alami halus untuk seamless loop dengan mempertahankan komposisi asli."></textarea>
+              <div class="mini">Masukkan preferensi pergerakan kamera yang diinginkan, seperti gerakan statis, slow pan, slow tilt, gentle zoom, subtle camera movement, atau gerakan alami yang mendukung seamless loop.</div>
+            </div>
+<div class="v220WeatherWrap" style="margin-top:12px">
+              <label class="label v157Label" data-label-id="Cuaca &amp; Atmosfer" data-label-en="Weather &amp; Atmosphere" for="seriesWeatherAtmosphere">Cuaca &amp; Atmosfer</label>
+              <select class="select" id="seriesWeatherAtmosphere"><option value="Auto (Menyesuaikan Keyword / niche utama)" selected>Auto (Menyesuaikan Keyword / niche utama)</option><option value="Clear Weather">Clear Weather</option><option value="Cloudy">Cloudy</option><option value="Light Rain">Light Rain</option><option value="Moderate Rain">Moderate Rain</option><option value="Heavy Rain">Heavy Rain</option><option value="Tropical Rainstorm">Tropical Rainstorm</option><option value="Fog">Fog</option><option value="Mist">Mist</option><option value="Wind">Wind</option><option value="Snow">Snow</option><option value="Custom Weather">Custom Weather</option></select>
+              <div id="seriesCustomWeatherWrap" style="display:none;margin-top:8px">
+                <label class="label v157Label" data-label-id="Input Cuaca Kustom (Custom Weather)" data-label-en="Custom Weather Input" for="seriesCustomWeather">Input Cuaca Kustom (Custom Weather)</label>
+                <input type="text" class="input" id="seriesCustomWeather" placeholder="Contoh: Dramatic tropical thunderstorm with dense mist and continuous heavy rainfall." />
+              </div>
             </div>
             <div class="mini" id="seriesAssetHelp">Generator V1.5.3 membaca tema, jenis aset, target pasar, dan hasil analisis niche agar seri tetap relevan.</div>
             <div class="toolbar"><button class="btn" id="seriesBtn" data-i18n="generateSeries">Buat Seri Stock</button><button class="btn secondary" id="exportSeriesBtn" disabled data-i18n="exportCsv">Ekspor CSV</button><div class="loader" id="seriesLoader"><span class="dot"></span> <span data-i18n="creatingSeries">Membuat seri...</span></div></div>
@@ -218,7 +298,7 @@
       </div>
     </main>
   </div>
-  <div class="footer" id="footerText">STOCK SEO TREND RESEARCH V1.9.0 • Developed by eNDe Studio • skor adalah alat bantu keputusan, bukan prediksi penjualan</div>
+  <div class="footer" id="footerText">STOCK SEO TREND RESEARCH V2.2.0 • Developed by eNDe Studio • skor adalah alat bantu keputusan, bukan prediksi penjualan</div>
 </div>
 <script>
 const state={trend:null,trendingRows:[],trendingFileName:'',discover:[],selected:new Set(),saved:[],series:[],apiKey:(()=>{try{return localStorage.getItem('stockSeoGeminiApiKey')||''}catch{return ''}})(),model:'gemini-3.5-flash-lite',diagnostics:{input:0,eligible:0,excluded:0,created:0,passed:0,fallback:false},lang:(()=>{try{return localStorage.getItem('stockSeoLanguageV15')||localStorage.getItem('stockSeoLanguageV14')||localStorage.getItem('stockSeoLanguageV13')||localStorage.getItem('stockSeoLanguageV12')||'id'}catch{return 'id'}})()};
@@ -226,7 +306,7 @@ window.state=state;
 const $=id=>document.getElementById(id);
 const I18N={
 id:{
-mode:'Mode',engine:'Mesin',language:'Bahasa',tabDiscover:'🔥 Temukan Niche Trending',tabResearch:'🔎 Analisis Niche',tabTrends:'📈 Google Trends CSV',tabSeries:'🎯 Generator Seri Stock',tabImage:'🖼 Analisis Gambar',tabSettings:'⚙ API & Pengaturan',
+mode:'Mode',engine:'Mesin',language:'Bahasa',tabDiscover:'🔥 Temukan Niche Trending',tabImagePrompt:'🖼 Image to Prompt',tabResearch:'🔎 Analisis Niche',tabTrends:'📈 Google Trends CSV',tabSeries:'🎯 Generator Seri Stock',tabImage:'🖼 Analisis Gambar',tabSettings:'⚙ API & Pengaturan',
 signalStatusTitle:'Status Sinyal',formulaTitle:'Formula V1.5.3',heroTitle:'Temukan niche stock yang sedang naik dan lebih layak dibuat',discoverTitle:'🔥 Penemuan Niche Trending',discoverTagline:'Menjawab: “Stock apa yang sebaiknya saya buat sekarang?”',
 market:'Pasar',assetType:'Jenis Aset',competition:'Kompetisi',trendType:'Jenis Tren',timeRange:'Rentang Waktu',importTrending:'Impor CSV Trending Now',priorityMode:'Mode prioritas',recommendationCount:'Jumlah rekomendasi',
 discoverBtn:'Temukan Niche Trending',openTrending:'Buka Google Trends Trending Now',compareBtn:'Bandingkan Niche',savedBtn:'Peluang Tersimpan',searching:'Mencari peluang...',realTrendRows:'Baris tren nyata',savedCountLabel:'Tersimpan',selectedCountLabel:'Dipilih',
@@ -239,7 +319,7 @@ nichePlaceholder:'contoh: vector makanan Indonesia',seriesPlaceholder:'contoh: v
 stockOpportunity:'Peluang Stock',trendSignal:'Sinyal Tren',competitionGap:'Celah Kompetisi',commercial:'Komersial',seasonal:'Musiman',stockIdea:'Ide Stock',opportunity:'Peluang',adobeTitle:'Judul Adobe',actions:'Aksi',copyTop10:'Salin Top 10',copyPrompt:'📋 SALIN PROMPT',whyThisNiche:'Mengapa niche ini?',production:'Produksi',peak:'Puncak',exploreNiche:'Jelajahi Niche',createStockSeries:'Buat Seri Stock',saveNiche:'☆ Simpan Niche',saved:'★ Tersimpan',recommendationsTitle:'Rekomendasi Niche Trending',subNiche:'Sub-Niche',action:'Aksi',use:'Gunakan',savedOpportunities:'⭐ Peluang Tersimpan',savedAt:'Disimpan',analyze:'Analisis',bestNiche:'🏆 NICHE TERBAIK UNTUK DIBUAT PERTAMA',category:'Kategori',keywordCount:'Jumlah Keyword',top10Keywords:'10 Keyword Utama',remainingKeywords:'Keyword Lainnya',qualityNotes:'Catatan Kualitas',generationPrompt:'Prompt Generasi',copyTitle:'Salin Judul',copyKeywords:'Salin Keyword',imageSeoResult:'Hasil SEO Gambar',vectorSuitability:'Kecocokan Vector',assetSuitability:'Kecocokan Aset',formatRecommendation:'Format Aset yang Direkomendasikan',primaryFormat:'Format utama',alternativeFormats:'Alternatif',assetReason:'Alasan',recommendedObjectCount:'Jumlah Objek Disarankan',recommendedComposition:'Komposisi Disarankan',recommendedBackground:'Background Disarankan',stockDifficulty:'Tingkat Kesulitan',recommendedCategory:'Kategori Stock',assetProfile:'Profil Aset',svgComplexity:'Kompleksitas SVG',recommendedStyle:'Gaya Disarankan',recommendedOutput:'Output Disarankan',bestFormat:'Format Terbaik',svgOpportunity:'Peluang SVG'
 },
 en:{
-mode:'Mode',engine:'Engine',language:'Language',tabDiscover:'🔥 Discover Trending Niches',tabResearch:'🔎 Analyze Niche',tabTrends:'📈 Google Trends CSV',tabSeries:'🎯 Stock Series Generator',tabImage:'🖼 Analyze Existing Image',tabSettings:'⚙ API & Settings',
+mode:'Mode',engine:'Engine',language:'Language',tabDiscover:'🔥 Discover Trending Niches',tabImagePrompt:'🖼 Image to Prompt',tabResearch:'🔎 Analyze Niche',tabTrends:'📈 Google Trends CSV',tabSeries:'🎯 Stock Series Generator',tabImage:'🖼 Analyze Existing Image',tabSettings:'⚙ API & Settings',
 signalStatusTitle:'Signal Status',formulaTitle:'Formula V1.5.3',heroTitle:'Find rising stock niches that are more worth creating',discoverTitle:'🔥 Trending Niche Discovery',discoverTagline:'Answers: “What stock should I create now?”',
 market:'Market',assetType:'Asset Type',competition:'Competition',trendType:'Trend Type',timeRange:'Time Range',importTrending:'Import Trending Now CSV',priorityMode:'Priority mode',recommendationCount:'Recommendation count',
 discoverBtn:'Discover Trending Niches',openTrending:'Open Google Trends Trending Now',compareBtn:'Compare Niches',savedBtn:'Saved Opportunities',searching:'Finding opportunities...',realTrendRows:'Real trend rows',savedCountLabel:'Saved',selectedCountLabel:'Selected',
@@ -315,7 +395,7 @@ function marketGeo(v){return v==='ID'?'ID':v==='US'?'US':''}
 function parseHumanNumber(s=''){let x=String(s).toLowerCase().replace(/\s/g,'').replace(/,/g,'');let m=x.match(/([\d.]+)\s*(rb|ribu|k|jt|juta|m|million)?/i);if(!m)return 0;let n=Number(m[1])||0,k=(m[2]||'').toLowerCase();if(['rb','ribu','k'].includes(k))n*=1e3;if(['jt','juta','m','million'].includes(k))n*=1e6;return n}
 function loadSaved(){try{state.saved=JSON.parse(localStorage.getItem('stockSeoSavedNichesV13')||localStorage.getItem('stockSeoSavedNichesV12')||'[]');if(!Array.isArray(state.saved))state.saved=[]}catch{state.saved=[]}updateDiscoveryCounters()}
 function saveStored(){try{localStorage.setItem('stockSeoSavedNichesV13',JSON.stringify(state.saved))}catch{}}
-function updateDiscoveryCounters(){$('rawTrendCount').textContent=state.trendingRows.length;$('savedCount').textContent=state.saved.length;$('selectedCount').textContent=state.selected.size;$('compareBtn').disabled=state.selected.size<2}
+function updateDiscoveryCounters(){if($('rawTrendCount'))$('rawTrendCount').textContent=state.trendingRows.length;if($('savedCount'))$('savedCount').textContent=state.saved.length;if($('selectedCount'))$('selectedCount').textContent=state.selected.size;if($('compareBtn'))$('compareBtn').disabled=state.selected.size<2}
 function renderDiagnostics(){const d=state.diagnostics||{};const box=$('discoverDiagnostics');if(!box)return;box.style.display=(d.input||d.created||d.passed||d.fallback)?'grid':'none';$('diagInput').textContent=d.input||0;$('diagEligible').textContent=d.eligible||0;$('diagExcluded').textContent=d.excluded||0;$('diagCreated').textContent=d.created||0;$('diagPassed').textContent=d.passed||0;$('diagFallback').textContent=d.fallback?(state.lang==='id'?'AKTIF':'ON'):(state.lang==='id'?'OFF':'OFF');$('diagInputLabel').textContent=state.lang==='id'?'CSV dibaca':'CSV read';$('diagEligibleLabel').textContent=state.lang==='id'?'Dapat dikonversi':'Convertible';$('diagExcludedLabel').textContent=state.lang==='id'?'Dibuang total':'Fully excluded';$('diagCreatedLabel').textContent=state.lang==='id'?'Niche dibuat':'Niches created';$('diagPassedLabel').textContent=state.lang==='id'?'Lolos filter':'Passed filter';$('diagFallbackLabel').textContent=state.lang==='id'?'Smart fallback':'Smart fallback'}
 function setDiagnostics(p={}){state.diagnostics={...state.diagnostics,...p};renderDiagnostics()}
 function inferMarketFromFileName(name=''){const n=String(name).toUpperCase();if(/(?:^|[_\-])ID(?:[_\-]|\.|$)/.test(n))return 'ID';if(/(?:^|[_\-])US(?:[_\-]|\.|$)/.test(n))return 'US';return ''}
@@ -331,7 +411,7 @@ document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{doc
 // External search links
 $('openAdobeBtn').onclick=()=>{const q=encodeURIComponent($('niche').value.trim());window.open('https://stock.adobe.com/search?k='+q+'&filters%5Bcontent_type%3Azip_vector%5D=1','_blank')};
 $('openTrendsBtn').onclick=()=>{const q=encodeURIComponent($('niche').value.trim());const geo=$('market').value==='global'?'':('&geo='+$('market').value);window.open('https://trends.google.com/trends/explore?q='+q+geo,'_blank')};
-$('openTrendingNowBtn').onclick=()=>{const geo=marketGeo($('discoverMarket').value);window.open('https://trends.google.com/trending'+(geo?'?geo='+geo:''),'_blank')};
+if($('openTrendingNowBtn'))$('openTrendingNowBtn').onclick=()=>{const geo=marketGeo($('discoverMarket').value);window.open('https://trends.google.com/trending'+(geo?'?geo='+geo:''),'_blank')};
 
 // CSV parser
 function splitCsvLine(line){const sep=(!line.includes(',')&&line.includes(';'))?';':((!line.includes(',')&&line.includes('\t'))?'\t':',');let out=[],cur='',q=false;for(let i=0;i<line.length;i++){const ch=line[i];if(ch==='"'){if(q&&line[i+1]==='"'){cur+='"';i++}else q=!q}else if(ch===sep&&!q){out.push(cur.trim());cur=''}else cur+=ch}out.push(cur.trim());return out}
@@ -342,7 +422,7 @@ if(vals.length<2){ // fallback: locate any numeric column
 if(vals.length<2)throw new Error('Tidak menemukan cukup data numerik pada CSV.');const max=Math.max(...vals,1);const lastN=vals.slice(-Math.min(4,vals.length));const prevN=vals.slice(-Math.min(8,vals.length),-Math.min(4,vals.length));const latest=lastN.reduce((a,b)=>a+b,0)/lastN.length;const prev=prevN.length?prevN.reduce((a,b)=>a+b,0)/prevN.length:vals.slice(0,Math.max(1,Math.floor(vals.length/2))).reduce((a,b)=>a+b,0)/Math.max(1,Math.floor(vals.length/2));const momentum=prev?((latest-prev)/prev)*100:0;const level=(latest/max)*100;const score=clamp(Math.round(level*.65+clamp(50+momentum,0,100)*.35));return {term,vals,score,momentum,latest,prev};}
 function drawTrend(vals){const c=$('trendCanvas'),ctx=c.getContext('2d');const w=c.width,h=c.height;ctx.clearRect(0,0,w,h);ctx.strokeStyle='#19344e';ctx.lineWidth=1;for(let i=1;i<4;i++){ctx.beginPath();ctx.moveTo(0,h*i/4);ctx.lineTo(w,h*i/4);ctx.stroke()}const max=Math.max(...vals,1),min=Math.min(...vals,0);ctx.strokeStyle='#35c2ff';ctx.lineWidth=4;ctx.beginPath();vals.forEach((v,i)=>{const x=20+i*(w-40)/Math.max(1,vals.length-1);const y=h-20-((v-min)/(Math.max(1,max-min)))*(h-40);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();}
 $('trendFile').addEventListener('change',async e=>{try{const f=e.target.files[0];if(!f)return;const t=parseTrendCSV(await f.text());state.trend=t;$('trendScore').textContent=t.score;$('trendMomentum').textContent=(t.momentum>=0?'+':'')+t.momentum.toFixed(1)+'%';$('trendDirection').textContent=t.momentum>5?(state.lang==='id'?'↑ Naik':'↑ Rising'):t.momentum<-5?(state.lang==='id'?'↓ Turun':'↓ Falling'):(state.lang==='id'?'→ Stabil':'→ Stable');$('trendPoints').textContent=t.vals.length;$('trendTerm').textContent=t.term;$('trendBox').classList.add('show');renderSignalStatus();drawTrend(t.vals)}catch(err){alert(err.message)}});
-$('trendingListFile').addEventListener('change',async e=>{try{const f=e.target.files[0];if(!f)return;state.trendingFileName=f.name;state.trendingRows=parseTrendingListCSV(await f.text());const inferred=inferMarketFromFileName(f.name);if(inferred&&$('discoverMarket').value==='global')$('discoverMarket').value=inferred;setDiagnostics({input:state.trendingRows.length,eligible:0,excluded:0,created:0,passed:0,fallback:false});$('discoverSignalBadge').className='badge real';$('discoverSignalBadge').textContent='REAL SIGNAL';renderSignalStatus();updateDiscoveryCounters();const marketMsg=inferred?(state.lang==='id'?` • Pasar terdeteksi: <b>${inferred==='ID'?'Indonesia':inferred}</b>`:` • Detected market: <b>${inferred}</b>`):'';$('discoverOutput').innerHTML=state.lang==='id'?'<div class="card resultCard"><h3>CSV Trending Now siap</h3><div class="notice"><span class="badge real">REAL SIGNAL</span> '+state.trendingRows.length+' query berhasil dibaca'+marketMsg+'. Klik <b>Temukan Niche Trending</b>. V1.5.2 akan mencoba mengubah tren spesifik menjadi konsep stock generik, bukan langsung membuang semuanya.</div></div>':'<div class="card resultCard"><h3>Trending Now CSV ready</h3><div class="notice"><span class="badge real">REAL SIGNAL</span> '+state.trendingRows.length+' queries were read'+marketMsg+'. Click <b>Discover Trending Niches</b>. V1.5.3 will try to convert specific trends into generic stock concepts instead of discarding everything.</div></div>'}catch(err){alert(err.message)}});
+$('trendingListFile')?.addEventListener('change',async e=>{try{const f=e.target.files[0];if(!f)return;state.trendingFileName=f.name;state.trendingRows=parseTrendingListCSV(await f.text());const inferred=inferMarketFromFileName(f.name);if(inferred&&$('discoverMarket').value==='global')$('discoverMarket').value=inferred;setDiagnostics({input:state.trendingRows.length,eligible:0,excluded:0,created:0,passed:0,fallback:false});$('discoverSignalBadge').className='badge real';$('discoverSignalBadge').textContent='REAL SIGNAL';renderSignalStatus();updateDiscoveryCounters();const marketMsg=inferred?(state.lang==='id'?` • Pasar terdeteksi: <b>${inferred==='ID'?'Indonesia':inferred}</b>`:` • Detected market: <b>${inferred}</b>`):'';$('discoverOutput').innerHTML=state.lang==='id'?'<div class="card resultCard"><h3>CSV Trending Now siap</h3><div class="notice"><span class="badge real">REAL SIGNAL</span> '+state.trendingRows.length+' query berhasil dibaca'+marketMsg+'. Klik <b>Temukan Niche Trending</b>. V1.5.2 akan mencoba mengubah tren spesifik menjadi konsep stock generik, bukan langsung membuang semuanya.</div></div>':'<div class="card resultCard"><h3>Trending Now CSV ready</h3><div class="notice"><span class="badge real">REAL SIGNAL</span> '+state.trendingRows.length+' queries were read'+marketMsg+'. Click <b>Discover Trending Niches</b>. V1.5.3 will try to convert specific trends into generic stock concepts instead of discarding everything.</div></div>'}catch(err){alert(err.message)}});
 
 function refreshRankedIdeaViews(){
  try{
@@ -351,7 +431,7 @@ function refreshRankedIdeaViews(){
  }catch(e){console.warn('Auto ranking refresh failed',e)}
 }
 function handleAssetTypeChange(value){syncAssetValue(value);updateSvgModeHint();refreshRankedIdeaViews();}
-$('discoverAsset').addEventListener('change',()=>{handleAssetTypeChange($('discoverAsset').value);});
+$('discoverAsset')?.addEventListener('change',()=>{handleAssetTypeChange($('discoverAsset').value);});
 $('assetType').addEventListener('change',()=>{handleAssetTypeChange($('assetType').value);});
 $('seriesAssetType')?.addEventListener('change',()=>{handleAssetTypeChange($('seriesAssetType').value);});
 $('adobeCount')?.addEventListener('input',()=>{refreshRankedIdeaViews();});
@@ -584,10 +664,10 @@ function renderDiscovery(items,summary=''){state.discover=items;state.lastDiscov
 window.exploreNiche=(i)=>{const x=state.discover[i];if(!x)return;syncAssetValue(selectedAsset('discover'));const subs=(x.subniches||[]).map((ss,j)=>typeof ss==='string'?{name:ss,opportunity:clamp(x.opportunity-(j%4)*3+2)}:{name:ss.name||ss.niche||('Sub-niche '+(j+1)),opportunity:clamp(Number(ss.opportunity)||x.opportunity-(j%4)*3)});$('niche').value=x.niche;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.view==='research'));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-research'));$('researchOutput').innerHTML=`<div class="card resultCard"><h3>${state.lang==='id'?'Jelajahi':'Explore'}: ${esc(x.niche)}</h3><div class="notice">${state.lang==='id'?'Saran sub-niche dari hasil V1.5. Setiap sub-niche memiliki Estimated Opportunity Score. Klik Gunakan untuk mengisi Analisis Niche.':'Sub-niche suggestions from V1.5. Each sub-niche has an Estimated Opportunity Score. Click Use to fill Analyze Niche.'}</div><div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>${L('subNiche')}</th><th>${L('opportunity')}</th><th>${L('action')}</th></tr></thead><tbody>${subs.map((ss,j)=>`<tr><td><strong>${esc(ss.name)}</strong></td><td class="score ${scoreClass(ss.opportunity)}">${ss.opportunity}</td><td><button class="sbtn" onclick="setResearchNicheFromDiscover(${i},${j})">${L('use')}</button></td></tr>`).join('')}</tbody></table></div></div>`}
 window.setResearchNicheFromDiscover=(i,j)=>{const x=state.discover[i];if(!x)return;const s=(x.subniches||[])[j];$('niche').value=typeof s==='string'?s:(s?.name||s?.niche||x.niche)}
 window.createSeriesFromNiche=(i)=>{const x=state.discover[i];if(!x)return;$('seriesTopic').value=x.niche;syncAssetValue(selectedAsset('discover'));if($('seriesMarket'))$('seriesMarket').value=$('discoverMarket').value==='ID'?'ID':'global';document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.view==='series'));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-series'));$('seriesOutput').innerHTML=`<div class="card empty">${state.lang==='id'?'Membuat seri stock dari niche terpilih...':'Creating stock series from the selected niche...'}</div>`;setTimeout(()=>$('seriesBtn').click(),80)}
-$('showSavedBtn').onclick=()=>{if(!state.saved.length){$('compareOutput').innerHTML=`<div class="card empty compareBox">${state.lang==='id'?'Belum ada niche yang disimpan.':'No saved niches yet.'}</div>`;return}let rows=state.saved.slice().sort((a,b)=>(b.opportunity||0)-(a.opportunity||0)).map((x,i)=>`<tr><td><strong>${esc(x.niche)}</strong></td><td class="score ${scoreClass(Number(x.opportunity)||0)}">${Number(x.opportunity)||0}</td><td>${x.savedAt?new Date(x.savedAt).toLocaleString(state.lang==='id'?'id-ID':'en-US'):'—'}</td><td><button class="sbtn" onclick="useSavedNiche(${i})">${L('analyze')}</button></td></tr>`).join('');$('compareOutput').innerHTML=`<div class="card section compareBox"><h3 style="margin-top:0">${L('savedOpportunities')}</h3><div class="tablewrap"><table><thead><tr><th>Niche</th><th>${L('opportunity')}</th><th>${L('savedAt')}</th><th>${L('action')}</th></tr></thead><tbody>${rows}</tbody></table></div></div>`}
+if($('showSavedBtn'))$('showSavedBtn').onclick=()=>{if(!state.saved.length){$('compareOutput').innerHTML=`<div class="card empty compareBox">${state.lang==='id'?'Belum ada niche yang disimpan.':'No saved niches yet.'}</div>`;return}let rows=state.saved.slice().sort((a,b)=>(b.opportunity||0)-(a.opportunity||0)).map((x,i)=>`<tr><td><strong>${esc(x.niche)}</strong></td><td class="score ${scoreClass(Number(x.opportunity)||0)}">${Number(x.opportunity)||0}</td><td>${x.savedAt?new Date(x.savedAt).toLocaleString(state.lang==='id'?'id-ID':'en-US'):'—'}</td><td><button class="sbtn" onclick="useSavedNiche(${i})">${L('analyze')}</button></td></tr>`).join('');$('compareOutput').innerHTML=`<div class="card section compareBox"><h3 style="margin-top:0">${L('savedOpportunities')}</h3><div class="tablewrap"><table><thead><tr><th>Niche</th><th>${L('opportunity')}</th><th>${L('savedAt')}</th><th>${L('action')}</th></tr></thead><tbody>${rows}</tbody></table></div></div>`}
 window.useSavedNiche=(i)=>{const arr=state.saved.slice().sort((a,b)=>(b.opportunity||0)-(a.opportunity||0));const x=arr[i];if(!x)return;$('niche').value=x.niche;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.view==='research'));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-research'))}
-$('compareBtn').onclick=()=>{let arr=[...state.selected].map(i=>state.discover[i]).filter(Boolean).sort((a,b)=>b.opportunity-a.opportunity);if(arr.length<2)return;const asset=selectedAsset('discover');let rows=arr.map(x=>`<tr><td><strong>${esc(x.niche)}</strong></td><td class="score ${scoreClass(x.opportunity)}">${x.opportunity}</td><td>${x.trend_score}</td><td>${x.competition_score}</td><td>${x.commercial_score}</td><td>${x.asset_suitability||x.vector_suitability}</td></tr>`).join('');$('compareOutput').innerHTML=`<div class="card section compareBox"><div class="compareWinner">${L('bestNiche')}: ${esc(arr[0].niche)} — ${arr[0].opportunity}/100</div><div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>Niche</th><th>${L('opportunity')}</th><th>${state.lang==='id'?'Tren':'Trend'}</th><th>${L('competitionGap')}</th><th>${L('commercial')}</th><th>${assetLabel(asset)}</th></tr></thead><tbody>${rows}</tbody></table></div></div>`}
-$('discoverBtn').onclick=async()=>{
+if($('compareBtn'))$('compareBtn').onclick=()=>{let arr=[...state.selected].map(i=>state.discover[i]).filter(Boolean).sort((a,b)=>b.opportunity-a.opportunity);if(arr.length<2)return;const asset=selectedAsset('discover');let rows=arr.map(x=>`<tr><td><strong>${esc(x.niche)}</strong></td><td class="score ${scoreClass(x.opportunity)}">${x.opportunity}</td><td>${x.trend_score}</td><td>${x.competition_score}</td><td>${x.commercial_score}</td><td>${x.asset_suitability||x.vector_suitability}</td></tr>`).join('');$('compareOutput').innerHTML=`<div class="card section compareBox"><div class="compareWinner">${L('bestNiche')}: ${esc(arr[0].niche)} — ${arr[0].opportunity}/100</div><div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>Niche</th><th>${L('opportunity')}</th><th>${state.lang==='id'?'Tren':'Trend'}</th><th>${L('competitionGap')}</th><th>${L('commercial')}</th><th>${assetLabel(asset)}</th></tr></thead><tbody>${rows}</tbody></table></div></div>`}
+if($('discoverBtn'))$('discoverBtn').onclick=async()=>{
   if(window.__v180DiscoverRunning)return;
   window.__v180DiscoverRunning=true;
   const btn=$('discoverBtn');
@@ -674,7 +754,7 @@ $('exportSeriesBtn').onclick=()=>{if(!state.series.length)return;const topic=$('
 // Image
 $('imageFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);$('imagePreview').src=u;$('imagePreview').style.display='block'});
 function fileAsBase64(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(file)})}
-$('imageAnalyzeBtn').onclick=async()=>{const f=$('imageFile').files[0];if(!f){alert(state.lang==='id'?'Pilih gambar terlebih dahulu.':'Select an image first.');return}setLoader('imageLoader',true);try{const b64=await fileAsBase64(f);const explanationLanguage=state.lang==='id'?'Bahasa Indonesia':'English';const prompt=`Analyze the supplied image strictly for Adobe Stock metadata. Describe only visible content. ${$('imageNotes').value}. Write category explanation and quality_notes in ${explanationLanguage}. Write the Adobe Stock "title" field in natural, clear, descriptive, professional Bahasa Indonesia by default (max 70 chars, SEO-friendly; avoid stiff literal translation). Keep Adobe Stock keywords and generation prompt in English. Return JSON object only: {"title":"natural, descriptive Bahasa Indonesia Adobe Stock title max 70 chars","keywords":["15-35 highly relevant English keywords ordered by importance; first 10 strongest; no brands unless objectively required and legally appropriate; no artist names"],"category":"short stock category","commercial_score":0-100,"quality_notes":["short observations"],"prompt":"a faithful English stock-generation prompt describing the visible image, without adding objects"}.`;const d=await gemini(prompt,{inlineData:{mimeType:f.type,data:b64}});const kws=d.keywords||[];state.lastImage=d;$('imageOutput').innerHTML=`<div class="card resultCard"><h3>${esc(d.title||L('imageSeoResult'))}</h3><div class="three"><div><span class="badge ai">AI ANALYSIS</span><p><b>${L('commercial')}:</b> ${clamp(Number(d.commercial_score)||0)}/100</p></div><div><b>${L('category')}</b><p>${esc(d.category||'—')}</p></div><div><b>${L('keywordCount')}</b><p>${kws.length}</p></div></div><h4>${L('top10Keywords')}</h4><div class="kw top10">${kws.slice(0,10).map(k=>`<span>${esc(k)}</span>`).join('')}</div><h4>${L('remainingKeywords')}</h4><div class="kw">${kws.slice(10).map(k=>`<span>${esc(k)}</span>`).join('')}</div><h4>${L('qualityNotes')}</h4><div class="notice">${(d.quality_notes||[]).map(x=>'• '+esc(x)).join('<br>')||'—'}</div><h4>${L('generationPrompt')}</h4><textarea class="textarea" readonly>${esc(d.prompt||'')}</textarea><div class="toolbar"><button class="btn secondary" onclick='copyText(${JSON.stringify(JSON.stringify((d.title||''))).replace(/'/g,"\\u0027")})'>${L('copyTitle')}</button><button class="btn secondary" onclick='copyText(${JSON.stringify(JSON.stringify(kws.join(", "))).replace(/'/g,"\\u0027")})'>${L('copyKeywords')}</button><button class="btn secondary" onclick='copyText(${JSON.stringify(JSON.stringify((d.prompt||''))).replace(/'/g,"\\u0027")})'>${L('copyPrompt')}</button></div></div>`}catch(e){$('imageOutput').innerHTML=`<div class="card empty">${esc(e.message)}</div>`}finally{setLoader('imageLoader',false)}};
+$('imageAnalyzeBtn').onclick=async()=>{const f=$('imageFile').files[0];if(!f){alert(state.lang==='id'?'Pilih gambar terlebih dahulu.':'Select an image first.');return}setLoader('imageLoader',true);try{const b64=await fileAsBase64(f);const explanationLanguage=state.lang==='id'?'Bahasa Indonesia':'English';const prompt=`Analyze the supplied image strictly for Adobe Stock metadata and Real-World Visual Inspection. Describe only visible content. ${$('imageNotes').value}. Evaluate: (1) real-world photographic characteristics, natural textures, material authenticity, lighting behavior, visual depth, and object-environment relationships; (2) any indications of CGI, 3D rendering, illustration, or artificial/synthetic visual artifacts (never assume an image is a genuine photograph solely from its surface appearance). Write category explanation and quality_notes in ${explanationLanguage}. Write the Adobe Stock "title" field in natural, clear, descriptive, professional Bahasa Indonesia by default (max 70 chars, SEO-friendly; avoid stiff literal translation). Keep Adobe Stock keywords and generation prompt in English. Return JSON object only: {"title":"natural, descriptive Bahasa Indonesia Adobe Stock title max 70 chars","keywords":["15-35 highly relevant English keywords ordered by importance; first 10 strongest; no brands unless objectively required and legally appropriate; no artist names"],"category":"short stock category","commercial_score":0-100,"quality_notes":["short observations covering visual quality, material/lighting realism, and any CGI/artificial indicators"],"prompt":"a faithful English stock-generation prompt describing the visible image, preserving its true medium and textures without adding objects"}.`;const d=await gemini(prompt,{inlineData:{mimeType:f.type,data:b64}});const kws=d.keywords||[];state.lastImage=d;$('imageOutput').innerHTML=`<div class="card resultCard"><h3>${esc(d.title||L('imageSeoResult'))}</h3><div class="three"><div><span class="badge ai">AI ANALYSIS</span><p><b>${L('commercial')}:</b> ${clamp(Number(d.commercial_score)||0)}/100</p></div><div><b>${L('category')}</b><p>${esc(d.category||'—')}</p></div><div><b>${L('keywordCount')}</b><p>${kws.length}</p></div></div><h4>${L('top10Keywords')}</h4><div class="kw top10">${kws.slice(0,10).map(k=>`<span>${esc(k)}</span>`).join('')}</div><h4>${L('remainingKeywords')}</h4><div class="kw">${kws.slice(10).map(k=>`<span>${esc(k)}</span>`).join('')}</div><h4>${L('qualityNotes')}</h4><div class="notice">${(d.quality_notes||[]).map(x=>'• '+esc(x)).join('<br>')||'—'}</div><h4>${L('generationPrompt')}</h4><textarea class="textarea" readonly>${esc(d.prompt||'')}</textarea><div class="toolbar"><button class="btn secondary" onclick='copyText(${JSON.stringify(JSON.stringify((d.title||''))).replace(/'/g,"\\u0027")})'>${L('copyTitle')}</button><button class="btn secondary" onclick='copyText(${JSON.stringify(JSON.stringify(kws.join(", "))).replace(/'/g,"\\u0027")})'>${L('copyKeywords')}</button><button class="btn secondary" onclick='copyText(${JSON.stringify(JSON.stringify((d.prompt||''))).replace(/'/g,"\\u0027")})'>${L('copyPrompt')}</button></div></div>`}catch(e){$('imageOutput').innerHTML=`<div class="card empty">${esc(e.message)}</div>`}finally{setLoader('imageLoader',false)}};
 
 // Persistent Gemini API Key Storage & Settings Manager
 const API_KEY_STORAGE_KEY = 'stockSeoGeminiApiKey';
@@ -908,7 +988,7 @@ function hfLocalSummary(assetValue,sourceCount){const p=assetProfile(assetValue)
 const hfOldAnalyze=$('analyzeBtn')?.onclick;
 if($('analyzeBtn'))$('analyzeBtn').onclick=async()=>{const topic=$('niche').value.trim();if(!topic)return;const asset=selectedAsset('research');if(currentKey()&&hfOldAnalyze){return await hfOldAnalyze();}setLoader('researchLoader',true);try{const data={summary:hfLocalSummary(asset,0),ideas:hfLocalSeries(topic,8,asset),commercial_score:commercialHeuristic(topic),seasonality_score:seasonalHeuristic(topic),metadata_quality:metadataHeuristic(),recommended_primary_format:assetProfile(asset).name,format_reason:state.lang==='id'?'Analisis lokal berdasarkan keyword dan profil jenis aset; bukan data penjualan Adobe Stock.':'Local analysis based on keyword and asset profile; not Adobe Stock sales data.'};renderResearch(topic,data)}catch(e){$('researchOutput').innerHTML=`<div class="card empty">${esc(e.message)}</div>`}finally{setLoader('researchLoader',false)}};
 const hfOldDiscover=$('discoverBtn')?.onclick;
-if($('discoverBtn'))$('discoverBtn').onclick=async()=>{if(currentKey()&&hfOldDiscover){return await hfOldDiscover();}setLoader('discoverLoader',true);$('compareOutput').innerHTML='';try{const desired=Number($('discoverCount').value)||10;const asset=selectedAsset('discover');let all=[];let eligible=0;let excluded=0;if(state.trendingRows.length){all=dedupeNiches(normalizeNiches({niches:localFallbackNiches(desired,[])}));eligible=Math.min(state.trendingRows.length,all.length);excluded=Math.max(0,state.trendingRows.length-eligible)}else{all=dedupeNiches(normalizeNiches({niches:hfSeedNiches(asset,Math.max(desired*2,30))}));eligible=all.length;excluded=0}$('discoverSignalBadge').className=state.trendingRows.length?'badge real':'badge est';$('discoverSignalBadge').textContent=state.trendingRows.length?'REAL SIGNAL + LOCAL FALLBACK':'AI / ESTIMATED';const filtered=applyDiscoveryFilters(all);setDiagnostics({input:state.trendingRows.length,eligible,excluded,created:all.length,passed:filtered.length,fallback:true});renderDiscovery(filtered,hfLocalSummary(asset,state.trendingRows.length))}catch(e){$('discoverOutput').innerHTML=`<div class="card empty" style="margin-top:16px">${esc(e.message)}</div>`}finally{setLoader('discoverLoader',false)}};
+if($('discoverBtn'))if($('discoverBtn'))$('discoverBtn').onclick=async()=>{if(currentKey()&&hfOldDiscover){return await hfOldDiscover();}setLoader('discoverLoader',true);$('compareOutput').innerHTML='';try{const desired=Number($('discoverCount').value)||10;const asset=selectedAsset('discover');let all=[];let eligible=0;let excluded=0;if(state.trendingRows.length){all=dedupeNiches(normalizeNiches({niches:localFallbackNiches(desired,[])}));eligible=Math.min(state.trendingRows.length,all.length);excluded=Math.max(0,state.trendingRows.length-eligible)}else{all=dedupeNiches(normalizeNiches({niches:hfSeedNiches(asset,Math.max(desired*2,30))}));eligible=all.length;excluded=0}$('discoverSignalBadge').className=state.trendingRows.length?'badge real':'badge est';$('discoverSignalBadge').textContent=state.trendingRows.length?'REAL SIGNAL + LOCAL FALLBACK':'AI / ESTIMATED';const filtered=applyDiscoveryFilters(all);setDiagnostics({input:state.trendingRows.length,eligible,excluded,created:all.length,passed:filtered.length,fallback:true});renderDiscovery(filtered,hfLocalSummary(asset,state.trendingRows.length))}catch(e){$('discoverOutput').innerHTML=`<div class="card empty" style="margin-top:16px">${esc(e.message)}</div>`}finally{setLoader('discoverLoader',false)}};
 const hfOldSeries=$('seriesBtn')?.onclick;
 if($('seriesBtn'))$('seriesBtn').onclick=async()=>{const topic=$('seriesTopic').value.trim();if(!topic)return;if(currentKey()&&hfOldSeries){return await hfOldSeries();}setLoader('seriesLoader',true);try{const asset=selectedAsset('series');state.series=hfLocalSeries(topic,Number($('seriesCount').value)||10,asset);state.lastSeriesSummary=hfLocalSummary(asset,0);$('exportSeriesBtn').disabled=!state.series.length;const trend=trendValueFor(topic)??65,comp=55;$('seriesOutput').innerHTML=`<div class="card resultCard"><h3>${state.lang==='id'?'Seri Stock':'Stock Series'}: ${esc(topic)}</h3><div class="notice"><span class="badge est">LOCAL FALLBACK</span> <b>${esc(assetProfile(asset).name)}</b> — ${esc(state.lastSeriesSummary)}</div></div>${formatRecommendationBlock(topic,asset,{format_reason:state.lang==='id'?'Generator lokal membaca keyword dan jenis aset agar rekomendasi tetap relevan.':'The local generator reads the keyword and asset type so recommendations stay relevant.'})}${renderIdeasTable(state.series,trend,comp,asset)}`}catch(e){$('seriesOutput').innerHTML=`<div class="card empty">${esc(e.message)}</div>`}finally{setLoader('seriesLoader',false)}};
 try{if($('apiStatus')&&!currentKey())$('apiStatus').innerHTML='<span class="badge est">LOCAL FALLBACK READY</span> '+(state.lang==='id'?'Aplikasi tetap bisa berjalan tanpa API untuk Analisis Niche, Temukan Niche Trending, dan Generator Seri. Isi API Gemini untuk hasil AI penuh.':'The app can run without an API for Analyze Niche, Discover Trending Niches, and Stock Series. Add Gemini API for full AI output.')}catch(e){}
@@ -1403,7 +1483,7 @@ try{
   };
 
   if($('compareBtn')){
-    $('compareBtn').onclick=()=>{
+    if($('compareBtn'))$('compareBtn').onclick=()=>{
       let arr=[...state.selected].map(i=>state.discover[i]).filter(Boolean);
       arr=rankTrendingNiches155(arr, selectedAsset('discover'));
       if(arr.length<2)return;
@@ -1817,7 +1897,7 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
   window.formatRecommendationBlock=function(topic,assetValue,aiData={}){const asset=normalizeAssetType(assetValue),p=assetProfile(asset),f=recommendedFormatData(topic,asset,{...aiData,v157_context:(document.querySelector('.view.active')?.id?.includes('series')?'series':'research')});return `<div class="card resultCard"><h3>${L('formatRecommendation')}</h3><div class="notice"><span class="badge ai">AI ANALYSIS</span> <b>${state.lang==='id'?'Jenis Aset':'Asset Type'}:</b> ${esc(p.name)}<br><b>${state.lang==='id'?'Subjenis':'Subtype'}:</b> ${esc(selectedSubtype(document.querySelector('.view.active')?.id?.includes('series')?'series':'research'))}<br><b>Target Format:</b> ${esc(fmtDisplay(f.primary))}${f.alternative?`<br><b>${state.lang==='id'?'Alternatif':'Alternative'}:</b> ${esc(fmtDisplay(f.alternative))}`:''}<br><b>${L('assetReason')}:</b> ${esc(f.reason)}</div><div class="three" style="margin-top:12px"><div class="micro"><div class="k">Asset Fit</div><div class="v" style="font-size:14px">${profileDefaultSuitability157(asset,topic)}/100</div></div><div class="micro"><div class="k">${L('recommendedObjectCount')}</div><div class="v" style="font-size:14px">${esc(p.objectCount)}</div></div><div class="micro"><div class="k">${L('recommendedComposition')}</div><div class="v" style="font-size:14px">${esc(p.composition)}</div></div></div></div>`}; try{formatRecommendationBlock=window.formatRecommendationBlock;}catch(_){ }
   const oldCreateSeries=window.createSeriesFromNiche;
   window.createSeriesFromNiche=function(i){const x=state.discover[i];if(x){state.activeSourceTrace={...x};$('seriesTopic').value=x.niche;const eff=x.v157_effective_asset||selectedAsset157('discover');syncAssetValue(eff);if($('seriesSubtype'))$('seriesSubtype').value=(SUBTYPES[eff]||['Auto']).includes(x.recommended_subtype)?x.recommended_subtype:'Auto';if($('seriesTargetFormat'))$('seriesTargetFormat').value=fmtDisplay(x.best_format||x.recommended_format||'Auto');}return oldCreateSeries?oldCreateSeries(i):undefined};
-  if($('compareBtn')){$('compareBtn').onclick=()=>{let arr=[...state.selected].map(i=>state.discover[i]).filter(Boolean);arr=rankNiches157(arr,selectedAsset157('discover'));if(arr.length<2)return;const rows=arr.map(x=>`<tr><td><strong>${esc(x.niche)}</strong><br><span class="muted">${esc(assetProfile(x.v157_effective_asset||selectedAsset157('discover')).name)}</span></td><td>${x.v157_rank}</td><td class="score ${scoreClass(x.opportunity)}">${x.opportunity}</td><td>${x.commercial_score}</td><td>${x.asset_fit_score}</td><td>${x.series_potential}</td><td><strong>${x.v157_priority_score}</strong></td></tr>`).join('');$('compareOutput').innerHTML=`<div class="card section compareBox"><div class="compareWinner">${L('bestNiche')}: ${esc(arr[0].niche)} — ${arr[0].v157_priority_score}/100 ${state.lang==='id'?'prioritas':'priority'}</div><div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>Niche</th><th>Rank</th><th>${L('opportunity')}</th><th>${L('commercial')}</th><th>Asset Fit</th><th>Series</th><th>${state.lang==='id'?'Prioritas':'Priority'}</th></tr></thead><tbody>${rows}</tbody></table></div></div>`};}
+  if($('compareBtn')){if($('compareBtn'))$('compareBtn').onclick=()=>{let arr=[...state.selected].map(i=>state.discover[i]).filter(Boolean);arr=rankNiches157(arr,selectedAsset157('discover'));if(arr.length<2)return;const rows=arr.map(x=>`<tr><td><strong>${esc(x.niche)}</strong><br><span class="muted">${esc(assetProfile(x.v157_effective_asset||selectedAsset157('discover')).name)}</span></td><td>${x.v157_rank}</td><td class="score ${scoreClass(x.opportunity)}">${x.opportunity}</td><td>${x.commercial_score}</td><td>${x.asset_fit_score}</td><td>${x.series_potential}</td><td><strong>${x.v157_priority_score}</strong></td></tr>`).join('');$('compareOutput').innerHTML=`<div class="card section compareBox"><div class="compareWinner">${L('bestNiche')}: ${esc(arr[0].niche)} — ${arr[0].v157_priority_score}/100 ${state.lang==='id'?'prioritas':'priority'}</div><div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>Niche</th><th>Rank</th><th>${L('opportunity')}</th><th>${L('commercial')}</th><th>Asset Fit</th><th>Series</th><th>${state.lang==='id'?'Prioritas':'Priority'}</th></tr></thead><tbody>${rows}</tbody></table></div></div>`};}
   const oldApplyLanguage157=window.applyLanguage || (typeof applyLanguage==='function'?applyLanguage:null);
   window.applyLanguage=function(){try{if(oldApplyLanguage157)oldApplyLanguage157();}catch(_){ }try{document.title=VERSION;const h1=document.querySelector('.title h1');if(h1)h1.textContent=VERSION;const footer=$('footerText');if(footer)footer.textContent=VERSION+' • Developed by eNDe Studio • '+(state.lang==='id'?'skor adalah alat bantu keputusan, bukan prediksi penjualan':'scoring is decision support, not sales prediction');document.querySelectorAll('.v157Label').forEach(el=>{el.textContent=state.lang==='id'?el.dataset.labelId:el.dataset.labelEn});['discoverAsset','assetType','seriesAssetType'].forEach(populateAssetSelect);updateSubtypeOptions('discover');updateSubtypeOptions('research');updateSubtypeOptions('series');const f=$('formulaText');if(f)f.innerHTML=state.lang==='id'?'Discovery V1.5.9: Trend Strength • Commercial Value • Competition Opportunity • Asset Fit • SEO Relevance • Series Potential • Stock Usefulness.<br><br><b>Jenis Aset ≠ Format Output:</b> Jenis aset mengatur profil analisis; Target Format mengatur output produksi seperti SVG, PNG, JPEG, MP4, MOV.<br><br><b>Pipeline:</b> Trend → Commercial Intent → Stock Niche → Asset Matching → SEO → Series Opportunity → Production Prompt.':'V1.5.7 discovery: Trend Strength • Commercial Value • Competition Opportunity • Asset Fit • SEO Relevance • Series Potential • Stock Usefulness.<br><br><b>Asset Type ≠ Output Format:</b> Asset type controls analysis profile; Target Format controls output such as SVG, PNG, JPEG, MP4, MOV.<br><br><b>Pipeline:</b> Trend → Commercial Intent → Stock Niche → Asset Matching → SEO → Series Opportunity → Production Prompt.';const dn=$('discoverNotice');if(dn)dn.innerHTML=state.lang==='id'?'<b>REAL SIGNAL:</b> impor CSV dari Google Trends → Trending Now. V1.5.7 memakai Asset Profile Engine yang diperluas, Target Format, Subjenis Dinamis, dan Smart Trend-to-Stock Fallback agar hasil benar-benar sesuai jenis aset.':'<b>REAL SIGNAL:</b> import CSV from Google Trends → Trending Now. V1.5.9 uses expanded Asset Profile Engine, Target Format, Dynamic Subtype, and Smart Trend-to-Stock Fallback so results match the selected asset type.';const sa=$('seriesAssetHelp');if(sa)sa.textContent=state.lang==='id'?'Generator V1.5.9 membaca keyword, jenis aset, subjenis, target format, target pasar, dan analisis niche agar seri tidak acak.':'V1.5.7 generator reads keyword, asset type, subtype, target format, market, and niche analysis so the series is not random.';updateSvgModeHint();}catch(e){console.warn('V1.5.7 language update warning',e)}}; try{applyLanguage=window.applyLanguage;}catch(_){ }
   function init157(){ensureV157Fields();bindV157Controls();window.applyLanguage();updateSvgModeHint();}
@@ -5115,6 +5195,8 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
     bindPovVisibilityControlsForTab('research');
     bindAudioControlForTab('series');
     bindAudioControlForTab('research');
+    if (typeof bindMotionPrefControls === 'function') bindMotionPrefControls();
+    if (typeof bindWeatherAtmosphereControls === 'function') bindWeatherAtmosphereControls();
   }
 
   // ==========================================
@@ -5290,6 +5372,15 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
     return normAsset === 'Video / Stock Footage';
   }
 
+  // V2.2.0 Isolated Visibility Gate for Kontrol Audio on Generator Seri Stock only
+  function isSeriesAudioControlVisible(assetType, subtype, targetFormat){
+    const normAsset = window.normalizeAssetType ? window.normalizeAssetType(assetType) : String(assetType || '');
+    if (normAsset !== 'Video / Stock Footage') return false;
+    if (!/pov|point of view/i.test(String(subtype || ''))) return false;
+    const tf = String(targetFormat || 'Auto').trim().toUpperCase();
+    return tf === 'MP4' || tf === 'MOV' || tf === 'VIDEO' || tf === 'AUTO' || tf === 'SEMUA FORMAT' || tf === 'ALL FORMATS' || tf === '';
+  }
+
   function detectSceneAmbience(sceneText){
     const t = String(sceneText || '').toLowerCase();
     const layers = [];
@@ -5364,26 +5455,57 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
     const wrap = $(cfg.audioWrapId);
     if (!wrap) return;
     const asset = $(cfg.assetId)?.value || '';
-    wrap.style.display = isAudioControlActive(asset) ? '' : 'none';
+    if (ctx === 'series') {
+      const subtype = $('seriesSubtype')?.value || '';
+      const fmt = $('seriesTargetFormat')?.value || 'Auto';
+      wrap.style.display = isSeriesAudioControlVisible(asset, subtype, fmt) ? '' : 'none';
+    } else {
+      wrap.style.display = isAudioControlActive(asset) ? '' : 'none';
+    }
   }
 
   function bindAudioControlForTab(ctx){
     ensureAudioControlField(ctx);
     const cfg = AUDIO_CONTROL_TAB_CONFIG[ctx];
     if (!cfg) return;
-    const el = $(cfg.assetId);
-    if (el && !el.dataset.v190AudioBound) {
-      el.dataset.v190AudioBound = '1';
-      el.addEventListener('change', () => {
-        updateAudioControlVisibility(ctx);
-        setTimeout(() => updateAudioControlVisibility(ctx), 0);
-      });
+    const triggerIds = ctx === 'series'
+      ? [cfg.assetId, 'seriesSubtype', 'seriesTargetFormat']
+      : [cfg.assetId];
+    triggerIds.forEach(id => {
+      const el = $(id);
+      if (el && !el.dataset.v190AudioBound) {
+        el.dataset.v190AudioBound = '1';
+        el.addEventListener('change', () => {
+          updateAudioControlVisibility(ctx);
+          setTimeout(() => updateAudioControlVisibility(ctx), 0);
+        });
+      }
+    });
+    if (ctx === 'series' && !window.__v220SeriesAudioSyncHooked) {
+      window.__v220SeriesAudioSyncHooked = true;
+      const origSync = window.syncAssetValue;
+      if (typeof origSync === 'function') {
+        window.syncAssetValue = function(){
+          const r = origSync.apply(this, arguments);
+          setTimeout(() => updateAudioControlVisibility('series'), 0);
+          return r;
+        };
+      }
+      const origCreate = window.createSeriesFromNiche;
+      if (typeof origCreate === 'function') {
+        window.createSeriesFromNiche = function(){
+          const r = origCreate.apply(this, arguments);
+          setTimeout(() => updateAudioControlVisibility('series'), 0);
+          return r;
+        };
+      }
     }
     updateAudioControlVisibility(ctx);
   }
 
   window.AUDIO_CONTROL_OPTIONS = AUDIO_CONTROL_OPTIONS;
   window.isAudioControlActive = isAudioControlActive;
+  window.isSeriesAudioControlVisible = isSeriesAudioControlVisible;
   window.detectSceneAmbience = detectSceneAmbience;
   window.buildAudioControlDirectives = buildAudioControlDirectives;
   window.updateAudioControlVisibility = updateAudioControlVisibility;
@@ -5558,6 +5680,496 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
       default: return 'stock visual concept of ' + conceptA;
     }
   }
+
+// ==========================================
+  // V2.2.0 CUACA & ATMOSFER (WEATHER & ATMOSPHERE CONTROL)
+  // ==========================================
+  const V220_WEATHER_OPTIONS = ["Auto (Menyesuaikan Keyword / niche utama)","Clear Weather","Cloudy","Light Rain","Moderate Rain","Heavy Rain","Tropical Rainstorm","Fog","Mist","Wind","Snow","Custom Weather"];
+
+  function inferWeatherFromKeyword(keywordOrTopic = ''){
+    const t = String(keywordOrTopic || '').toLowerCase();
+    // Explicit weather terms in keyword take top priority
+    if (/tropical\s*rainstorm|rainstorm|monsoon|badai\s*tropis|thunderstorm|stormy/.test(t)) return 'Tropical Rainstorm';
+    if (/heavy\s*rain|downpour|hujan\s*deras|hujan\s*lebat/.test(t)) return 'Heavy Rain';
+    if (/moderate\s*rain|hujan\s*sedang/.test(t)) return 'Moderate Rain';
+    if (/light\s*rain|drizzle|gerimis|hujan\s*ringan/.test(t)) return 'Light Rain';
+    if (/\brain\b|\brainy\b|hujan/.test(t)) return 'Moderate Rain';
+    if (/\bfog\b|foggy|kabut\s*tebal/.test(t)) return 'Fog';
+    if (/\bmist\b|misty|embun|kabut\s*tipis/.test(t)) return 'Mist';
+    if (/\bsnow\b|snowfall|blizzard|salju/.test(t)) return 'Snow';
+    if (/\bwind\b|windy|breezy|angin/.test(t)) return 'Wind';
+    if (/cloudy|overcast|mendung|berawan/.test(t)) return 'Cloudy';
+    if (/clear\s*weather|sunny|sunlight|cerah/.test(t)) return 'Clear Weather';
+
+    // Contextual visual niche inference (deterministic, never random)
+    if (/waterfall|rainforest|jungle|pine\s*forest|mountain\s*valley|sunrise\s*forest/.test(t)) return 'Mist';
+    if (/winter|alpine|ski|arctic|glacier/.test(t)) return 'Snow';
+    if (/autumn|sailboat|kite|windmill|turbine|coastal\s*cliff|meadow/.test(t)) return 'Wind';
+    return 'Clear Weather';
+  }
+
+  function buildWeatherAtmosphereDirectives(choice, customText = '', keywordOrTopic = ''){
+    const rawChoice = String(choice || V220_WEATHER_OPTIONS[0]).trim();
+    const custom = String(customText || '').trim();
+    const isAuto = rawChoice === V220_WEATHER_OPTIONS[0] || /^auto/i.test(rawChoice);
+    const isCustom = rawChoice === 'Custom Weather';
+
+    const resolvedWeather = isAuto
+      ? inferWeatherFromKeyword(keywordOrTopic)
+      : (isCustom ? (custom || 'Custom Weather') : rawChoice);
+
+    const descMap = {
+      'Clear Weather': 'Clear Weather: crisp natural daylight, bright unobstructed sky, clean long-range visibility, and well-defined natural shadows.',
+      'Cloudy': 'Cloudy: soft overcast sky with diffused, even lighting, gentle cloud cover, and low-contrast natural shadows.',
+      'Light Rain': 'Light Rain: gentle falling raindrops, subtle damp sheen on surfaces, soft cool ambient light, and calm atmosphere.',
+      'Moderate Rain': 'Moderate Rain: steady visible rainfall streaks, glistening wet ground reflections, overcast clouds, and cool atmospheric depth.',
+      'Heavy Rain': 'Heavy Rain: dense continuous downpour, dramatic dark cloud cover, strong wet surface reflections, and reduced distant visibility.',
+      'Tropical Rainstorm': 'Tropical Rainstorm: intense tropical thunderstorm downpour, heavy wind-driven rain, lush atmospheric mist, and dramatic moody lighting.',
+      'Fog': 'Fog: thick atmospheric fog softening distant horizons, low-contrast diffused light, and rich layered depth.',
+      'Mist': 'Mist: delicate morning mist and light atmospheric haze drifting through the scene, soft aerial perspective, and serene mood.',
+      'Wind': 'Wind: visible natural air movement across foliage, grass, water ripples, or fabrics with crisp dynamic atmosphere.',
+      'Snow': 'Snow: natural falling snowflakes, cool winter ambient lighting, and crisp seasonal atmospheric texture.'
+    };
+
+    const visualDirective = isCustom && custom
+      ? ('Custom Weather & Atmosphere: ' + custom + '. Adjust lighting, visibility, clouds, precipitation, and environmental mood strictly to match this custom atmosphere.')
+      : (descMap[resolvedWeather] || ('Weather & Atmosphere (' + resolvedWeather + '): adapt lighting, sky, visibility, and environmental mood accordingly.'));
+
+    const modeLabel = isAuto
+      ? ('Auto -> ' + resolvedWeather)
+      : (isCustom ? ('Custom Weather -> ' + (custom || 'Custom')) : resolvedWeather);
+
+    return {
+      requested: rawChoice,
+      resolved: resolvedWeather,
+      isAuto,
+      isCustom,
+      modeLabel,
+      visualDirective,
+      aiDirective: '\n\nWEATHER & ATMOSPHERE CONTROL (V2.2.0): Selected Option = ' + modeLabel + '. ' + visualDirective + ' Keep the main keyword/niche central while adapting lighting, visibility, cloud character, rain/fog intensity, and environmental details to this weather.'
+    };
+  }
+
+  function isWeatherAtmosphereActive(assetType, subtype, targetFormat){
+    const normAsset = window.normalizeAssetType ? window.normalizeAssetType(assetType) : String(assetType || '');
+    if (normAsset !== 'Video / Stock Footage') return false;
+    if (!/pov|point of view/i.test(String(subtype || ''))) return false;
+    const tf = String(targetFormat || 'Auto').trim().toUpperCase();
+    return tf === 'MP4' || tf === 'MOV' || tf === 'AUTO' || tf === 'OTOMATIS' || tf === '';
+  }
+
+  function updateCustomWeatherVisibility(ctx = 'research'){
+    const selId = ctx === 'series' ? 'seriesWeatherAtmosphere' : 'researchWeatherAtmosphere';
+    const wrapId = ctx === 'series' ? 'seriesCustomWeatherWrap' : 'researchCustomWeatherWrap';
+    const sel = $(selId);
+    const wrap = $(wrapId);
+    if (!sel || !wrap) return;
+    wrap.style.display = sel.value === 'Custom Weather' ? 'block' : 'none';
+  }
+
+  function updateWeatherAtmosphereVisibility(ctx = 'research'){
+    const selId = ctx === 'series' ? 'seriesWeatherAtmosphere' : 'researchWeatherAtmosphere';
+    const customId = ctx === 'series' ? 'seriesCustomWeather' : 'researchCustomWeather';
+    const assetId = ctx === 'series' ? 'seriesAssetType' : 'assetType';
+    const subId = ctx === 'series' ? 'seriesSubtype' : 'assetSubtype';
+    const fmtId = ctx === 'series' ? 'seriesTargetFormat' : 'assetTargetFormat';
+
+    const sel = $(selId);
+    const weatherWrap = sel?.closest('.v220WeatherWrap');
+    if (!sel || !weatherWrap) return;
+
+    const asset = $(assetId)?.value || '';
+    const subtype = (window.v157SelectedSubtype ? window.v157SelectedSubtype(ctx) : null) || $(subId)?.value || '';
+    const fmt = (window.v157SelectedTargetFormat ? window.v157SelectedTargetFormat(ctx) : null) || $(fmtId)?.value || 'Auto';
+
+    const active = isWeatherAtmosphereActive(asset, subtype, fmt);
+    weatherWrap.style.display = active ? '' : 'none';
+
+    if (!active) {
+      sel.value = V220_WEATHER_OPTIONS[0];
+      if ($(customId)) $(customId).value = '';
+      const cWrap = $(ctx === 'series' ? 'seriesCustomWeatherWrap' : 'researchCustomWeatherWrap');
+      if (cWrap) cWrap.style.display = 'none';
+    } else {
+      updateCustomWeatherVisibility(ctx);
+    }
+  }
+
+  function bindWeatherAtmosphereControls(){
+    ['research', 'series'].forEach(ctx => {
+      const selId = ctx === 'series' ? 'seriesWeatherAtmosphere' : 'researchWeatherAtmosphere';
+      const el = $(selId);
+      if (el && !el.dataset.v220WeatherBound) {
+        el.dataset.v220WeatherBound = '1';
+        el.addEventListener('change', () => {
+          updateCustomWeatherVisibility(ctx);
+          try {
+            if (ctx === 'series' && (document.querySelector('.view.active')?.id || '').includes('series') && Array.isArray(state.series) && state.series.length) {
+              const asset = selectedAsset('series');
+              const topic = $('seriesTopic')?.value.trim() || '';
+              const trend = trendValueFor(topic) || 65;
+              $('seriesOutput').innerHTML = `${formatRecommendationBlock(topic, asset, state.lastSeriesSummary ? { summary: state.lastSeriesSummary } : {})}${renderIdeasTable(state.series, trend, 55, asset)}`;
+            } else if (ctx === 'research' && (document.querySelector('.view.active')?.id || '').includes('research') && state.lastResearch?.topic && $('researchOutput')?.innerHTML.trim() && typeof renderResearch === 'function') {
+              renderResearch(state.lastResearch.topic, state.lastResearch.aiData || {});
+            }
+          } catch(_) {}
+        });
+      }
+      const gateIds = ctx === 'series'
+        ? ['seriesAssetType', 'seriesSubtype', 'seriesTargetFormat']
+        : ['assetType', 'assetSubtype', 'assetTargetFormat'];
+      gateIds.forEach(gid => {
+        const gEl = $(gid);
+        if (gEl && !gEl.dataset.v220WeatherGateBound) {
+          gEl.dataset.v220WeatherGateBound = '1';
+          gEl.addEventListener('change', () => {
+            updateWeatherAtmosphereVisibility(ctx);
+            setTimeout(() => updateWeatherAtmosphereVisibility(ctx), 0);
+          });
+        }
+      });
+      updateWeatherAtmosphereVisibility(ctx);
+    });
+  }
+
+  window.V220_WEATHER_OPTIONS = V220_WEATHER_OPTIONS;
+  window.isWeatherAtmosphereActive = isWeatherAtmosphereActive;
+  window.inferWeatherFromKeyword = inferWeatherFromKeyword;
+  window.buildWeatherAtmosphereDirectives = buildWeatherAtmosphereDirectives;
+  window.updateCustomWeatherVisibility = updateCustomWeatherVisibility;
+  window.updateWeatherAtmosphereVisibility = updateWeatherAtmosphereVisibility;
+  window.bindWeatherAtmosphereControls = bindWeatherAtmosphereControls;
+
+// ==========================================
+  // V2.1.0 PREFERENSI GERAK (OPSIONAL) — CAMERA MOVEMENT PREFERENCE (MP4/MOV ONLY)
+  // ==========================================
+  function isMotionPrefFormatActive(formatVal){
+    return /^(MP4|MOV)$/i.test(String(formatVal || '').trim());
+  }
+
+  function updateMotionPrefVisibility(ctx = 'research'){
+    const fmtId = ctx === 'series' ? 'seriesTargetFormat' : 'assetTargetFormat';
+    const inpId = ctx === 'series' ? 'seriesMotionPref' : 'researchMotionPref';
+    const wrap = $(inpId)?.closest('.v210MotionPrefWrap');
+    if (!wrap) return;
+    const fmtVal = (window.v157SelectedTargetFormat ? window.v157SelectedTargetFormat(ctx) : null) || $(fmtId)?.value || 'Auto';
+    wrap.style.display = isMotionPrefFormatActive(fmtVal) ? '' : 'none';
+  }
+
+  function bindMotionPrefControls(){
+    ['research', 'series'].forEach(ctx => {
+      const ids = ctx === 'series'
+        ? ['seriesTargetFormat', 'seriesAssetType', 'seriesSubtype']
+        : ['assetTargetFormat', 'assetType', 'assetSubtype'];
+      ids.forEach(id => {
+        const el = $(id);
+        if (el && !el.dataset.v210MotionPrefBound) {
+          el.dataset.v210MotionPrefBound = '1';
+          el.addEventListener('change', () => {
+            updateMotionPrefVisibility(ctx);
+            setTimeout(() => updateMotionPrefVisibility(ctx), 0);
+          });
+        }
+      });
+      updateMotionPrefVisibility(ctx);
+    });
+  }
+
+  window.isMotionPrefFormatActive = isMotionPrefFormatActive;
+  window.updateMotionPrefVisibility = updateMotionPrefVisibility;
+  window.bindMotionPrefControls = bindMotionPrefControls;
+
+  function buildMotionPreferenceDirectives(rawPref, isSeries = false){
+    const raw = String(rawPref || '').trim();
+    if (!raw) {
+      return { active: false, raw: '', promptSection: '', aiDirective: '' };
+    }
+    const low = raw.toLowerCase();
+    const hints = [];
+    if (/static|locked[s-]*off|statis|diam/.test(low)) {
+      hints.push('Static / Locked-off camera: maintain a completely stationary camera and fixed composition.');
+    }
+    if (/slows*pan|pans*left|pans*right|pan/.test(low)) {
+      hints.push('Slow Pan: execute a smooth, gradual horizontal camera pan.');
+    }
+    if (/slows*tilt|tilts*up|tilts*down|tilt/.test(low)) {
+      hints.push('Slow Tilt: execute a smooth, gradual vertical camera tilt.');
+    }
+    if (/zooms*in/.test(low)) {
+      hints.push('Gentle Zoom In: apply a slow, subtle optical zoom inward without jarring focal shifts.');
+    } else if (/zooms*out/.test(low)) {
+      hints.push('Gentle Zoom Out: apply a slow, subtle optical zoom outward while keeping framing balanced.');
+    } else if (/gentles*zoom|zoom/.test(low)) {
+      hints.push('Gentle Zoom: apply a subtle, controlled gradual zoom.');
+    }
+    if (/dolly|maju|mundur/.test(low)) {
+      hints.push('Smooth Dolly Movement: perform a smooth, stabilized physical forward or backward camera glide.');
+    }
+    if (/subtle|halus|lembut|minimal|rendah/.test(low)) {
+      hints.push('Subtle Camera Movement: keep camera motion intensity very low, natural, and unobtrusive.');
+    }
+    if (/seamlesss*loop|loop|siklik/.test(low)) {
+      hints.push('Seamless Loop Continuity: design smooth cyclic motion so start and end frames connect seamlessly and return naturally to the initial visual state.');
+    }
+    if (!hints.length) {
+      hints.push('Follow user camera movement preference accurately: ' + raw);
+    }
+
+    const consistencyRule = 'Preserve original composition, subject placement, perspective, framing, and object arrangement without unrequested focal length changes. Avoid excessive or unnatural camera movement.';
+    const seriesRule = isSeries ? ' Apply this camera movement preference consistently across all variations in this series while keeping each scene concept distinct.' : '';
+
+    const promptSection = [
+      'User Camera Motion Preference: "' + raw + '"',
+      ...hints,
+      consistencyRule + seriesRule
+    ].join('\n');
+
+    const aiDirective = '\n\nUSER CAMERA MOTION PREFERENCE (V2.1.0): "' + raw + '". ' + hints.join(' ') + ' ' + consistencyRule + seriesRule + ' Incorporate this into Video / Stock Footage feasibility evaluation, concept recommendations, and every generated prompt without altering existing trend, commercial, competition, or internal scores.';
+
+    return {
+      active: true,
+      raw,
+      hints,
+      promptSection,
+      aiDirective
+    };
+  }
+  window.buildMotionPreferenceDirectives = buildMotionPreferenceDirectives;
+
+  // ==========================================
+  // V2.2.0 ADVANCED REAL-WORLD PHOTOREALISM ENGINE (SIX-IN-ONE)
+  // ==========================================
+  function detectRealismNiche(text = '', weatherResolved = ''){
+    const t = String(text || '').toLowerCase();
+    const w = String(weatherResolved || '').toLowerCase();
+    if (/rain|storm|fog|mist|wind|snow|cloud|drizzle|thunderstorm/.test(t) || (w && w !== 'clear weather')) return 'weather_atmosphere';
+    if (/food|coffee|latte|tea|chef|culinary|bread|fruit|salad|soup|dish|drink|beverage|pastry|kitchen|restaurant/.test(t)) return 'food_beverage';
+    if (/doctor|patient|people|person|family|coworker|athlete|fitness|lifestyle|portrait|walking|remote\s*work|team/.test(t)) return 'human_lifestyle';
+    if (/building|architecture|interior|bridge|facade|concrete|urban|city|house|apartment|street/.test(t)) return 'architecture';
+    if (/factory|solar|drone|turbine|warehouse|construction|laboratory|machine|industrial|engineer|robotics/.test(t)) return 'industry_technology';
+    if (/forest|waterfall|mountain|river|ocean|meadow|valley|cliff|pine|jungle|beach|sunset|sunrise|nature|landscape/.test(t)) return 'nature_landscape';
+    return 'general_realworld';
+  }
+
+  // Adaptive Reference Sub-context Detector (Documentary Style without forcing unrelated elements)
+  function detectDocumentarySubcontext(text = '', weatherResolved = ''){
+    const t = String(text || '').toLowerCase();
+    const w = String(weatherResolved || '').toLowerCase();
+    if (/waterfall|cascade/.test(t)) return 'waterfall';
+    if (/rainstorm|downpour|heavy rain|rain|thunderstorm|storm/.test(t) || /rain|storm/.test(w)) return 'rainstorm';
+    if (/river|stream|creek|brook|riverbank/.test(t)) return 'river';
+    if (/agriculture|farm|crop|harvest|wheat|rice|paddy|orchard|soil|field/.test(t)) return 'agriculture';
+    if (/mountain|peak|ridge|alpine|cliff|valley/.test(t)) return 'mountain';
+    if (/forest|rainforest|jungle|woods|pine|foliage|moss/.test(t)) return 'forest';
+    return 'general';
+  }
+
+  // ENGINE 1 — Micro-Detail & Organic Imperfection Engine
+  function buildMicroDetailEngine(niche, t = '', docSub = 'general'){
+    const nicheProfiles = {
+      nature_landscape: 'Nature & Landscape Realism: authentic irregular bark, varied leaf sizes and veins, fractured rock pores and non-uniform weathered stones, natural soil variation, realistic atmospheric depth, and true-to-life greens and earth tones (no over-saturated greenery).',
+      weather_atmosphere: 'Weather & Atmosphere Realism: physically grounded precipitation, natural wet-surface darkening and reflections, organic fog or mist density gradients, diffused overcast natural daylight, and non-uniform environmental textures.',
+      food_beverage: 'Food & Beverage Realism: authentic culinary micro-textures (natural crumb, moisture, condensation, organic glaze irregularities), subtle plating asymmetry, natural soft window or studio lighting, and true natural food colors without artificial oversaturation.',
+      human_lifestyle: 'Human Lifestyle Realism: natural human posture and candid movement, authentic skin texture with subtle natural pores, fine hair strands, and fabric creases (no plastic smoothing), anatomically accurate proportions, and genuine environmental light.',
+      architecture: 'Architecture Realism: authentic construction materials (weathered concrete, natural wood grain, brushed metal, subtle surface wear, realistic glass reflections), accurate linear perspective, and physically plausible sun/sky shadows.',
+      industry_technology: 'Industry & Technology Realism: accurate matte and metallic material properties, subtle real-world surface wear and micro-scratches, realistic mechanical tolerances, and authentic industrial or workplace lighting.',
+      general_realworld: 'Real-World Photographic Realism: authentic non-uniform material textures, subtle organic surface imperfections, natural asymmetry, physically plausible shadows and reflections, and natural white balance.'
+    };
+    const subExtras = {
+      waterfall: ' Wet moss-covered rocks and naturally weathered stones show irregular organic textures while water exhibits natural transparency and reflections.',
+      rainstorm: ' Wet foliage carries realistic water droplets and damp riverbank or ground surfaces reflect soft overcast daylight.',
+      river: ' Riverbank soil and weathered stones show irregular organic textures while river water maintains natural transparency, refractions, and reflections.',
+      forest: ' Non-uniform forest vegetation with distinct leaf veins and layered spatial depth (textured foreground, clear midground, atmospheric forest background).',
+      agriculture: ' Varied crop textures, organic leaf variation, and realistic soil moisture without forced forest or river elements.',
+      mountain: ' Weathered rock strata, natural terrain irregularities, and layered atmospheric mountain depth.'
+    };
+    const extraWater = (!subExtras[docSub] && /water|river|ocean|waterfall|lake|stream/.test(t))
+      ? ' Water exhibits realistic transparency gradients, natural surface micro-ripples, and organic turbulence.'
+      : (subExtras[docSub] || '');
+    return (nicheProfiles[niche] || nicheProfiles.general_realworld) + extraWater;
+  }
+
+  // ENGINE 2 — Advanced Physical Simulation Engine (VIDEO / FOOTAGE only)
+  function buildPhysicalSimulationEngine(niche, t = '', weatherResolved = ''){
+    const w = String(weatherResolved || '').toLowerCase();
+    const parts = [];
+    if (/water|rain|river|ocean|waterfall|wave|splash|droplet|liquid|pour|stream|lake|sea/.test(t) || /rain|storm/.test(w)) {
+      parts.push('Fluid Dynamics: continuous gravity-driven water flow as real liquid (not animated texture), natural surface turbulence, irregular rain impact patterns, realistic water displacement and refractions, physically plausible splashes on rock impact, and puddle ripples.');
+    }
+    if (/wind|storm|tree|trees|leaf|leaves|grass|forest|jungle|pine|rain|fog|mist|cloud|flag|hair|fabric/.test(t) || (w && w !== 'clear weather')) {
+      parts.push('Wind & Force Dynamics: variable wind force with realistic object resistance, natural acceleration and deceleration, flexible branch bending, water droplets dripping from wet leaves, while stationary stones and moss remain stable.');
+    }
+    if (!parts.length) {
+      parts.push('Physical Simulation: physically plausible cause-and-effect motion with realistic gravity, object weight, material resistance, and coherent environmental force interaction.');
+    }
+    return parts.join(' ');
+  }
+
+  // ENGINE 3 — Dynamic Environmental Motion Engine (VIDEO / FOOTAGE only)
+  function buildDynamicMotionEngine(niche, t = '', weatherResolved = ''){
+    const w = String(weatherResolved || '').toLowerCase();
+    const parts = [];
+    if (/tree|trees|leaf|leaves|grass|forest|jungle|pine|plant|flower|foliage|branch|rainforest/.test(t)) {
+      parts.push('Vegetation Dynamics: independent branch and leaf movement with varied amplitudes by size, weight, and flexibility—non-synchronized organic motion without mechanical loops.');
+    }
+    if (/fog|mist|smoke|steam|cloud|rain|wind|snow|dust|atmosphere/.test(t) || (w && w !== 'clear weather')) {
+      parts.push('Atmospheric Dynamics: natural volumetric scattering, continuous fog or mist drift, organic density variations, and wind-consistent cloud and precipitation movement.');
+    }
+    if (/water|river|ocean|waterfall|wave|stream|lake|puddle|rain/.test(t) || /rain|storm/.test(w)) {
+      parts.push('Water Motion: continuous gravity-aligned flow, natural surface ripples, and variable turbulence without jerky or looped animation.');
+    }
+    if (!parts.length) {
+      parts.push('Dynamic Environmental Motion: subtle, continuous organic movement only on naturally mobile elements while keeping rigid structures stationary.');
+    }
+    return parts.join(' ');
+  }
+
+  // ENGINE 4 — Real Camera Optical Simulation Engine
+  function buildCameraOpticalEngine(isVideoMode = false, isStaticCamera = false, niche = 'general_realworld'){
+    const isDoc = niche === 'nature_landscape' || niche === 'weather_atmosphere';
+    const docLighting = isDoc
+      ? ' Natural Documentary Lighting & Spatial Depth: soft overcast or natural daylight, authentic humidity and atmospheric depth, selective optical focus across foreground, midground, and background (never uniform sharpness everywhere), and zero excessive volumetric glow, HDR, or dramatic color grading.'
+      : '';
+    const optical = 'Camera & Color Science: captured as if by a real camera with realistic observational framing, realistic lens rendering, natural optical depth of field, plausible focal perspective, natural exposure highlight retention, shadow detail, consistent white balance, natural tonal transitions, and zero CGI, 3D-render, plastic texture, or artificial color-grading bias (avoid unmotivated grain, lens flare, or chromatic aberration).' + docLighting;
+    if (!isVideoMode) return optical;
+    const camBehavior = isStaticCamera
+      ? 'Camera Behavior: realistic locked-off static camera with zero unintended zoom, pan, or perspective shift while environmental elements move naturally.'
+      : 'Video Motion Realism: natural camera movement cadence, plausible shutter motion blur, consistent exposure, and smooth frame-to-frame perspective continuity.';
+    return optical + ' ' + camBehavior;
+  }
+
+  // ENGINE 5 — Temporal Consistency Engine (VIDEO / FOOTAGE only)
+  function buildTemporalConsistencyEngine(){
+    return 'Temporal & Scene Consistency: maintain stable object geometry, size, relative position, and material textures from first frame to last; keep consistent light direction, shadow placement, continuous water flow, atmospheric density, and foreground-midground-background integrity with zero sudden morphing, teleportation, texture shifting, or artificial motion loops.';
+  }
+
+  // ENGINE 6 — AI Visual Realism Evaluator & Automatic Prompt Refiner
+  function evaluateRealismPrompt(promptText = '', ctx = {}){
+    const txt = String(promptText || '');
+    const lower = txt.toLowerCase();
+    const isVideoMode = Boolean(ctx.isVideo || ctx.isFootage);
+    const isStaticCamera = Boolean(ctx.isStaticCamera);
+    const weather = String(ctx.weatherResolved || '').toLowerCase();
+    const conflicts = [];
+    const recommendations = [];
+
+    // Conflict Detection
+    if (isStaticCamera && /\b(panning|tracking shot|dolly|zoom in|zoom out|handheld shake|camera orbits)\b/i.test(txt)) {
+      conflicts.push('Static camera conflict: prompt contains moving-camera terms while static camera is selected.');
+    }
+    if (!isVideoMode && /\b(temporal consistency|frame-to-frame|motion blur|shutter cadence|video motion)\b/i.test(txt)) {
+      conflicts.push('Format conflict: video motion directives present on a still IMAGE target.');
+    }
+    if (/heavy rain|storm|downpour/.test(lower + ' ' + weather) && /\b(completely dry|bone dry|arid dry)\b/i.test(txt)) {
+      conflicts.push('Weather-surface conflict: heavy rain paired with dry ground.');
+    }
+    if (/strong wind|gale|storm/.test(lower + ' ' + weather) && /\b(completely still|motionless trees|frozen leaves)\b/i.test(txt)) {
+      conflicts.push('Wind-vegetation conflict: strong wind paired with motionless vegetation.');
+    }
+    if (/waterfall/.test(lower) && !/gravity|flow|cascade|splash|falling/.test(lower)) {
+      conflicts.push('Waterfall physics gap: waterfall lacks gravity-driven flow or splash cues.');
+    }
+    if (/thick fog|dense fog|heavy mist/.test(lower + ' ' + weather) && /\b(razor-sharp distant|crystal clear far background)\b/i.test(txt)) {
+      conflicts.push('Atmospheric depth conflict: dense fog paired with crystal-clear distant background.');
+    }
+
+    // Weighted Score (100% total)
+    const hasTexture = /texture|grain|bark|pores|crumb|weathered|material|surface/.test(lower);
+    const hasImperfection = /imperfection|irregular|asymmetry|non-uniform|wear|organic|no plastic/.test(lower);
+    const hasLightingOptics = /lighting|shadow|white balance|optical|lens|exposure|depth of field|tonal/.test(lower);
+    const hasPhysics = isVideoMode ? /gravity|fluid|turbulence|splash|wind|force|resistance|cause-and-effect/.test(lower) : true;
+    const hasEnvMotion = isVideoMode ? /motion|movement|drift|flow|ripple|foliage|vegetation|non-synchronized/.test(lower) : true;
+    const hasTemporal = isVideoMode ? /temporal|first frame|consistency|continuity|morphing|stable/.test(lower) : true;
+    const hasAuthenticity = /real camera|zero cgi|authenticity|photographic|real-world/.test(lower) && conflicts.length === 0;
+
+    let score = 0;
+    if (hasTexture) score += 15; else recommendations.push('Add specific material and surface texture cues.');
+    if (hasImperfection) score += 10; else recommendations.push('Add subtle organic imperfections to avoid synthetic smoothness.');
+    if (hasLightingOptics) score += 15; else recommendations.push('Clarify natural lighting, exposure, and lens optical behavior.');
+    if (hasPhysics) score += 15; else recommendations.push('Describe physical cause-and-effect behavior for moving elements.');
+    if (hasEnvMotion) score += 15; else recommendations.push('Specify natural environmental motion diversity.');
+    if (hasTemporal) score += 15; else recommendations.push('Include frame-to-frame temporal and lighting consistency.');
+    if (hasAuthenticity) score += 15; else recommendations.push('Resolve scene conflicts and reinforce real-camera authenticity.');
+
+    let band = 'Requires Prompt Refinement';
+    if (score >= 90) band = 'Excellent Prompt Readiness';
+    else if (score >= 80) band = 'Very Good';
+    else if (score >= 70) band = 'Good, minor refinement recommended';
+    else if (score >= 60) band = 'Needs Improvement';
+
+    return {
+      score,
+      band,
+      conflicts,
+      recommendations,
+      scopeNote: 'Evaluates prompt instruction readiness only; actual AI visual output requires visual inspection of rendered media.'
+    };
+  }
+
+  function refineRealismPrompt(promptText = '', ctx = {}){
+    let refined = String(promptText || '');
+    const isVideoMode = Boolean(ctx.isVideo || ctx.isFootage);
+    const isStaticCamera = Boolean(ctx.isStaticCamera);
+
+    // Strip redundant buzzword spam without meaningful visual info
+    refined = refined.replace(/\b(ultra-realistic|hyperrealistic|8k resolution|8k uhd|masterpiece|award-winning)\b,?\s*/gi, '');
+    if (isStaticCamera) {
+      refined = refined.replace(/\b(slowly panning|gentle camera pan|subtle zoom in|dynamic tracking shot)\b/gi, 'locked-off static framing');
+    }
+    if (!isVideoMode) {
+      refined = refined.replace(/\b(smooth frame-to-frame continuity|temporal consistency)\b/gi, 'natural still-frame clarity');
+    }
+    const evalResult = evaluateRealismPrompt(refined, ctx);
+    return { refinedPrompt: refined.replace(/\s{3,}/g, ' ').trim(), evaluation: evalResult };
+  }
+
+  function buildRealWorldPhotorealismDirectives(opts = {}){
+    const {
+      text = '',
+      isPhoto = false,
+      isFootage = false,
+      isVideo = false,
+      isVector = false,
+      is3D = false,
+      weatherResolved = '',
+      isStaticCamera = false
+    } = opts;
+
+    // Never force photographic realism onto pure Vector Illustrations or stylized 3D assets
+    if (isVector || is3D || (!isPhoto && !isFootage && !isVideo)) {
+      return { active: false, niche: 'non_photographic', promptSection: '', aiDirective: '', evaluation: null };
+    }
+
+    const niche = detectRealismNiche(text, weatherResolved);
+    const docSub = detectDocumentarySubcontext(text, weatherResolved);
+    const t = String(text || '').toLowerCase();
+    const isVideoMode = Boolean(isFootage || isVideo);
+    const blocks = [];
+
+    // Engine 1: Micro-Detail & Organic Imperfection (with Adaptive Reference Sub-context)
+    blocks.push(buildMicroDetailEngine(niche, t, docSub));
+
+    // Engine 4: Real Camera Optical Simulation & Natural Documentary Lighting/Depth
+    blocks.push(buildCameraOpticalEngine(isVideoMode, isStaticCamera, niche));
+
+    // Engines 2, 3, 5: Strictly for VIDEO / FOOTAGE
+    if (isVideoMode) {
+      blocks.push(buildPhysicalSimulationEngine(niche, t, weatherResolved));
+      blocks.push(buildDynamicMotionEngine(niche, t, weatherResolved));
+      blocks.push(buildTemporalConsistencyEngine());
+    }
+
+    const rawSection = blocks.join('\n');
+    const { refinedPrompt, evaluation } = refineRealismPrompt(rawSection, { isVideo: isVideoMode, isFootage, isStaticCamera, weatherResolved });
+    const aiDirective = '\n\nREAL-WORLD PHOTOREALISM ENGINE (V2.2.0 — ' + niche.toUpperCase() + '): ' + blocks.join(' ') + ' Prioritize real-camera documentary/commercial authenticity over synthetic CGI polish.';
+
+    return { active: true, niche, promptSection: refinedPrompt, aiDirective, evaluation };
+  }
+
+  window.detectRealismNiche = detectRealismNiche;
+  window.buildRealWorldPhotorealismDirectives = buildRealWorldPhotorealismDirectives;
+  window.evaluateRealismPrompt = evaluateRealismPrompt;
+  window.refineRealismPrompt = refineRealismPrompt;
 
   function buildDynamicV170Prompt(item, assetProfile, formatInfo, rawAsset) {
     const rawConcept = item?.niche || item?.idea || item?.title || item?.keyword || 'commercial stock visual concept';
@@ -5801,6 +6413,41 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
       techBody = techBody + '\n\nAudio Negative Constraints (' + audioDir.label + '): ' + audioDir.negativeInstruction + '.';
     }
 
+    // V2.2.0 Cuaca & Atmosfer (Weather & Atmosphere) — strictly Video / Stock Footage + POV + Video
+    let weatherSection = '';
+    const wCtx = activeTabCtx === 'series' ? 'series' : 'research';
+    if (isWeatherAtmosphereActive(rawAsset, activeSubtype, formatInfo?.key)) {
+      const wChoice = item?.weatherAtmosphere !== undefined ? item.weatherAtmosphere : ($(wCtx === 'series' ? 'seriesWeatherAtmosphere' : 'researchWeatherAtmosphere')?.value || V220_WEATHER_OPTIONS[0]);
+      const wCustom = item?.customWeather !== undefined ? item.customWeather : ($(wCtx === 'series' ? 'seriesCustomWeather' : 'researchCustomWeather')?.value || '');
+      const wDir = buildWeatherAtmosphereDirectives(wChoice, wCustom, itemTitle + ' ' + conceptA + ' ' + commercialContext);
+      weatherSection = wDir.visualDirective;
+    }
+
+    // V2.1.0 Preferensi Gerak (Opsional) — strictly MP4 / MOV only
+    let motionPrefSection = '';
+    let mpDir = { active: false, raw: '' };
+    const mpCtx = activeTabCtx === 'series' ? 'series' : 'research';
+    if (isMotionPrefFormatActive(formatInfo?.key)) {
+      const rawMotionPref = item?.motionPreference !== undefined ? item.motionPreference : ($(mpCtx === 'series' ? 'seriesMotionPref' : 'researchMotionPref')?.value || '');
+      mpDir = buildMotionPreferenceDirectives(rawMotionPref, mpCtx === 'series');
+      if (mpDir.active) {
+        motionPrefSection = mpDir.promptSection;
+      }
+    }
+
+    // V2.2.0 Real-World Photorealism Engine
+    const mpStatic = mpDir.active && /static|locked[\s-]*off|statis|diam/i.test(mpDir.raw);
+    const prDir = buildRealWorldPhotorealismDirectives({
+      text: itemTitle + ' ' + conceptA + ' ' + commercialContext,
+      isPhoto,
+      isFootage,
+      isVideo,
+      isVector,
+      is3D,
+      weatherResolved: weatherSection,
+      isStaticCamera: mpStatic
+    });
+
     // 7. FINAL QUALITY STANDARD
     const assetPackName = isIconOrSet ? 'vector icon pack' : (category === 'vector_illustration' ? 'vector illustration' : (isPhoto ? 'commercial photograph' : (isFootage ? 'commercial footage clip' : (is3D ? '3D volumetric asset' : (isPattern ? 'seamless pattern tile' : (isInfographic ? 'infographic kit' : 'commercial stock asset'))))));
     const finalQuality = 'The final result must look like a professionally art-directed commercial stock ' + assetPackName + ', suitable for licensing and distribution on Adobe Stock, Shutterstock, and other professional stock asset marketplaces.';
@@ -5817,12 +6464,26 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
       commBody,
       techHeader,
       techBody,
+      ...(prDir.active ? ['**REAL-WORLD PHOTOREALISM & PHYSICAL BEHAVIOR**', prDir.promptSection] : []),
+      ...(weatherSection ? ['**WEATHER AND ATMOSPHERE DIRECTION**', weatherSection] : []),
+      ...(motionPrefSection ? ['**CAMERA MOTION PREFERENCE**', motionPrefSection] : []),
       ...(audioSection ? ['**AUDIO AND SOUND DESIGN DIRECTION**', audioSection] : []),
       '**FINAL QUALITY STANDARD**',
       finalQuality
     ];
 
-    return parts.join('\n\n').trim();
+    const rawOut = parts.join('\n\n').trim();
+    if (prDir.active) {
+      const evaluated = refineRealismPrompt(rawOut, {
+        isVideo: isFootage || isVideo,
+        isFootage,
+        isStaticCamera: mpStatic,
+        weatherResolved: weatherSection
+      });
+      window.__v220LastRealismEvaluation = evaluated.evaluation;
+      return evaluated.refinedPrompt;
+    }
+    return rawOut;
   }
 
   function buildUniversalVectorPrompt(item, assetProfile, formatInfo){
@@ -5896,11 +6557,38 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
             p += `\n\nPOV SUBJECT VISIBILITY CONTROL (V1.9.0): Selected Mode = ${visDir.label}. ${visDir.mainInstruction} Enforce across Main Prompt, Negative Prompt (${visDir.negativeInstruction}), and every generated variation/series without exception.`;
           }
         }
+        if (isWeatherAtmosphereActive(asset, subtype, fmt)) {
+          const wChoiceBase = $(ctx === 'series' ? 'seriesWeatherAtmosphere' : 'researchWeatherAtmosphere')?.value || V220_WEATHER_OPTIONS[0];
+          const wCustomBase = $(ctx === 'series' ? 'seriesCustomWeather' : 'researchCustomWeather')?.value || '';
+          const wDirBase = buildWeatherAtmosphereDirectives(wChoiceBase, wCustomBase, topic);
+          p += wDirBase.aiDirective;
+        }
+        if (isMotionPrefFormatActive(fmt)) {
+          const mpVal = $(ctx === 'series' ? 'seriesMotionPref' : 'researchMotionPref')?.value || '';
+          const mpBaseDir = buildMotionPreferenceDirectives(mpVal, ctx === 'series');
+          if (mpBaseDir.active) {
+            p += mpBaseDir.aiDirective;
+          }
+        }
         if (isAudioControlActive(asset)) {
           const audioCfg = AUDIO_CONTROL_TAB_CONFIG[ctx];
           const audioChoice = $(audioCfg?.audioId)?.value || AUDIO_CONTROL_OPTIONS[0];
           const audioDir = buildAudioControlDirectives(audioChoice, topic);
           p += `\n\nAUDIO CONTROL RULE (V1.9.0): Selected Mode = ${audioDir.label}. ${audioDir.mainInstruction} Negative Prompt music exclusions: ${audioDir.negativeInstruction}. Apply consistently across Main Prompt, Negative Prompt, and every variation/series.`;
+        }
+        const normAssetPr = window.normalizeAssetType ? window.normalizeAssetType(asset) : String(asset || '');
+        const isPhotoPr = normAssetPr === 'Photo' || normAssetPr === 'People / Lifestyle';
+        const isVidPr = normAssetPr === 'Video / Stock Footage' || normAssetPr === 'Motion Graphics / Animation' || isMotionPrefFormatActive(fmt);
+        if (isPhotoPr || isVidPr) {
+          const prBase = buildRealWorldPhotorealismDirectives({
+            text: topic,
+            isPhoto: isPhotoPr && !isVidPr,
+            isFootage: isVidPr,
+            isVideo: isVidPr,
+            isVector: false,
+            is3D: false
+          });
+          if (prBase.active) p += prBase.aiDirective;
         }
       } catch(_) {}
       return p;
@@ -6071,6 +6759,10 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
       const activeFmt = (window.v157SelectedTargetFormat ? window.v157SelectedTargetFormat(activeCtx) : '') || 'Auto';
       const povVisActive = isPovSubjectVisibilityActive(asset, normSub, activeFmt);
       const activePovVis = povVisActive ? ($(POV_VISIBILITY_TAB_CONFIG[activeCtx]?.visId)?.value || POV_VISIBILITY_OPTIONS[0]) : '';
+      const weatherActive = isWeatherAtmosphereActive(asset, normSub, activeFmt);
+      const activeWeather = weatherActive ? ($(activeCtx === 'series' ? 'seriesWeatherAtmosphere' : 'researchWeatherAtmosphere')?.value || V220_WEATHER_OPTIONS[0]) : '';
+      const activeCustomWeather = weatherActive ? (($(activeCtx === 'series' ? 'seriesCustomWeather' : 'researchCustomWeather')?.value || '').trim()) : '';
+      const activeMotionPref = isMotionPrefFormatActive(activeFmt) ? ($(activeCtx === 'series' ? 'seriesMotionPref' : 'researchMotionPref')?.value || '').trim() : '';
       const audioActive = isAudioControlActive(asset);
       const activeAudio = audioActive ? ($(AUDIO_CONTROL_TAB_CONFIG[activeCtx]?.audioId)?.value || AUDIO_CONTROL_OPTIONS[0]) : '';
       const patched = (ideas || []).map(item => {
@@ -6078,6 +6770,9 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
         if (!x.subjenis && normSub) x.subjenis = normSub;
         if (povVisActive && !x.povVisibility) x.povVisibility = activePovVis;
         if (audioActive && !x.audioControl) x.audioControl = activeAudio;
+        if (activeMotionPref && x.motionPreference === undefined) x.motionPreference = activeMotionPref;
+        if (weatherActive && x.weatherAtmosphere === undefined) x.weatherAtmosphere = activeWeather;
+        if (weatherActive && activeCustomWeather && x.customWeather === undefined) x.customWeather = activeCustomWeather;
         x.prompt = v170PromptBuilder(x, asset);
         return x;
       });
@@ -6090,12 +6785,15 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
   // Setup V1.7.0 hooks
   setVersion170();
   bindSeriesDurationControls();
+  bindMotionPrefControls();
+  bindWeatherAtmosphereControls();
   decorateCopyPromptButtons();
   const prevApplyLang = window.applyLanguage;
   window.applyLanguage = function(){
     try { if (typeof prevApplyLang === 'function') prevApplyLang.apply(this, arguments); } catch(_) {}
     setVersion170();
     bindSeriesDurationControls();
+  bindMotionPrefControls();
     decorateCopyPromptButtons();
   };
 
@@ -6103,6 +6801,7 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
     tab.addEventListener('click', () => {
       setTimeout(() => {
         bindSeriesDurationControls();
+  bindMotionPrefControls();
         decorateCopyPromptButtons();
       }, 40);
     });
@@ -6112,4 +6811,406 @@ return seeds.slice(0,effectiveCount).map((s,i)=>decorateItem157({niche:localSuff
 })();
 </script>
 
+<script>
+/* ==========================================================
+   STOCK SEO TREND RESEARCH V2.1.0
+   PATCH ONLY: IMAGE TO PROMPT & DEEP VISUAL ANALYZER
+   ========================================================== */
+(function(){
+  'use strict';
+
+  const v210State = {
+    file: null,
+    meta: null,
+    result: null,
+    originalPrompt: '',
+    detailsVisible: true
+  };
+
+  function gcd(a, b){ return b ? gcd(b, a % b) : a; }
+
+  function computeAspectInfo(w, h){
+    if (!w || !h) return { ratio: '—', orientation: '—' };
+    const d = gcd(w, h);
+    const rw = Math.round(w / d);
+    const rh = Math.round(h / d);
+    const ratioStr = (rw <= 32 && rh <= 32) ? (rw + ':' + rh) : ((w / h).toFixed(2) + ':1');
+    const orientation = w > h ? 'Landscape' : (h > w ? 'Portrait' : 'Square');
+    return { ratio: ratioStr, orientation };
+  }
+
+  function formatBytes(bytes){
+    if (!bytes) return '0 B';
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+  }
+
+  function buildV210DeepVisualPrompt(notes, meta){
+    const extra = String(notes || '').trim();
+    const metaInfo = meta ? `File: ${meta.name}, Resolution: ${meta.width}x${meta.height}px, Aspect Ratio: ${meta.ratio}, Orientation: ${meta.orientation}.` : '';
+    return `Perform a comprehensive, deep visual analysis and Image-to-Prompt reconstruction of the supplied image.
+${metaInfo}
+${extra ? 'Additional User Instructions: ' + extra : ''}
+
+STRICT ANALYSIS & RECONSTRUCTION RULES:
+1. Analyze ONLY what is genuinely visible in the image. Never invent EXIF data, camera brand/model, or unseen objects.
+2. SOCIAL MEDIA SCREENSHOT DETECTION & UI SEPARATION:
+   - Detect whether this image is a screenshot from TikTok, Instagram Reels, YouTube Shorts, Facebook, Pinterest, or another platform.
+   - Identify UI elements separately (device status bar, navigation icons, search icon, account name/avatar, Follow button, caption, hashtags, like/comment/share counts, platform watermark).
+   - Separate SOCIAL MEDIA UI from MAIN VISUAL CONTENT.
+   - If the screenshot contains multiple images, thumbnails, or collage panels, identify each area separately and prioritize the dominant main visual content (or user-specified area).
+   - NEVER include social media UI elements or UI OCR text inside "image_to_prompt" unless explicitly requested.
+3. OCR & TEXT RECOGNITION:
+   - Extract visible text with its language and role (UI / Caption / Hashtag / In-Scene Visual Text).
+   - Only preserve clearly legible in-scene visual text inside "image_to_prompt" if it is part of the actual physical/artistic scene.
+4. VISUAL STYLE FIDELITY & REAL-WORLD MATERIAL, LIGHTING & AUTHENTICITY FIDELITY:
+   - Never convert photography into illustration or illustration into photography. Preserve exact medium and artistic direction.
+   - Analyze genuine material textures (organic leaf veins, weathered stone, water transparency, skin/fabric grain), natural vs artificial lighting (soft overcast daylight vs synthetic HDR/volumetric glow), spatial depth focus variation, environmental relationships, and photographic/optical characteristics.
+   - Detect any indicators of CGI, 3D rendering, digital illustration, or artificial/synthetic polish (e.g., overly smooth surfaces, synthetic reflections, unnatural symmetry); never conclude an image is a real photograph or determine its origin solely based on its surface appearance.
+   - Provide actionable realism improvement recommendations in "deep_analysis_id.visual_style" or "deep_analysis_id.texture_and_detail" based strictly on observed visual findings.
+   - Reconstruct ONLY what is genuinely visible without adding unrequested cinematic bloom or synthetic CGI polish; if the reference itself is CGI/illustration, preserve that exact medium honestly without claiming it is a real photograph.
+5. LANGUAGE RULES:
+   - Write ALL analysis fields in natural, clear, detailed Bahasa Indonesia.
+   - Write ONLY "image_to_prompt" in detailed, specific English.
+6. NEGATIVE PROMPT PROHIBITION:
+   - NEVER generate or include any Negative Prompt anywhere.
+
+Return ONLY valid JSON matching this exact structure:
+{
+  "image_info": {
+    "image_type": "Photography | Illustration | Digital Artwork | Vector Preview | 3D Render | Social Media Screenshot | Other",
+    "visual_category": "kategori visual spesifik dalam Bahasa Indonesia",
+    "is_screenshot": false,
+    "ui_detected": false
+  },
+  "visual_summary_id": "Ringkasan visual keseluruhan gambar secara mendalam dalam Bahasa Indonesia",
+  "subject_and_objects": {
+    "main_subject": "Subjek utama",
+    "supporting_subjects": ["Subjek/objek pendukung"],
+    "key_object_count": "Perkiraan jumlah objek penting",
+    "subject_activity_or_state": "Aktivitas atau kondisi subjek",
+    "visual_location_and_environment": "Lingkungan dan lokasi visual berdasarkan petunjuk terlihat",
+    "object_relationships": "Hubungan spasial dan interaksi antarobjek",
+    "overall_characteristics": "Karakteristik keseluruhan gambar"
+  },
+  "deep_analysis_id": {
+    "subject_analysis": "Bentuk, ukuran, karakteristik visual, posisi dalam frame, arah hadap/orientasi, pose, aktivitas, interaksi dengan objek lain, detail fisik/material, hubungan dengan lingkungan",
+    "environment_layers": {
+      "foreground": "Objek di bagian depan, vegetasi/tekstur permukaan, elemen pembingkai",
+      "midground": "Subjek utama & pendukung, bangunan/lingkungan sekitar, aktivitas",
+      "background": "Elemen jauh (pegunungan, hutan, langit, bangunan), kedalaman lingkungan, atmosfer"
+    },
+    "composition_and_spatial": "Penempatan subjek, rule of thirds, leading lines, negative space, foreground framing, keseimbangan, proporsi/skala, jarak antarobjek, perspektif, kedalaman ruang, distribusi elemen",
+    "lighting": "Sumber cahaya, arah cahaya, intensitas, soft/hard light, natural/artificial, bayangan & highlight, kontras, distribusi cahaya, white balance, kondisi lingkungan",
+    "color": "Warna dominan, color palette, saturasi, kontras warna, tone, color grading, distribusi warna antarobjek",
+    "visual_style": "Gaya fotografi/ilustrasi, tingkat realisme, artistic direction, mood & atmosfer, estetika, teknik visual (dokumenter/cinematic/editorial/commercial/dll)",
+    "camera_technical": "Camera shot, camera angle, camera perspective, perkiraan focal length berdasarkan perspektif, depth of field, karakteristik fokus, ketajaman, motion blur jika terlihat (atau teknik ilustrasi jika bukan foto; tanpa mengarang EXIF/merek kamera)",
+    "texture_and_detail": "Tekstur permukaan, material objek, pola/bentuk, refleksi, transparansi, detail lingkungan & atmosfer"
+  },
+  "screenshot_detection": {
+    "is_screenshot": false,
+    "platform": "TikTok | Instagram Reels | YouTube Shorts | Facebook | Pinterest | Lainnya | Bukan Screenshot",
+    "main_content_area": "Penjelasan area konten visual utama",
+    "multiple_images_detected": false,
+    "multiple_images_note": "Catatan jika terdapat beberapa gambar/kolase/thumbnail atau kosongkan jika tunggal",
+    "ui_elements_detected": ["Daftar elemen UI jika ada"],
+    "ocr_extracted_text": [
+      { "text": "Teks terlihat", "language": "Bahasa", "role": "UI | Caption | Hashtag | In-Scene Visual Text", "included_in_prompt": false }
+    ],
+    "excluded_from_prompt": ["Daftar elemen UI/teks yang dikecualikan dari prompt"]
+  },
+  "output_characteristics": {
+    "visual_type": "Jenis visual",
+    "aspect_ratio": "${meta?.ratio || 'Original'}",
+    "orientation": "${meta?.orientation || 'Original'}",
+    "visual_style": "Gaya visual utama",
+    "composition_summary": "Ringkasan karakteristik komposisi",
+    "lighting_summary": "Ringkasan karakteristik pencahayaan"
+  },
+  "image_to_prompt": "One cohesive, richly detailed English AI image generation prompt reconstructing ONLY the main visual content (covering main subject, subject characteristics, position, activity, environment, foreground/midground/background, spatial relationships, composition, camera angle, perspective, lighting, color palette, visual style, mood and atmosphere, textures and fine details, photography/illustration characteristics, and aspect ratio). Strictly English. No social media UI, no negative prompt."
+}`;
+  }
+
+  function renderV210Result(d, meta){
+    v210State.result = d;
+    const info = d.image_info || {};
+    const subj = d.subject_and_objects || {};
+    const deep = d.deep_analysis_id || {};
+    const layers = deep.environment_layers || {};
+    const scr = d.screenshot_detection || {};
+    const outC = d.output_characteristics || {};
+    const promptText = String(d.image_to_prompt || '').replace(/\n?\s*Negative\s*Prompt\s*:?[\s\S]*/i, '').trim();
+    v210State.originalPrompt = promptText;
+
+    const isScr = Boolean(scr.is_screenshot || info.is_screenshot);
+    const uiDet = Boolean(info.ui_detected || (Array.isArray(scr.ui_elements_detected) && scr.ui_elements_detected.length > 0));
+    const ocrList = Array.isArray(scr.ocr_extracted_text) ? scr.ocr_extracted_text : [];
+
+    const screenshotHtml = isScr ? `
+      <div class="notice" style="border-color:rgba(247,201,72,.35)">
+        <b>Platform Teridentifikasi:</b> ${esc(scr.platform || 'Media Sosial')} &nbsp;•&nbsp;
+        <b>Area Konten Utama:</b> ${esc(scr.main_content_area || 'Area visual utama')}
+        ${scr.multiple_images_detected ? ('<br><b>Deteksi Multi-Gambar:</b> ' + esc(scr.multiple_images_note || 'Terdapat beberapa panel/thumbnail; sistem memprioritaskan gambar utama.')) : ''}
+        <br><b>Elemen UI Terdeteksi:</b> ${esc((scr.ui_elements_detected || []).join(', ') || '—')}
+        <br><b>Dikecualikan dari Prompt:</b> ${esc((scr.excluded_from_prompt || []).join(', ') || 'Seluruh elemen antarmuka UI media sosial')}
+      </div>
+      ${ocrList.length ? ('<div style="margin-top:8px"><b>Teks OCR Terdeteksi:</b><ul style="margin:6px 0 0 18px;padding:0">' + ocrList.map(t => '<li><code>' + esc(t.text || '') + '</code> (' + esc(t.language || '-') + ' — ' + esc(t.role || 'Teks') + ')</li>').join('') + '</ul></div>') : '<div class="mini" style="margin-top:6px">Tidak ada teks signifikan yang diekstrak.</div>'}
+    ` : `<div class="notice"><span class="badge real">GAMBAR VISUAL BIASA</span> Gambar terdeteksi sebagai gambar visual langsung (bukan screenshot antarmuka media sosial).${ocrList.length ? ('<br><b>Teks Visual (OCR):</b> ' + ocrList.map(t => esc(t.text || '')).join(', ')) : ''}</div>`;
+
+    const htmlOut = `
+      <div class="card resultCard" style="margin-top:16px">
+        <div class="sectionTitle">
+          <h3 style="margin:0">A. INFORMASI GAMBAR</h3>
+          <span class="badge ai">DEEP VISUAL ANALYSIS</span>
+        </div>
+        <div class="three" style="margin-top:12px">
+          <div class="micro"><div class="k">Nama File</div><div class="v" style="font-size:13px;word-break:break-all">${esc(meta?.name || '—')}</div></div>
+          <div class="micro"><div class="k">Resolusi & Rasio</div><div class="v" style="font-size:14px">${esc(meta ? (meta.width + ' × ' + meta.height + ' px (' + meta.ratio + ')') : '—')}</div></div>
+          <div class="micro"><div class="k">Orientasi & Jenis</div><div class="v" style="font-size:13px">${esc((meta?.orientation || '—') + ' • ' + (info.image_type || 'Visual'))}</div></div>
+        </div>
+        <div class="savedBar" style="margin-top:10px">
+          <span class="pill">Kategori: <strong>${esc(info.visual_category || '—')}</strong></span>
+          <span class="pill">Deteksi Screenshot: <strong>${isScr ? 'Ya (' + esc(scr.platform || 'Sosial Media') + ')' : 'Tidak (Gambar Biasa)'}</strong></span>
+          <span class="pill">Deteksi UI: <strong>${uiDet ? 'UI Terdeteksi & Dipisahkan' : 'Tidak Ada UI'}</strong></span>
+        </div>
+      </div>
+
+      <div class="card resultCard">
+        <h3>B. RINGKASAN VISUAL</h3>
+        <div class="notice">${esc(d.visual_summary_id || '—')}</div>
+      </div>
+
+      <div class="card resultCard">
+        <h3>C. IDENTIFIKASI SUBJEK DAN OBJEK</h3>
+        <div class="two">
+          <div class="notice">
+            <b>Subjek Utama:</b> ${esc(subj.main_subject || '—')}<br>
+            <b>Subjek Pendukung:</b> ${esc((subj.supporting_subjects || []).join(', ') || '—')}<br>
+            <b>Jumlah Objek Penting:</b> ${esc(String(subj.key_object_count || '—'))}<br>
+            <b>Aktivitas / Kondisi:</b> ${esc(subj.subject_activity_or_state || '—')}
+          </div>
+          <div class="notice">
+            <b>Lingkungan & Lokasi Visual:</b> ${esc(subj.visual_location_and_environment || '—')}<br>
+            <b>Hubungan Antarobjek:</b> ${esc(subj.object_relationships || '—')}<br>
+            <b>Karakteristik Keseluruhan:</b> ${esc(subj.overall_characteristics || '—')}
+          </div>
+        </div>
+      </div>
+
+      <div class="card resultCard">
+        <div class="sectionTitle">
+          <h3 style="margin:0">D. ANALISIS VISUAL MENDALAM</h3>
+          <button type="button" class="sbtn" id="v210ToggleDetailsBtn">${v210State.detailsVisible ? 'Sembunyikan Detail Analisis' : 'Tampilkan Detail Analisis'}</button>
+        </div>
+        <div id="v210DeepDetailsBody" style="margin-top:12px;display:${v210State.detailsVisible ? 'block' : 'none'}">
+          <div class="two">
+            <div class="notice"><b>1. Analisis Subjek:</b><br>${esc(deep.subject_analysis || '—')}</div>
+            <div class="notice"><b>2. Lingkungan (Foreground / Midground / Background):</b><br><b>Foreground:</b> ${esc(layers.foreground || '—')}<br><b>Midground:</b> ${esc(layers.midground || '—')}<br><b>Background:</b> ${esc(layers.background || '—')}</div>
+          </div>
+          <div class="two" style="margin-top:10px">
+            <div class="notice"><b>3. Komposisi & Spatial Relationship:</b><br>${esc(deep.composition_and_spatial || '—')}</div>
+            <div class="notice"><b>4. Pencahayaan:</b><br>${esc(deep.lighting || '—')}</div>
+          </div>
+          <div class="two" style="margin-top:10px">
+            <div class="notice"><b>5. Warna & Tone:</b><br>${esc(deep.color || '—')}</div>
+            <div class="notice"><b>6. Gaya Visual & Atmosfer:</b><br>${esc(deep.visual_style || '—')}</div>
+          </div>
+          <div class="two" style="margin-top:10px">
+            <div class="notice"><b>7. Teknis Kamera & Perspektif:</b><br>${esc(deep.camera_technical || '—')}</div>
+            <div class="notice"><b>8. Tekstur & Detail:</b><br>${esc(deep.texture_and_detail || '—')}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card resultCard">
+        <h3>E. HASIL SCREENSHOT DETECTION & OCR</h3>
+        ${screenshotHtml}
+      </div>
+
+      <div class="card resultCard">
+        <div class="sectionTitle">
+          <h3 style="margin:0">F. IMAGE TO PROMPT (ENGLISH RECONSTRUCTION PROMPT)</h3>
+          <span class="badge real">SIAP SALIN</span>
+        </div>
+        <textarea class="textarea" id="v210PromptTextarea" style="margin-top:10px;min-height:150px;font-size:13px;line-height:1.55">${esc(promptText)}</textarea>
+        <div class="toolbar">
+          <button type="button" class="btn good" id="v210CopyPromptBtn">Salin Prompt</button>
+          <button type="button" class="btn secondary" id="v210CopyAnalysisBtn">Salin Analisis</button>
+          <button type="button" class="btn secondary" id="v210EditPromptBtn">Edit Prompt</button>
+          <button type="button" class="sbtn" id="v210ResetPromptBtn" style="display:none">Reset ke Prompt Awal</button>
+        </div>
+      </div>
+
+      <div class="card resultCard">
+        <h3>G. KARAKTERISTIK OUTPUT</h3>
+        <div class="three">
+          <div class="micro"><div class="k">Jenis Visual</div><div class="v" style="font-size:13px">${esc(outC.visual_type || info.image_type || '—')}</div></div>
+          <div class="micro"><div class="k">Aspect Ratio & Orientasi</div><div class="v" style="font-size:13px">${esc((outC.aspect_ratio || meta?.ratio || '—') + ' • ' + (outC.orientation || meta?.orientation || '—'))}</div></div>
+          <div class="micro"><div class="k">Gaya Visual</div><div class="v" style="font-size:13px">${esc(outC.visual_style || '—')}</div></div>
+        </div>
+        <div class="two" style="margin-top:10px">
+          <div class="notice"><b>Karakteristik Komposisi:</b> ${esc(outC.composition_summary || '—')}</div>
+          <div class="notice"><b>Karakteristik Pencahayaan:</b> ${esc(outC.lighting_summary || '—')}</div>
+        </div>
+      </div>
+    `;
+
+    $('v210ImgOutput').innerHTML = htmlOut;
+
+    $('v210ToggleDetailsBtn')?.addEventListener('click', () => {
+      v210State.detailsVisible = !v210State.detailsVisible;
+      const body = $('v210DeepDetailsBody');
+      if (body) body.style.display = v210State.detailsVisible ? 'block' : 'none';
+      $('v210ToggleDetailsBtn').textContent = v210State.detailsVisible ? 'Sembunyikan Detail Analisis' : 'Tampilkan Detail Analisis';
+    });
+
+    $('v210CopyPromptBtn')?.addEventListener('click', async () => {
+      const txt = ($('v210PromptTextarea')?.value || '').trim();
+      if (!txt) return;
+      try {
+        await navigator.clipboard.writeText(txt);
+        alert('Prompt utama (English) berhasil disalin ke clipboard.');
+      } catch(_) {
+        if (typeof window.copyText === 'function') window.copyText(txt);
+      }
+    });
+
+    $('v210CopyAnalysisBtn')?.addEventListener('click', async () => {
+      const lines = [
+        '=== INFORMASI GAMBAR ===',
+        'File: ' + (meta?.name || '-') + ' | Resolusi: ' + (meta ? (meta.width + 'x' + meta.height + 'px (' + meta.ratio + ', ' + meta.orientation + ')') : '-'),
+        'Jenis: ' + (info.image_type || '-') + ' | Kategori: ' + (info.visual_category || '-'),
+        '',
+        '=== RINGKASAN VISUAL ===',
+        d.visual_summary_id || '-',
+        '',
+        '=== IDENTIFIKASI SUBJEK & OBJEK ===',
+        'Subjek Utama: ' + (subj.main_subject || '-'),
+        'Subjek Pendukung: ' + ((subj.supporting_subjects || []).join(', ') || '-'),
+        'Lingkungan: ' + (subj.visual_location_and_environment || '-'),
+        'Hubungan Objek: ' + (subj.object_relationships || '-'),
+        '',
+        '=== ANALISIS VISUAL MENDALAM ===',
+        'Subjek: ' + (deep.subject_analysis || '-'),
+        'Foreground: ' + (layers.foreground || '-'),
+        'Midground: ' + (layers.midground || '-'),
+        'Background: ' + (layers.background || '-'),
+        'Komposisi & Spasial: ' + (deep.composition_and_spatial || '-'),
+        'Pencahayaan: ' + (deep.lighting || '-'),
+        'Warna: ' + (deep.color || '-'),
+        'Gaya Visual: ' + (deep.visual_style || '-'),
+        'Teknis Kamera: ' + (deep.camera_technical || '-'),
+        'Tekstur & Detail: ' + (deep.texture_and_detail || '-')
+      ].join('\n');
+      try {
+        await navigator.clipboard.writeText(lines);
+        alert('Seluruh hasil analisis visual (Bahasa Indonesia) berhasil disalin.');
+      } catch(_) {
+        if (typeof window.copyText === 'function') window.copyText(lines);
+      }
+    });
+
+    $('v210EditPromptBtn')?.addEventListener('click', () => {
+      const ta = $('v210PromptTextarea');
+      if (!ta) return;
+      ta.focus();
+      ta.setSelectionRange(ta.value.length, ta.value.length);
+      if ($('v210ResetPromptBtn')) $('v210ResetPromptBtn').style.display = 'inline-block';
+    });
+
+    $('v210PromptTextarea')?.addEventListener('input', () => {
+      if ($('v210ResetPromptBtn')) $('v210ResetPromptBtn').style.display = 'inline-block';
+    });
+
+    $('v210ResetPromptBtn')?.addEventListener('click', () => {
+      if ($('v210PromptTextarea')) $('v210PromptTextarea').value = v210State.originalPrompt;
+      $('v210ResetPromptBtn').style.display = 'none';
+    });
+  }
+
+  function handleV210File(file){
+    if (!file) return;
+    if (!/^image\/(jpeg|jpg|png|webp)$/i.test(file.type) && !/\.(jpe?g|png|webp)$/i.test(file.name)) {
+      alert('Format gambar harus JPG, JPEG, PNG, atau WEBP.');
+      return;
+    }
+    v210State.file = file;
+    const url = URL.createObjectURL(file);
+    const img = $('v210ImgPreview');
+    img.onload = () => {
+      const w = img.naturalWidth || 0;
+      const h = img.naturalHeight || 0;
+      const asp = computeAspectInfo(w, h);
+      v210State.meta = { name: file.name, size: file.size, type: file.type || 'image/png', width: w, height: h, ratio: asp.ratio, orientation: asp.orientation };
+      $('v210ImgMeta').textContent = `${file.name} • ${w} × ${h} px (${asp.ratio}, ${asp.orientation}) • ${formatBytes(file.size)}`;
+      $('v210ImgPreviewWrap').style.display = 'block';
+    };
+    img.src = url;
+  }
+
+  function initV210ImageToPrompt(){
+    const fileInp = $('v210ImgFile');
+    if (!fileInp || fileInp.dataset.v210Bound) return;
+    fileInp.dataset.v210Bound = '1';
+
+    fileInp.addEventListener('change', (e) => {
+      const f = e.target.files?.[0];
+      if (f) handleV210File(f);
+    });
+
+    $('v210ReplaceImgBtn')?.addEventListener('click', () => fileInp.click());
+    $('v210RemoveImgBtn')?.addEventListener('click', () => {
+      v210State.file = null;
+      v210State.meta = null;
+      fileInp.value = '';
+      if ($('v210ImgPreview')) $('v210ImgPreview').src = '';
+      if ($('v210ImgPreviewWrap')) $('v210ImgPreviewWrap').style.display = 'none';
+      if ($('v210ImgMeta')) $('v210ImgMeta').textContent = '';
+    });
+
+    document.querySelectorAll('.v210NoteChip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const ta = $('v210ImgNotes');
+        if (!ta) return;
+        const note = btn.dataset.note || '';
+        const cur = ta.value.trim();
+        if (!cur.includes(note)) ta.value = cur ? (cur + '\n' + note) : note;
+      });
+    });
+
+    $('v210AnalyzeImgBtn')?.addEventListener('click', async () => {
+      if (!v210State.file) {
+        alert('Silakan unggah gambar atau screenshot referensi terlebih dahulu.');
+        return;
+      }
+      const btn = $('v210AnalyzeImgBtn');
+      if (btn) btn.disabled = true;
+      setLoader('v210ImgLoader', true);
+      try {
+        const b64 = await fileAsBase64(v210State.file);
+        const prompt = buildV210DeepVisualPrompt($('v210ImgNotes')?.value || '', v210State.meta);
+        const data = await gemini(prompt, { inlineData: { mimeType: v210State.file.type || 'image/png', data: b64 } });
+        renderV210Result(data, v210State.meta);
+      } catch (err) {
+        $('v210ImgOutput').innerHTML = `<div class="card empty" style="margin-top:16px;color:#ffb3b3"><b>Analisis gagal:</b> ${esc(err?.message || String(err))}</div>`;
+      } finally {
+        setLoader('v210ImgLoader', false);
+        if (btn) btn.disabled = false;
+      }
+    });
+
+    // Expose cleanly for automated testing
+    window.v210ImageAnalyzer = {
+      buildPrompt: buildV210DeepVisualPrompt,
+      renderResult: renderV210Result,
+      computeAspectInfo,
+      getState: () => v210State
+    };
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV210ImageToPrompt);
+  else initV210ImageToPrompt();
+})();
+</script>
 </body></html>
